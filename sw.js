@@ -1,0 +1,25 @@
+/* Service worker do Arcade do Código: deixa o app abrir offline e se atualizar sozinho.
+   Arquivos do próprio Arcade: busca na rede primeiro (pega fases novas) e guarda uma cópia.
+   Bibliotecas de CDN com versão fixa (Pyodide, alasql, fontes): usa a cópia guardada primeiro. */
+const VERSAO = 'arcade-v1';
+const BASE = ['./', 'index.html', 'manifest.webmanifest', 'js/seguranca.js', 'js/ataques-web.js', 'js/qa.js',
+  'icones/icone-192.png', 'icones/icone-512.png'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSAO).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const guarda = r => { if (r && (r.ok || r.type === 'opaque')) { const c = r.clone(); caches.open(VERSAO).then(ca => ca.put(req, c)); } return r; };
+  if (url.origin === location.origin) {
+    e.respondWith(fetch(req).then(guarda).catch(() => caches.match(req, { ignoreSearch: true })));
+  } else {
+    e.respondWith(caches.match(req).then(r => r || fetch(req).then(guarda)));
+  }
+});

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade do Código</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1030">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arcade">
+<meta name="claude:search" content="Um jogo de RPG para aprender a programar e cibersegurança escrevendo código de verdade: Python, JavaScript, SQL, HTML, CSS, algoritmos com robô, terminal e Git, além de laboratórios de SQL injection e XSS, CTF forense no terminal, firewall programável, criptografia, análise de logs (SOC) e senhas. Você ataca aplicativos vulneráveis, conserta o código, captura bandeiras e ganha XP, missões do dia e conquistas. Visual de fantasia roxo, interface em português e código em inglês.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0b12;--bg2:#141026;--ink:#f3eeff;--mut:#a99bcf;--vid:rgba(40,20,80,.45);--lin:rgba(190,150,255,.26);--code:#0d0b1c;--holo:linear-gradient(135deg,#d3a8ff,#8b4dff);--ok:#5fe0c8;--err:#ff5c7a;--ouro:#e9c47c;--r:26px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code,pre,.mono{font-family:"JetBrains Mono",Consolas,monospace}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #7ff0ff;outline-offset:2px}
+h1,h2,h3{line-height:1.05;margin:0;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-weight:600}
+.box{max-width:1240px;margin:0 auto;padding:0 20px}
+.vidro{background:radial-gradient(120% 80% at 100% 0%,rgba(155,92,255,.26),transparent 60%),linear-gradient(165deg,rgba(62,28,120,.55),rgba(16,10,34,.88));border:1.5px solid rgba(205,170,255,.42);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 40px rgba(155,92,255,.12),0 24px 60px -24px rgba(120,60,255,.6);position:relative}
+.bt{min-height:44px;padding:10px 22px;border-radius:999px;font-weight:600;background:var(--holo);color:#fff;font-family:"Barlow Condensed";font-size:18px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 26px -8px #8b4dff,inset 0 1px 0 rgba(255,255,255,.5)}
+.bt:hover{filter:brightness(1.07)}.bt[disabled]{opacity:.45;cursor:default}
+.bt2{min-height:44px;padding:10px 20px;border-radius:999px;font-weight:600;border:1px solid var(--lin);background:var(--vid)}
+.bt2:hover{border-color:#7ff0ff}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--lin)}
+.topo .box{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-right:auto}
+.logo svg{width:38px;height:38px}
+.stat{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.stat b{color:var(--ink);font-size:16px}
+.xpbar{width:120px;height:8px;border-radius:9px;background:var(--lin);overflow:hidden}.xpbar i{display:block;height:100%;background:var(--holo);border-radius:9px;transition:width .6s}
+/* salão (dashboard) */
+.salao{display:grid;grid-template-columns:80px minmax(0,1fr);gap:30px;padding-top:34px;padding-bottom:56px}
+.trilho{position:sticky;top:96px;align-self:start;display:grid;gap:26px;justify-items:center;padding-top:20px}
+.trilho button{border-radius:50%}
+.medalhao{--a:#9b5cff;--aro:#e9c47c;width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--a) 60%,#fff) 0,var(--a) 34%,#1c0840 82%);box-shadow:0 0 0 2px var(--aro),0 0 0 5px #120822,0 0 0 7px color-mix(in srgb,var(--aro) 70%,#000),0 0 26px -2px var(--a);transition:transform .2s}
+.medalhao svg{width:48%;height:48%;filter:drop-shadow(0 0 5px rgba(255,255,255,.75))}
+.medalhao.p{width:44px;height:44px}.medalhao.off{filter:grayscale(1) brightness(.45)}
+button:hover>.medalhao,.trilho button:hover .medalhao{transform:scale(1.07)}
+.painel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c12{grid-column:span 12}
+.orn{position:absolute;left:50%;transform:translateX(-50%);width:120px;height:24px;top:-13px;z-index:3;filter:drop-shadow(0 0 6px #9b5cff)}.orn.b{top:auto;bottom:-13px}
+.arte{position:absolute;inset:0;width:100%;height:100%;z-index:0;border-radius:inherit}
+.cartao{overflow:hidden;padding:22px}.cartao>*:not(.arte):not(.orn){position:relative;z-index:1}
+.ttl{font:600 26px/1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em;margin:0}
+.lin-ttl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.lin-ttl .dir{margin-left:auto;color:var(--mut);font-size:14px}
+.pilula{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;border:1px solid rgba(205,170,255,.6);background:rgba(20,10,40,.6);font:600 15px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pilula svg{width:15px;height:15px}
+.heroi{min-height:440px;display:flex;flex-direction:column;justify-content:space-between}
+.heroi .topo-h{display:flex;justify-content:space-between;gap:10px}
+.classe{font:500 12.5px Barlow;letter-spacing:.18em;text-transform:uppercase;color:#ddd0f7}
+.nome{font:700 clamp(46px,6vw,70px)/1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.02em;margin:4px 0 12px;display:block;text-align:left;text-shadow:0 2px 20px rgba(155,92,255,.6)}
+.nome input{font:inherit;text-transform:uppercase;color:inherit;background:rgba(0,0,0,.3);border:1px solid var(--lin);border-radius:12px;width:min(100%,9ch);padding:0 8px}
+.xpinfo{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:#d9ccf5;margin-bottom:8px;flex-wrap:wrap}.xpinfo b{color:#fff}
+.barra{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7b3dff,#d3a8ff);box-shadow:0 0 12px #9b5cff}
+.barra.t i{background:linear-gradient(90deg,#2fb9a0,#8ff5e0);box-shadow:0 0 10px #5fe0c8}.barra.v i{background:linear-gradient(90deg,#ff3d5e,#ff8a9e);box-shadow:0 0 10px #ff3d5e}
+.atrib{display:flex;justify-content:space-around;gap:12px 18px;flex-wrap:wrap;padding:12px 18px;margin-top:16px;border-radius:26px;background:rgba(10,6,24,.72);border:1px solid var(--lin)}
+.atrib div{display:flex;gap:9px;align-items:center}.atrib svg{width:28px;height:28px;color:#d3a8ff;filter:drop-shadow(0 0 6px #9b5cff)}
+.atrib small{display:block;color:var(--mut);font-size:12.5px;line-height:1.2}.atrib b{font:600 26px/1 "Barlow Condensed"}.atrib b.top{color:#d3a8ff}
+.evento{min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.evento h3{font-size:clamp(36px,4.4vw,52px);font-weight:700;text-shadow:0 2px 24px #000}
+.cartao.evento>.ped{position:absolute;top:22px;left:22px}
+.fila{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.fila>div{flex:1 1 180px}
+.fila small{color:#d9ccf5;font-size:14.5px;display:block;margin-bottom:6px}
+.qcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.qcard{position:relative;overflow:hidden;border-radius:20px;border:1.5px solid rgba(205,170,255,.45);min-height:200px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 22px -8px #9b5cff}
+.qcard>*:not(.arte){position:relative;z-index:1}
+.qcard .lt{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.qcard h4{font:600 19px/1.1 Barlow;margin:0}.qcard p{margin:2px 0 8px;font-size:13.5px;color:#d9ccf5}
+.check{width:24px;height:24px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#0d0b1c}.check svg{width:14px;height:14px}
+.ativa{padding:3px 10px;border-radius:999px;background:#8b4dff;font:600 12px "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase}
+.resg{min-height:32px;padding:3px 12px;border-radius:999px;background:var(--ok);color:#0d0b1c;font:700 13px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 14px var(--ok)}
+.semana .num-g{font:600 48px/1 "Barlow Condensed"}.semana .num-g small{font-size:20px;color:var(--mut);margin-left:6px}
+.louro{margin-left:auto;padding:4px 12px;border-radius:999px;border:1px solid var(--ouro);color:var(--ok);font-weight:600;font-size:14px}
+#graf{width:100%;height:170px;display:block;margin-top:6px;overflow:visible}
+.capitulo{min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.capitulo h3{font-size:30px;text-shadow:0 2px 16px #000}
+.pontos{display:flex;align-items:center}.pontos i{width:16px;height:16px;border-radius:50%;border:2px solid #8ff5e0;flex:none;display:grid;place-items:center}
+.pontos i.f{background:#5fe0c8;box-shadow:0 0 8px #5fe0c8}.pontos i.a{width:22px;height:22px;border-color:#fff;box-shadow:0 0 10px #fff}.pontos i.n{border-color:rgba(255,255,255,.35)}
+.pontos s{flex:1;height:2px;background:linear-gradient(90deg,#5fe0c8,rgba(143,245,224,.3))}
+.seta{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#8ff5e0,#8b4dff);box-shadow:0 0 18px #8b4dff}.seta svg{width:24px;height:24px}
+.capitulo .rod{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.capitulo .rod small{display:block;font:600 12.5px Barlow;letter-spacing:.16em;text-transform:uppercase;color:#d9ccf5}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slot{aspect-ratio:1.3;border-radius:999px;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--c) 35%,transparent),rgba(12,6,28,.9) 75%);box-shadow:0 0 14px -4px var(--c)}
+.slot svg{width:46%;height:46%;color:#fff;filter:drop-shadow(0 0 6px var(--c))}
+.slot.ouro{border-color:var(--ouro);box-shadow:0 0 16px -2px var(--ouro)}
+.slot.off{background:rgba(12,6,28,.7);border-color:rgba(255,255,255,.12);box-shadow:none}.slot.off svg{color:rgba(255,255,255,.22);filter:none}
+.rank{display:grid;gap:10px}
+.rk{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:999px}
+.rk .nm{flex:1;font-weight:500}.rk b{font:600 21px "Barlow Condensed"}
+.rk.eu{border:1.5px solid #c79bff;background:rgba(139,77,255,.18);box-shadow:0 0 18px -4px #9b5cff}
+.rk small{display:block;color:var(--mut);font-size:12.5px}
+.rk .medalhao{font:700 16px "Barlow Condensed"}
+.nota{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.conq{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.conq .tot{font:600 52px/1 "Barlow Condensed";padding-right:22px;border-right:1px solid var(--lin)}.conq .tot small{font-size:18px;color:var(--mut)}
+.conq .tot span{display:block;font:500 12.5px Barlow;letter-spacing:.18em;color:var(--mut);margin-bottom:6px}
+.conq .ms{display:flex;gap:18px;flex-wrap:wrap;flex:1}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.filtros button{min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--lin);background:var(--vid);font:600 16px "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase}
+.filtros button[aria-pressed=true]{background:var(--holo);border-color:transparent}
+.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.mundo{text-align:left;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.mundo:hover{transform:translateY(-4px);box-shadow:0 18px 40px -14px var(--c)}
+.orbe{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 17px "JetBrains Mono",monospace;color:#fff;background:radial-gradient(circle at 32% 28%,#fff 0 6%,color-mix(in srgb,var(--c) 70%,#fff) 18%,var(--c) 52%,color-mix(in srgb,var(--c) 45%,#000) 100%);box-shadow:0 0 0 2px var(--ouro),0 0 0 5px #120822,0 10px 28px -6px var(--c);text-shadow:0 1px 3px rgba(0,0,0,.45);position:relative}
+.anel{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#5fe0c8 calc(var(--p)*1%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 39px,#000 40px);mask:radial-gradient(circle,transparent 39px,#000 40px)}
+.mundo h3{font-size:24px}.mundo p{margin:0;font-size:14.5px;color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;margin-top:auto}
+.tag{padding:3px 10px;border-radius:999px;border:1px solid var(--lin);color:var(--mut)}
+@media(max-width:1000px){.salao{grid-template-columns:1fr}.trilho{position:static;display:flex;justify-content:center;padding:0}.c7,.c5,.c4{grid-column:span 12}}
+@media(max-width:600px){.qcards{grid-template-columns:1fr}.qcard{min-height:150px}.medalhao{width:54px;height:54px}}
+
+@keyframes flut{50%{transform:translateY(-10px)}}
+/* seções */
+section.faixa{padding:56px 0;border-top:1px solid var(--lin)}
+section.faixa h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:62ch}
+.dia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:24px;align-items:start}
+.modos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.modo{padding:18px}.modo h3{font-size:17px;margin:12px 0 6px}.modo p{margin:0;font-size:14.5px;color:var(--mut)}
+.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--holo);color:#141628}
+.ico svg{width:22px;height:22px}
+.medalhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.med{padding:16px;text-align:center;font-size:13.5px;color:var(--mut)}
+.med b{display:block;color:var(--ink);font-size:15px;margin:14px 0 2px}.med .medalhao{margin:6px auto 0}
+.hex{width:62px;height:70px;margin:0 auto;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--holo);display:grid;place-items:center;font:700 18px "JetBrains Mono",monospace;color:#141628}
+.med.off .hex{background:var(--lin);color:var(--mut)}.med.off{opacity:.65}
+/* palco */
+#palco{padding:28px 0 70px;min-height:70vh}
+.voltar{display:inline-flex;align-items:center;gap:6px;color:var(--mut);min-height:44px;font-size:15px}
+.voltar:hover{color:var(--ink)}
+.mcab{display:flex;gap:20px;align-items:center;margin:8px 0 26px;flex-wrap:wrap}
+.mcab h2{font-size:clamp(28px,4vw,44px)}.mcab p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.trilha{display:grid;gap:12px;max-width:760px}
+.fase{display:flex;align-items:center;gap:16px;padding:14px 18px;text-align:left;width:100%}
+.fase:not([disabled]):hover{border-color:var(--c)}
+.fase[disabled]{opacity:.5;cursor:default}
+.num{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid var(--c)}
+.fase .meio{flex:1}.fase small{color:var(--mut);display:block;font-size:13.5px}
+.estrelas{display:flex;gap:2px;color:var(--lin)}.estrelas .on{color:#ffcf4d}.estrelas svg{width:18px;height:18px}
+.licao{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:26px}
+.licao h2{font-size:clamp(26px,3.6vw,38px);margin:6px 0 14px}
+.licao .como{margin-top:18px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,transparent);font-size:15px}
+.cod{background:var(--code);color:#e6e9ff;border-radius:16px;padding:16px 18px;margin:0;font-size:14.5px;line-height:1.6;border:1px solid rgba(255,255,255,.08);white-space:pre}
+.cod .kw{color:#ff9bd2}.cod .st{color:#a8ffd8}.cod .nu{color:#ffd27a}.cod .cm{color:#8189b8;font-style:italic}
+.lac{display:inline-block;min-width:3.2em;padding:0 6px;border-radius:6px;background:rgba(127,240,255,.18);border:1px dashed #7ff0ff;color:#7ff0ff;text-align:center}
+.lac.ok{border-style:solid;background:rgba(31,194,140,.25);color:#a8ffd8}
+.jogo{padding:22px;max-width:980px}
+.hud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--mut);font-size:14.5px;margin-bottom:14px}
+.hud b{color:var(--ink)}
+.vidas{display:flex;gap:4px}.vidas i{width:14px;height:14px;border-radius:50%;background:var(--holo)}.vidas i.x{background:var(--lin)}
+.tempo{height:6px;border-radius:9px;background:var(--lin);overflow:hidden;margin-bottom:14px}.tempo i{display:block;height:100%;width:100%;background:var(--holo)}
+.perg{font-weight:600;margin:16px 0 12px}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.op{min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid var(--lin);background:var(--vid);text-align:left;font-family:"JetBrains Mono",monospace;font-size:14.5px;white-space:pre-wrap}
+.op:hover:not([disabled]){border-color:#7ff0ff}
+.op.certo,.linha.certo{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.op.errado,.linha.errado{border-color:var(--err);background:color-mix(in srgb,var(--err) 18%,transparent)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid var(--lin);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fb p{margin:0;flex:1 1 280px}.fb.bom{border-color:var(--ok)}.fb.mau{border-color:var(--err)}
+.ceu{position:relative;height:340px;margin-top:14px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,transparent 70%,rgba(255,92,128,.18)),radial-gradient(circle at 50% 120%,rgba(127,240,255,.25),transparent 60%),var(--code);border:1px solid rgba(255,255,255,.08)}
+.ceu::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--err);opacity:.7}
+.gota{position:absolute;top:0;left:0;padding:10px 16px;border-radius:14px;font:600 15px "JetBrains Mono",monospace;color:#fff;background:var(--holo);box-shadow:0 6px 20px -6px #8b4dff;white-space:nowrap;min-height:44px}
+.gota.errado{background:var(--err);color:#fff}
+.colunas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.lista{min-height:120px;padding:10px;border-radius:16px;border:1px dashed var(--lin);display:grid;gap:8px;align-content:start}
+.lista h4{margin:2px 4px 4px;font-size:13.5px;color:var(--mut);font-weight:600}
+.linha{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:12px;border:1px solid var(--lin);background:var(--code);color:#e6e9ff;font:14px "JetBrains Mono",monospace;white-space:pre;overflow-x:auto;min-height:40px}
+.linha:hover:not([disabled]){border-color:#7ff0ff}
+.linha .n{color:#6d75a6;margin-right:12px;user-select:none}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.robo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.grade{position:relative;display:grid;border-radius:16px;overflow:hidden;background:var(--code);border:1px solid rgba(255,255,255,.08)}
+.cel{aspect-ratio:1;border:1px solid rgba(255,255,255,.05)}
+.cel.p{background:repeating-linear-gradient(45deg,#2a2e55 0 6px,#232749 6px 12px)}
+.cel.g{display:grid;place-items:center}.cel.g svg{width:62%;filter:drop-shadow(0 0 8px #ffa6dc);animation:flut 2s ease-in-out infinite}
+.bot{position:absolute;left:0;top:0;display:grid;place-items:center;transition:transform .2s}
+.bot svg{width:80%;transition:transform .2s;filter:drop-shadow(0 0 6px #7ff0ff)}
+textarea.ed{width:100%;min-height:220px;resize:vertical;background:var(--code);color:#e6e9ff;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;font:15px/1.6 "JetBrains Mono",monospace;tab-size:2}
+.api{font-size:13.5px;color:var(--mut);margin:10px 0 0}.api code{color:var(--ink)}
+.msg{margin-top:12px;font-size:15px;min-height:1.5em}.msg.mau{color:var(--err)}.msg.bom{color:var(--ok)}
+.term{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.tela{background:var(--code);color:#e6e9ff;border-radius:16px;padding:14px;height:360px;overflow:auto;font:14px/1.55 "JetBrains Mono",monospace;border:1px solid rgba(255,255,255,.08);cursor:text}
+.tela pre{margin:0;white-space:pre-wrap;word-break:break-word}.tela .pr{color:#a8ffd8}.tela .er{color:#ff8fa8}
+.tela form{display:flex;gap:8px}.tela input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:16px;outline:none;padding:0}
+.missoes{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.missoes li{padding:11px 14px;border-radius:14px;border:1px solid var(--lin);font-size:14.5px;color:var(--mut)}
+.missoes li.agora{border-color:#7ff0ff;color:var(--ink);background:var(--vid)}.missoes li.feita{color:var(--ok)}
+.res{text-align:center;padding:40px 24px;max-width:640px;margin:0 auto}
+.res h2{font-size:clamp(30px,4vw,44px);margin:14px 0 8px}
+.res .estrelas{justify-content:center}.res .estrelas svg{width:52px;height:52px}
+.ganho{font-size:22px;font-weight:700;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.novas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--lin)}
+.ide{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.missao .licao-t p{margin:10px 0}.missao code,.tarefa code{background:rgba(155,92,255,.22);padding:1px 6px;border-radius:6px;font-size:.92em}
+.rot{font:600 13px Barlow;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px;display:block}
+.tarefa{margin-top:18px;padding:14px 16px;border-radius:16px;border:1.5px solid #c79bff;background:rgba(139,77,255,.16);box-shadow:0 0 22px -10px #9b5cff}.tarefa p{margin:6px 0 0}
+.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid var(--lin);font-size:15px}
+.checks .s{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--lin)}
+.checks li.ok{border-color:var(--ok)}.checks li.ok .s{background:var(--ok);border-color:var(--ok);box-shadow:0 0 10px var(--ok)}
+.checks li.no{border-color:var(--err)}.checks li.no .s{border-color:var(--err)}
+.lado .ed{min-height:260px}
+.saida{background:var(--code);border-radius:16px;padding:14px;min-height:110px;border:1px solid rgba(255,255,255,.08);font:14px/1.55 "JetBrains Mono",monospace;color:#e6e9ff}
+.saida pre{margin:0;white-space:pre-wrap;word-break:break-word}.saida .er{color:#ff9db1;margin-top:6px}
+.previa{border-radius:16px;overflow:auto;border:1px solid var(--lin);min-height:220px;background:#fff}
+table.res{border-collapse:collapse;width:100%;font-size:14px}table.res th,table.res td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}table.res th{color:#d3a8ff}
+@media(max-width:900px){.ide{grid-template-columns:1fr}}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.app{display:grid;gap:12px;padding:18px;border-radius:18px;background:#f6f3ff;color:#1d1830;border:1px solid var(--lin)}
+.app .app-n{font:700 18px "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;color:#4b2a8a}
+.app label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.app input{font:16px "JetBrains Mono",monospace;padding:10px 12px;border-radius:10px;border:1px solid #c9bde8;background:#fff;color:#1d1830;min-height:44px}
+.app .bt2{color:#1d1830;background:#fff}.app .msg{margin:0}
+.qv{white-space:pre-wrap;word-break:break-all}.qv mark{background:#ff4fa0;color:#fff;border-radius:4px;padding:0 2px}
+.dicas{margin:10px 0 0;padding-left:22px;display:grid;gap:6px;color:#e8dcff}
+.alerta{margin-top:14px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--err);background:rgba(255,92,122,.14);box-shadow:0 0 24px -8px var(--err)}
+.alerta pre{margin:8px 0;white-space:pre-wrap;word-break:break-all;font:14px "JetBrains Mono",monospace;color:#ffb3c2}
+.alerta.fraco{border-color:#e9c47c;background:rgba(233,196,124,.12);box-shadow:none}
+.pacotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:4px;padding:12px;border-radius:16px;background:var(--code)}
+.pacotes i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.1);transition:background .2s}
+.pacotes i.ok,.leg i.ok{background:#5fe0c8}.pacotes i.bloq,.leg i.bloq{background:#8b4dff;box-shadow:0 0 6px #8b4dff}.pacotes i.inv,.leg i.inv{background:#ff3d5e;box-shadow:0 0 8px #ff3d5e}.pacotes i.falso,.leg i.falso{background:#e9c47c}
+.placar{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:15px;align-items:center}.leg{display:flex;gap:6px 12px;flex-wrap:wrap;color:var(--mut);font-size:13px;align-items:center}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:-6px}
+.err-p{font-size:14px;margin-top:6px}.err-p code{font-size:12.5px;word-break:break-all}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+@media(max-width:760px){.cab{grid-template-columns:1fr}.mascote{display:none}.licao,.dia,.colunas,.robo,.term{grid-template-columns:1fr}.xpbar{width:70px}.ceu{height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="box">
+  <button class="logo" id="logo" aria-label="Voltar ao mapa"><svg viewBox="0 0 40 40"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff0ff"/><stop offset=".45" stop-color="#ffa6dc"/><stop offset="1" stop-color="#cdbaff"/></linearGradient></defs><rect x="3" y="7" width="34" height="26" rx="9" fill="url(#hg)"/><path d="M14 15l-5 5 5 5M26 15l5 5-5 5M22 13l-4 14" stroke="#141628" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Arcade do Código</button>
+  <div class="stat">Nível <b id="sNivel">1</b> <span id="sRank"></span></div>
+  <div class="stat"><div class="xpbar" title="XP até o próximo nível"><i id="sBarra" style="width:0"></i></div><b id="sXp">0</b> XP</div>
+  <div class="stat">Sequência <b id="sSeq">0</b> dias</div>
+  <div class="stat">Estrelas <b id="sEst">0</b></div>
+</div></header>
+
+<main>
+<div id="inicio">
+  <div class="box salao">
+    <nav class="trilho" id="trilho" aria-label="Atalhos"></nav>
+    <div class="painel" id="painel"></div>
+  </div>
+  <section class="faixa" id="sec-mundos"><div class="box">
+    <h2>Mundos</h2>
+    <p class="sub">Cada mundo é uma linguagem ou ferramenta com uma história. Termine a primeira fase para achar a relíquia dele, e todas as fases para dourá-la.</p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por trilha"></div>
+    <div class="mapa" id="mapa"></div>
+  </div></section>
+
+  <section class="faixa" id="sec-oraculo"><div class="box">
+    <h2>Oráculo do dia</h2>
+    <p class="sub">Um exercício de código sorteado por dia, de qualquer mundo. Vencer vale 15 XP extras e cumpre uma das missões do dia.</p>
+    <div class="dia vidro" id="dia"></div>
+  </div></section>
+
+  <section class="faixa"><div class="box">
+    <h2>Como se joga</h2>
+    <p class="sub">Em toda fase você escreve código de verdade. A lição e o exemplo ficam ao lado do editor, e as missões só ficam verdes quando o seu código funciona.</p>
+    <div class="modos" id="modos"></div>
+  </div></section>
+
+  <section class="faixa" id="sec-conquistas"><div class="box">
+    <h2>Conquistas</h2>
+    <p class="sub">Ganhe XP e estrelas em cada fase. A cada 120 XP você sobe de nível. As medalhas marcam as conquistas maiores.</p>
+    <div class="medalhas" id="medalhas"></div>
+  </div></section>
+</div>
+<section id="palco" hidden><div class="box" id="palcoBox"></div></section>
+</main>
+<footer><div class="box">Conteúdo e visual originais, inspirados em plataformas de cursos com jogos. O seu progresso fica salvo só neste navegador. <button class="bt2" id="zerar" style="margin-left:8px;min-height:36px;padding:4px 14px;font-size:13px">Zerar progresso</button></div></footer>
+
+<script src="js/seguranca.js"></script>
+<script src="js/ataques-web.js"></script>
+<script src="js/qa.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- terminal: ajudantes usados nas missões ---------- */
+const HOME=['home','aluno'];
+const pega=(s,p)=>p.split('/').filter(Boolean).reduce((n,k)=>n&&typeof n==='object'?n[k]:undefined,s.fs);
+const ehPasta=(s,p)=>{const n=pega(s,p);return !!n&&typeof n==='object'};
+const ehArq=(s,p)=>typeof pega(s,p)==='string';
+const aqui=s=>s.cwd.join('/');
+
+const FS1={home:{aluno:{projetos:{'jogo.py':'print("game")','notas.txt':'study git'},'leia-me.txt':'Bem-vindo ao terminal!'}}};
+const FS2={home:{aluno:{site:{'index.html':'<h1>Oi</h1>','style.css':'h1 { color: teal; }'}}}};
+
+/* ---------- conteúdo ---------- */
+const MODOS={
+ py:{n:'Python',d:'Escreva Python de verdade, rode e veja a saída. As missões só ficam verdes quando o código funciona.',i:'<path d="M8 3h6a3 3 0 0 1 3 3v4H9a3 3 0 0 0-3 3v2H5a2 2 0 0 1-2-2V8a5 5 0 0 1 5-5zM16 21h-6a3 3 0 0 1-3-3v-4h8a3 3 0 0 0 3-3V9h1a2 2 0 0 1 2 2v5a5 5 0 0 1-5 5z"/>'},
+ js:{n:'JavaScript',d:'Escreva funções e laços em JavaScript. O console mostra o que seu código imprime.',i:'<path d="M4 6l6 6-6 6M12 18h8"/>'},
+ web:{n:'Página viva',d:'Escreva HTML e CSS e veja a página se montar na hora, ao lado do código.',i:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/>'},
+ sql:{n:'Consulta',d:'Escreva consultas SQL num banco de dados de verdade e compare com o resultado esperado.',i:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'},
+ robo:{n:'Robô explorador',d:'Escreva JavaScript para guiar o robô até o cristal, com comandos, laços e condições.',i:'<rect x="5" y="8" width="14" height="11" rx="4"/><path d="M12 8V4M9 13h.01M15 13h.01"/>'},
+ term:{n:'Terminal',d:'Digite comandos reais num terminal de treino e cumpra as missões.',i:'<path d="M4 6l6 6-6 6M12 18h8"/>'}
+};
+const CODIGO=new Set(['py','js','web','sql']);
+const DIRETO=new Set(['sqli','xss','ctf','firewall']);
+const TRILHAS=[['todas','Todas'],['web','Web'],['dados','Dados'],['sistemas','Lógica'],['ferramentas','Ferramentas']];
+const BIBLIO=`CREATE TABLE books (id INT, title STRING, author STRING, published INT, pages INT, genre STRING);
+INSERT INTO books VALUES (1,'The Hobbit','Tolkien',1937,310,'fantasy'),(2,'Dune','Herbert',1965,412,'scifi'),(3,'Emma','Austen',1815,474,'romance'),(4,'Neuromancer','Gibson',1984,271,'scifi'),(5,'Dracula','Stoker',1897,418,'horror'),(6,'Coraline','Gaiman',2002,162,'fantasy'),(7,'Frankenstein','Shelley',1818,280,'horror'),(8,'Mistborn','Sanderson',2006,541,'fantasy');
+CREATE TABLE loans (id INT, book_id INT, reader STRING, days INT);
+INSERT INTO loans VALUES (1,2,'Ana',7),(2,6,'Rui',3),(3,2,'Bia',14),(4,5,'Ana',10),(5,8,'Leo',21),(6,1,'Rui',5)`;
+
+const W=[
+{id:'py',n:'Python',s:'Py',c:'#5aa9ff',tr:'dados',lv:'Iniciante',d:'A Taverna do Dragão: aprenda print, variáveis, decisões, laços e funções ajudando a taverneira.',f:[
+ {m:'py',t:'Olá, taverna',l:'Todo programa começa mostrando algo na tela. Em Python, `print()` escreve o que estiver entre os parênteses. Texto vai entre aspas.',x:'print("Hello!")\nprint("I am learning Python")',task:'Faça o programa mostrar exatamente: Welcome to the Dragon Tavern!',c:'# write your code below\n',ts:[['Mostra a frase exata','_out.strip() == "Welcome to the Dragon Tavern!"']],h:'Use print("...") com a frase entre aspas.',s:'print("Welcome to the Dragon Tavern!")'},
+ {m:'py',t:'Variáveis',l:'Uma variável guarda um valor com um nome: `hero = "Lia"`. Texto vai entre aspas; números não. Para mostrar várias coisas juntas, separe por vírgula no `print`, ou use uma f-string: `f"{hero} has {gold} gold"`.',x:'pet = "Ember"\nage = 3\nprint(pet, "is", age)\nprint(f"{pet} is {age}")',task:'Crie a variável hero com "Lia" e a variável gold com 50. Depois mostre: Lia has 50 gold',c:'hero = \ngold = \n',ts:[['hero vale "Lia"','hero == "Lia"'],['gold vale 50 (número, sem aspas)','gold == 50'],['Mostra "Lia has 50 gold"','_out.strip() == "Lia has 50 gold"']],h:'print(hero, "has", gold, "gold")',s:'hero = "Lia"\ngold = 50\nprint(hero, "has", gold, "gold")'},
+ {m:'py',t:'Contas de poções',l:'Python faz contas: `+` soma, `-` subtrai, `*` multiplica, `/` divide. Você pode guardar o resultado numa variável nova.',x:'apples = 4\nprice = 2\ncost = apples * price\nprint(cost)',task:'Uma poção custa 12 moedas. Crie price = 12 e quantity = 3. Guarde em total o preço vezes a quantidade e mostre total.',c:'price = 12\nquantity = 3\n',ts:[['total vale 36','total == 36'],['Mostra 36','_out.strip() == "36"']],h:'total = price * quantity e depois print(total)',s:'price = 12\nquantity = 3\ntotal = price * quantity\nprint(total)'},
+ {m:'py',t:'Decisões',l:'`if` testa uma condição. Se for verdade, roda o bloco recuado abaixo. `else` roda quando não for. A linha do if termina com dois-pontos, e o bloco tem 4 espaços de recuo.',x:'hp = 30\nif hp > 50:\n    print("Strong")\nelse:\n    print("Weak")',task:'Com gold = 20 e price = 35: se gold for maior ou igual a price, mostre "Purchased!"; senão, mostre "Not enough gold".',c:'gold = 20\nprice = 35\n',ts:[['Usa if','"if" in _src'],['Usa else','"else" in _src'],['Mostra "Not enough gold"','_out.strip() == "Not enough gold"']],h:'if gold >= price:\n    print("Purchased!")\nelse:\n    ...',s:'gold = 20\nprice = 35\nif gold >= price:\n    print("Purchased!")\nelse:\n    print("Not enough gold")'},
+ {m:'py',fix:1,t:'Feitiço quebrado',l:'Consertar código é metade do trabalho de quem programa. Leia a mensagem de erro: ela diz o tipo do erro e a linha. Em Python, `def` cria uma função e a linha precisa terminar com dois-pontos.',x:'def greet(name):\n    return "Hi, " + name\n\nprint(greet("Rui"))',task:'Este feitiço de cura está quebrado. Rode para ver o erro, conserte e faça ele mostrar 70.',c:'def heal(hp)\n    return hp + 20\n\nprint(heal(50))\n',ts:[['heal(50) devolve 70','heal(50) == 70'],['Mostra 70','_out.strip() == "70"']],h:'Falta um símbolo no fim da linha do def.',s:'def heal(hp):\n    return hp + 20\n\nprint(heal(50))'},
+ {m:'py',t:'Contagem do portal',l:'`for` repete um bloco para cada item. `range(3, 0, -1)` gera 3, 2, 1: começa em 3, para antes de 0 e anda de -1 em -1.',x:'for i in range(1, 4):\n    print(i)',task:'Mostre a contagem do portal, um por linha: 3, 2, 1 e depois Open! Use um for.',c:'',ts:[['Usa for','"for" in _src'],['Mostra 3, 2, 1, Open!','_out.split() == ["3", "2", "1", "Open!"]']],h:'for n in range(3, 0, -1):\n    print(n)\nprint("Open!")',s:'for n in range(3, 0, -1):\n    print(n)\nprint("Open!")'},
+ {m:'py',t:'A mochila',l:'Uma lista guarda vários itens em ordem: `["sword", "map"]`. `.append(x)` põe um item no fim, e `len(lista)` conta os itens.',x:'pets = ["cat"]\npets.append("owl")\nprint(len(pets))',task:'A mochila é bag = ["sword", "potion", "map"]. Ponha "rope" no fim e mostre quantos itens ela tem.',c:'bag = ["sword", "potion", "map"]\n',ts:[['bag termina com "rope"','bag == ["sword", "potion", "map", "rope"]'],['Mostra 4','_out.strip() == "4"']],h:'bag.append("rope") e print(len(bag))',s:'bag = ["sword", "potion", "map"]\nbag.append("rope")\nprint(len(bag))'},
+ {m:'py',t:'Função de dano',l:'Uma função recebe valores (parâmetros) e devolve um resultado com `return`. Ela só roda quando é chamada. `max(a, b)` devolve o maior dos dois.',x:'def area(w, h):\n    return w * h\n\nprint(area(3, 4))',task:'Crie a função damage(power, armor) que devolve power - armor, mas nunca menos que 0.',c:'def damage(power, armor):\n    \n',ts:[['damage(10, 3) devolve 7','damage(10, 3) == 7'],['damage(2, 5) devolve 0','damage(2, 5) == 0'],['damage(5, 5) devolve 0','damage(5, 5) == 0']],h:'return max(power - armor, 0)',s:'def damage(power, armor):\n    return max(power - armor, 0)'}
+]},
+{id:'dados',n:'Dados com Python',s:'Dt',c:'#3fd0ff',tr:'dados',lv:'Intermediário',d:'O Mercado de Dados: some, filtre e agrupe listas e dicionários como uma analista.',f:[
+ {m:'py',t:'Caixa do dia',l:'`sum(lista)` soma tudo e `len(lista)` conta os itens. A média é a soma dividida pela quantidade.',x:'scores = [8, 6, 10]\nprint(sum(scores) / len(scores))',task:'As vendas foram sales = [120, 80, 45, 200]. Guarde a soma em total e a média em average. Mostre os dois.',c:'sales = [120, 80, 45, 200]\n',ts:[['total vale 445','total == 445'],['average vale 111.25','average == 111.25'],['Mostra os dois valores','"445" in _out and "111.25" in _out']],h:'total = sum(sales)\naverage = total / len(sales)',s:'sales = [120, 80, 45, 200]\ntotal = sum(sales)\naverage = total / len(sales)\nprint(total, average)'},
+ {m:'py',t:'Melhor dia',l:'`max(lista)` devolve o maior valor e `min(lista)` o menor. Uma f-string monta frases: `f"Best: {x}"`.',x:'temps = [18, 31, 25]\nprint(f"Hottest: {max(temps)}")',task:'Com sales = [120, 80, 45, 200], guarde o maior valor em best e mostre: Best day: 200',c:'sales = [120, 80, 45, 200]\n',ts:[['best vale 200','best == 200'],['Mostra "Best day: 200"','_out.strip() == "Best day: 200"']],h:'best = max(sales)\nprint(f"Best day: {best}")',s:'sales = [120, 80, 45, 200]\nbest = max(sales)\nprint(f"Best day: {best}")'},
+ {m:'py',t:'Tabela de preços',l:'Um dicionário liga chaves a valores: `{"apple": 3}`. Leia com `prices["apple"]` e crie ou mude com `prices["milk"] = 4`.',x:'ages = {"ana": 30}\nages["rui"] = 25\nprint(ages["rui"])',task:'Com prices = {"apple": 3, "bread": 5}, adicione "milk" valendo 4 e mostre o preço de "bread".',c:'prices = {"apple": 3, "bread": 5}\n',ts:[['milk vale 4','prices.get("milk") == 4'],['Mostra 5','_out.strip() == "5"']],h:'prices["milk"] = 4\nprint(prices["bread"])',s:'prices = {"apple": 3, "bread": 5}\nprices["milk"] = 4\nprint(prices["bread"])'},
+ {m:'py',t:'Contando com laço',l:'Para contar itens que seguem uma regra, comece um contador em 0 e some 1 dentro de um `for` com `if`. `palavra.startswith("a")` testa a primeira letra.',x:'nums = [3, 8, 1]\nbig = 0\nfor n in nums:\n    if n > 2:\n        big += 1\nprint(big)',task:'Conte quantas frutas da lista começam com "a" e guarde em count.',c:'fruits = ["apple", "banana", "avocado", "cherry", "apricot"]\ncount = 0\n',ts:[['count vale 3','count == 3'],['Usa for','"for" in _src']],h:'for f in fruits:\n    if f.startswith("a"):\n        count += 1',s:'fruits = ["apple", "banana", "avocado", "cherry", "apricot"]\ncount = 0\nfor f in fruits:\n    if f.startswith("a"):\n        count += 1\nprint(count)'},
+ {m:'py',t:'Filtro de calor',l:'Uma list comprehension cria uma lista nova numa linha: `[x for x in lista if condição]`.',x:'nums = [1, 6, 9, 2]\nbig = [n for n in nums if n > 5]\nprint(big)',task:'Com temps = [18, 25, 31, 22, 35], crie a lista hot só com as temperaturas acima de 30.',c:'temps = [18, 25, 31, 22, 35]\n',ts:[['hot é [31, 35]','hot == [31, 35]']],h:'hot = [t for t in temps if t > 30]',s:'temps = [18, 25, 31, 22, 35]\nhot = [t for t in temps if t > 30]\nprint(hot)'},
+ {m:'py',t:'Total por cliente',l:'Para agrupar, use um dicionário: para cada pedido, some o valor na chave do cliente. `totals.get(nome, 0)` devolve 0 quando a chave ainda não existe.',x:'votes = ["a", "b", "a"]\ncount = {}\nfor v in votes:\n    count[v] = count.get(v, 0) + 1\nprint(count)',task:'Some quanto cada cliente gastou e guarde no dicionário totals.',c:'orders = [("ana", 30), ("rui", 20), ("ana", 15)]\ntotals = {}\n',ts:[['totals é {"ana": 45, "rui": 20}','totals == {"ana": 45, "rui": 20}']],h:'for name, value in orders:\n    totals[name] = totals.get(name, 0) + value',s:'orders = [("ana", 30), ("rui", 20), ("ana", 15)]\ntotals = {}\nfor name, value in orders:\n    totals[name] = totals.get(name, 0) + value\nprint(totals)'}
+]},
+{id:'js',n:'JavaScript',s:'JS',c:'#f5cf3a',tr:'web',lv:'Iniciante',d:'A Oficina dos Autômatos: programe robôs com variáveis, funções, laços e arrays.',f:[
+ {m:'js',t:'Ligando a oficina',l:'Em JavaScript, `console.log()` mostra algo no console. Texto vai entre aspas, e cada instrução termina com ponto e vírgula.',x:'console.log("Hello!");\nconsole.log(2 + 3);',task:'Mostre no console: Hello, workshop!',c:'// write your code below\n',ts:[['Mostra "Hello, workshop!"','$out() === "Hello, workshop!"']],h:'console.log("Hello, workshop!");',s:'console.log("Hello, workshop!");'},
+ {m:'js',t:'Energia do robô',l:'`const` cria uma variável que não muda; `let` cria uma que pode mudar. Para mudar, use `=` de novo: `energy = energy - 30`.',x:'const name = "Zed";\nlet lives = 3;\nlives = lives - 1;\nconsole.log(name, lives);',task:'Crie const name = "Bolt" e let energy = 100. Gaste 30 de energia e mostre: Bolt 70',c:'',ts:[['name vale "Bolt"','name === "Bolt"'],['energy vale 70','energy === 70'],['Mostra "Bolt 70"','$out() === "Bolt 70"']],h:'energy = energy - 30;\nconsole.log(name, energy);',s:'const name = "Bolt";\nlet energy = 100;\nenergy = energy - 30;\nconsole.log(name, energy);'},
+ {m:'js',t:'Pode voar?',l:'Uma função recebe valores e devolve um resultado com `return`. `>=` quer dizer "maior ou igual". Uma comparação já devolve true ou false.',x:'function isAdult(age) {\n  return age >= 18;\n}\nconsole.log(isAdult(20));',task:'Crie a função canFly(energy) que devolve true quando energy for 50 ou mais, e false se for menos.',c:'function canFly(energy) {\n  \n}\n',ts:[['canFly(60) é true','canFly(60) === true'],['canFly(50) é true','canFly(50) === true'],['canFly(10) é false','canFly(10) === false']],h:'return energy >= 50;',s:'function canFly(energy) {\n  return energy >= 50;\n}'},
+ {m:'js',t:'Somando engrenagens',l:'O laço `for (let i = 1; i <= 10; i++)` repete com i valendo 1, 2, ... até 10. Use `+=` para acumular: `total += i`.',x:'let s = 0;\nfor (let i = 1; i <= 3; i++) {\n  s += i;\n}\nconsole.log(s);',task:'Some os números de 1 a 10 usando um laço for e guarde em total.',c:'let total = 0;\n',ts:[['Usa um for','/for\\s*\\(/.test($src)'],['total vale 55','total === 55']],h:'for (let i = 1; i <= 10; i++) {\n  total += i;\n}',s:'let total = 0;\nfor (let i = 1; i <= 10; i++) {\n  total += i;\n}\nconsole.log(total);'},
+ {m:'js',t:'Caixa de peças',l:'Um array guarda uma lista: `["gear", "bolt"]`. `.push(x)` põe no fim e `.length` diz quantos itens há.',x:'const pets = ["cat"];\npets.push("owl");\nconsole.log(pets.length);',task:'Com parts = ["gear", "bolt", "spring"], ponha "chip" no fim e mostre quantas peças há.',c:'const parts = ["gear", "bolt", "spring"];\n',ts:[['parts termina com "chip"','parts[parts.length - 1] === "chip"'],['Mostra 4','$out() === "4"']],h:'parts.push("chip");\nconsole.log(parts.length);',s:'const parts = ["gear", "bolt", "spring"];\nparts.push("chip");\nconsole.log(parts.length);'},
+ {m:'js',fix:1,t:'Robô com defeito',l:'Quando o código quebra, o console mostra o tipo do erro. ReferenceError quer dizer que um nome não existe: quase sempre é erro de digitação.',x:'function hi() {\n  return "hi";\n}\nconsole.log(hi());',task:'Este código deveria mostrar 8. Rode, leia o erro e conserte.',c:'function double(n) {\n  return n * 2;\n}\nconsole.log(doubel(4));\n',ts:[['double(4) devolve 8','double(4) === 8'],['Mostra 8','$out() === "8"']],h:'Compare o nome da função com o nome que está sendo chamado.',s:'function double(n) {\n  return n * 2;\n}\nconsole.log(double(4));'},
+ {m:'js',t:'Só os rápidos',l:'`.filter()` cria um array novo só com os itens que passam num teste: `nums.filter(n => n > 5)`. A seta `=>` cria uma função curta.',x:'const ages = [12, 30, 17, 45];\nconst adults = ages.filter(a => a >= 18);\nconsole.log(adults);',task:'Com speeds = [3, 8, 12, 5], crie fast só com as velocidades acima de 6.',c:'const speeds = [3, 8, 12, 5];\n',ts:[['fast é [8, 12]','JSON.stringify(fast) === "[8,12]"'],['Usa filter','/\\.filter\\(/.test($src)']],h:'const fast = speeds.filter(s => s > 6);',s:'const speeds = [3, 8, 12, 5];\nconst fast = speeds.filter(s => s > 6);\nconsole.log(fast);'},
+ {m:'js',t:'Subir de nível',l:'Um objeto junta dados com nome: `{ name: "Bolt", level: 1 }`. Leia ou mude com ponto: `robot.level += 1`.',x:'const cat = { name: "Mia", age: 2 };\ncat.age += 1;\nconsole.log(cat.age);',task:'Crie a função levelUp(robot) que soma 1 ao level do robô e devolve o próprio robô.',c:'function levelUp(robot) {\n  \n}\n',ts:[['Sobe o level de 2 para 3','levelUp({ name: "x", level: 2 }).level === 3'],['Mantém o nome','levelUp({ name: "Bolt", level: 1 }).name === "Bolt"']],h:'robot.level += 1;\nreturn robot;',s:'function levelUp(robot) {\n  robot.level += 1;\n  return robot;\n}'}
+]},
+{id:'html',n:'HTML',s:'&lt;/&gt;',c:'#ff8a5c',tr:'web',lv:'Iniciante',d:'A Vitrine da Guilda: monte a página da loja tag por tag e veja ela aparecer na hora.',f:[
+ {m:'web',t:'O letreiro',l:'HTML é feito de tags. Uma tag abre com `<h1>` e fecha com `</h1>`, e o texto fica no meio. `h1` é o título principal da página.',x:'<h1>My Blog</h1>',task:'Crie um título h1 com o texto Guild Shop.',c:'',ts:[['Tem um h1','!!r.querySelector("h1")'],['O h1 diz "Guild Shop"','r.querySelector("h1")?.textContent.trim() === "Guild Shop"']],h:'<h1>Guild Shop</h1>',s:'<h1>Guild Shop</h1>'},
+ {m:'web',t:'O aviso',l:'`<p>` cria um parágrafo. Dentro dele, `<strong>` deixa um trecho em negrito.',x:'<p>Sale <strong>today only</strong>!</p>',task:'Abaixo do título, crie um parágrafo que diga: We are open today, com "open today" em negrito.',c:'<h1>Guild Shop</h1>\n',ts:[['Tem um parágrafo','!!r.querySelector("p")'],['"open today" está em negrito dentro do p','r.querySelector("p strong")?.textContent.trim() === "open today"']],h:'<p>We are <strong>open today</strong></p>',s:'<h1>Guild Shop</h1>\n<p>We are <strong>open today</strong></p>'},
+ {m:'web',t:'O link',l:'`<a>` cria um link. O endereço vai no atributo `href`, dentro da tag de abertura: `<a href="...">texto</a>`.',x:'<a href="https://example.org">Read more</a>',task:'Crie um link com o texto Visit us que leve para https://example.com',c:'<h1>Guild Shop</h1>\n',ts:[['Tem um link','!!r.querySelector("a")'],['O link leva para https://example.com','r.querySelector("a")?.getAttribute("href") === "https://example.com"'],['O texto é "Visit us"','r.querySelector("a")?.textContent.trim() === "Visit us"']],h:'<a href="https://example.com">Visit us</a>',s:'<h1>Guild Shop</h1>\n<a href="https://example.com">Visit us</a>'},
+ {m:'web',t:'A lista de produtos',l:'`<ul>` cria uma lista com marcadores, e cada item fica num `<li>`.',x:'<ul>\n  <li>Milk</li>\n  <li>Eggs</li>\n</ul>',task:'Crie uma lista ul com três itens: Sword, Shield e Potion.',c:'<h1>Guild Shop</h1>\n',ts:[['Tem uma ul','!!r.querySelector("ul")'],['A lista tem 3 itens','r.querySelectorAll("ul > li").length === 3'],['Os itens são Sword, Shield e Potion','[...r.querySelectorAll("ul > li")].map(li => li.textContent.trim()).join() === "Sword,Shield,Potion"']],h:'<ul>\n  <li>Sword</li>\n  ...\n</ul>',s:'<h1>Guild Shop</h1>\n<ul>\n  <li>Sword</li>\n  <li>Shield</li>\n  <li>Potion</li>\n</ul>'},
+ {m:'web',t:'A imagem',l:'`<img>` mostra uma imagem e não tem tag de fechar. `src` diz o arquivo, e `alt` descreve a imagem para quem não pode vê-la. Aqui o arquivo não existe, então só o alt aparece.',x:'<img src="cat.png" alt="An orange cat">',task:'Coloque uma imagem com src="potion.png" e um alt que descreva a poção.',c:'<h1>Guild Shop</h1>\n',ts:[['Tem uma imagem','!!r.querySelector("img")'],['src é potion.png','r.querySelector("img")?.getAttribute("src") === "potion.png"'],['Tem um alt com texto','(r.querySelector("img")?.getAttribute("alt") || "").trim().length > 2']],h:'<img src="potion.png" alt="A blue potion">',s:'<h1>Guild Shop</h1>\n<img src="potion.png" alt="A blue healing potion">'},
+ {m:'web',t:'Cadastro da guilda',l:'`<form>` junta campos. `<label for="x">` é o nome do campo e aponta para o `<input id="x">`. `type="email"` pede um e-mail. Um `<button>` envia.',x:'<form>\n  <label for="nick">Nickname</label>\n  <input id="nick" type="text">\n  <button>Save</button>\n</form>',task:'Crie um formulário com o label Email ligado a um input type="email" com id="email", e um botão Join.',c:'<h1>Guild Shop</h1>\n',ts:[['Tem um form','!!r.querySelector("form")'],['Tem input type="email" com id="email"','r.querySelector("form input#email")?.getAttribute("type") === "email"'],['O label aponta para o input','r.querySelector("label")?.getAttribute("for") === "email"'],['O botão diz Join','r.querySelector("form button")?.textContent.trim() === "Join"']],h:'<label for="email">Email</label>\n<input id="email" type="email">',s:'<h1>Guild Shop</h1>\n<form>\n  <label for="email">Email</label>\n  <input id="email" type="email">\n  <button>Join</button>\n</form>'},
+ {m:'web',fix:1,t:'Tags quebradas',l:'Uma tag sem fechar engole o que vem depois. Repare na pré-visualização: o texto fica todo grande. Toda tag de fechar tem a barra: `</h2>`.',x:'<h2>Title</h2>\n<p>Text</p>',task:'O título engoliu o parágrafo. Conserte as tags para ter um h2 "Prices" e um parágrafo "Potion: 10 gold" separados.',c:'<h2>Prices<h2>\n<p>Potion: 10 gold\n',ts:[['Só um h2','r.querySelectorAll("h2").length === 1'],['O h2 diz "Prices"','r.querySelector("h2")?.textContent.trim() === "Prices"'],['O parágrafo fica fora do h2','!r.querySelector("h2 p") && r.querySelector("p")?.textContent.trim() === "Potion: 10 gold"']],h:'Troque o segundo <h2> por </h2> e feche o </p>.',s:'<h2>Prices</h2>\n<p>Potion: 10 gold</p>'}
+]},
+{id:'css',n:'CSS',s:'{ }',c:'#b89bff',tr:'web',lv:'Iniciante',d:'O Ateliê de Cores: pinte, dimensione e organize a página com CSS.',f:[
+ {m:'web',t:'Tinta roxa',l:'O CSS fica dentro de `<style>`. Escreva o seletor (qual tag) e, entre chaves, `propriedade: valor;`. `color` muda a cor do texto.',x:'<style>\n  h2 { color: teal; }\n</style>',task:'Deixe o título h1 com a cor #9b5cff.',c:'<style>\n  \n</style>\n<h1>Color Studio</h1>\n',ts:[['O h1 está roxo (#9b5cff)','getComputedStyle(r.querySelector("h1")).color === "rgb(155, 92, 255)"']],h:'h1 { color: #9b5cff; }',s:'<style>\n  h1 { color: #9b5cff; }\n</style>\n<h1>Color Studio</h1>'},
+ {m:'web',t:'Tamanho da letra',l:'`font-size` muda o tamanho da letra. Medidas precisam de unidade, como `px`.',x:'p { font-size: 18px; }',task:'Deixe os parágrafos com letra de 20px e o título com 40px.',c:'<style>\n  \n</style>\n<h1>Color Studio</h1>\n<p>We paint everything.</p>\n',ts:[['p com 20px','getComputedStyle(r.querySelector("p")).fontSize === "20px"'],['h1 com 40px','getComputedStyle(r.querySelector("h1")).fontSize === "40px"']],h:'p { font-size: 20px; }\nh1 { font-size: 40px; }',s:'<style>\n  p { font-size: 20px; }\n  h1 { font-size: 40px; }\n</style>\n<h1>Color Studio</h1>\n<p>We paint everything.</p>'},
+ {m:'web',t:'O cartão',l:'Uma classe se seleciona com ponto: `.card`. `background-color` pinta o fundo e `padding` dá espaço por dentro.',x:'.note {\n  background-color: #eef;\n  padding: 8px;\n}',task:'Estilize .card com fundo #ffe08a e padding de 16px.',c:'<style>\n  \n</style>\n<div class="card">Rare potion: 50 gold</div>\n',ts:[['Fundo #ffe08a','getComputedStyle(r.querySelector(".card")).backgroundColor === "rgb(255, 224, 138)"'],['padding de 16px','getComputedStyle(r.querySelector(".card")).paddingTop === "16px"']],h:'.card { background-color: #ffe08a; padding: 16px; }',s:'<style>\n  .card {\n    background-color: #ffe08a;\n    padding: 16px;\n  }\n</style>\n<div class="card">Rare potion: 50 gold</div>'},
+ {m:'web',t:'Cantos e bordas',l:'`border: 2px solid cor` desenha uma borda. `border-radius` arredonda os cantos.',x:'.btn {\n  border: 1px solid black;\n  border-radius: 8px;\n}',task:'Dê ao .card uma borda de 2px solid #9b5cff e cantos de 12px.',c:'<style>\n  .card { padding: 16px; }\n</style>\n<div class="card">Rare potion: 50 gold</div>\n',ts:[['Borda de 2px','Math.round(parseFloat(getComputedStyle(r.querySelector(".card")).borderTopWidth)) === 2'],['Borda roxa sólida','getComputedStyle(r.querySelector(".card")).borderTopStyle === "solid" && getComputedStyle(r.querySelector(".card")).borderTopColor === "rgb(155, 92, 255)"'],['Cantos de 12px','getComputedStyle(r.querySelector(".card")).borderTopLeftRadius === "12px"']],h:'border: 2px solid #9b5cff;\nborder-radius: 12px;',s:'<style>\n  .card {\n    padding: 16px;\n    border: 2px solid #9b5cff;\n    border-radius: 12px;\n  }\n</style>\n<div class="card">Rare potion: 50 gold</div>'},
+ {m:'web',t:'Lado a lado',l:'`display: flex` coloca os filhos em linha. `justify-content: space-between` espalha os itens, um em cada ponta. `gap` dá espaço entre eles.',x:'.menu {\n  display: flex;\n  gap: 8px;\n}',task:'Faça o .row colocar os três itens lado a lado, espalhados com space-between.',c:'<style>\n  \n</style>\n<div class="row">\n  <span>Home</span>\n  <span>Shop</span>\n  <span>Guild</span>\n</div>\n',ts:[['.row usa flex','getComputedStyle(r.querySelector(".row")).display === "flex"'],['Itens espalhados','getComputedStyle(r.querySelector(".row")).justifyContent === "space-between"']],h:'.row { display: flex; justify-content: space-between; }',s:'<style>\n  .row {\n    display: flex;\n    justify-content: space-between;\n  }\n</style>\n<div class="row">\n  <span>Home</span>\n  <span>Shop</span>\n  <span>Guild</span>\n</div>'},
+ {m:'web',t:'No centro do palco',l:'Para centralizar algo dentro de uma caixa: `display: flex`, `justify-content: center` (horizontal) e `align-items: center` (vertical). A caixa precisa de altura.',x:'.box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100px;\n}',task:'Centralize o .gem dentro do .stage, na horizontal e na vertical.',c:'<style>\n  .stage { height: 160px; background: #1c0840; }\n  .gem { width: 40px; height: 40px; background: #d3a8ff; border-radius: 50%; }\n</style>\n<div class="stage">\n  <div class="gem"></div>\n</div>\n',ts:[['.stage usa flex','getComputedStyle(r.querySelector(".stage")).display === "flex"'],['Centro horizontal','getComputedStyle(r.querySelector(".stage")).justifyContent === "center"'],['Centro vertical','getComputedStyle(r.querySelector(".stage")).alignItems === "center"']],h:'Acrescente na regra .stage: display: flex; justify-content: center; align-items: center;',s:'<style>\n  .stage { height: 160px; background: #1c0840; display: flex; justify-content: center; align-items: center; }\n  .gem { width: 40px; height: 40px; background: #d3a8ff; border-radius: 50%; }\n</style>\n<div class="stage">\n  <div class="gem"></div>\n</div>'}
+]},
+{id:'sql',n:'SQL',s:'SQL',c:'#3fdcbf',tr:'dados',lv:'Iniciante',d:'A Biblioteca Proibida: faça perguntas ao banco de dados de livros e empréstimos.',db:BIBLIO,f:[
+ {m:'sql',t:'Abrindo os arquivos',l:'A biblioteca tem a tabela `books`, com as colunas id, title, author, published, pages e genre. `SELECT *` traz todas as colunas, e `FROM` diz de qual tabela.',x:'SELECT * FROM loans;',task:'Mostre todos os livros, com todas as colunas.',c:'',s:'SELECT * FROM books'},
+ {m:'sql',t:'Só o que importa',l:'No lugar do `*`, escreva só as colunas que você quer, separadas por vírgula.',x:'SELECT reader, days FROM loans;',task:'Mostre só o título (title) e o autor (author) de cada livro.',c:'',s:'SELECT title, author FROM books'},
+ {m:'sql',t:'Livros grossos',l:'`WHERE` filtra as linhas: só ficam as que passam na condição. Você pode usar `>`, `<`, `=` e `>=`.',x:"SELECT title FROM books\nWHERE genre = 'horror';",task:'Mostre o title e as pages dos livros com mais de 400 páginas.',c:'',ts:[['Usa WHERE',/\bWHERE\b/i]],s:'SELECT title, pages FROM books WHERE pages > 400'},
+ {m:'sql',t:'Linha do tempo',l:'`ORDER BY coluna` ordena o resultado. `ASC` vai do menor para o maior (é o padrão) e `DESC` faz o contrário.',x:'SELECT title, pages FROM books\nORDER BY pages DESC;',task:'Mostre title e published de todos os livros, do mais antigo para o mais novo.',c:'',o:1,ts:[['Usa ORDER BY',/ORDER\s+BY/i]],s:'SELECT title, published FROM books ORDER BY published'},
+ {m:'sql',t:'Contando gêneros',l:'`GROUP BY` junta as linhas iguais numa só, e `COUNT(*)` conta quantas linhas há em cada grupo.',x:'SELECT reader, COUNT(*)\nFROM loans\nGROUP BY reader;',task:'Mostre cada genre e quantos livros há nele.',c:'',ts:[['Usa GROUP BY',/GROUP\s+BY/i],['Usa COUNT',/COUNT\s*\(/i]],s:'SELECT genre, COUNT(*) FROM books GROUP BY genre'},
+ {m:'sql',t:'Quem levou o quê',l:'`JOIN` junta duas tabelas por uma coluna em comum. Em `loans`, a coluna book_id aponta para o id de `books`: `JOIN books ON books.id = loans.book_id`.',x:'SELECT loans.reader, loans.days\nFROM loans\nJOIN books ON books.id = loans.book_id;',task:'Mostre o leitor (reader) e o título (title) de cada empréstimo.',c:'SELECT \nFROM loans\n',ts:[['Usa JOIN',/\bJOIN\b/i]],s:'SELECT loans.reader, books.title FROM loans JOIN books ON books.id = loans.book_id'},
+ {m:'sql',fix:1,t:'Feitiço de busca quebrado',l:'Erros de SQL costumam ser palavras escritas errado ou faltando. Leia a consulta devagar, palavra por palavra.',x:'SELECT title FROM books\nWHERE pages < 300\nORDER BY title;',task:'Esta consulta deveria mostrar os títulos publicados depois de 1900, em ordem de publicação. Conserte.',c:'SELECT title FROM books\nWERE published > 1900\nORDER published\n',o:1,s:'SELECT title FROM books WHERE published > 1900 ORDER BY published'}
+]},
+{id:'algo',n:'Algoritmos',s:'Alg',c:'#ffb35c',tr:'sistemas',lv:'Iniciante',d:'O Robô Explorador: lógica com JavaScript de verdade. Guie o robô com comandos, laços e condições.',f:[
+ {m:'robo',t:'Em frente',l:'O robô entende JavaScript. move() anda uma casa para a frente. Leve o robô até o cristal.',x:'move();\nmove();',i:[{m:['R...*'],c:'move();\n'}]},
+ {m:'robo',t:'Virando',l:'turnLeft() e turnRight() giram o robô sem sair do lugar. O robô começa virado para a direita.',x:'move();\nturnRight();\nmove();',i:[{m:['R..#','##.#','##.*'],c:'move();\nmove();\n'}]},
+ {m:'robo',t:'Laço for',l:'Um laço for repete um bloco. Desta vez, use no máximo 3 linhas.',x:'for (let i = 0; i < 5; i++) {\n  move();\n}',i:[{m:['R.........*'],c:'',max:3}]},
+ {m:'robo',t:'Escada',l:'Repita um padrão de vários comandos dentro do laço. Limite: 7 linhas.',x:'for (let i = 0; i < 3; i++) {\n  move();\n  turnLeft();\n}',i:[{m:['R.####','#..###','##..##','###..#','####.*'],c:'',max:7}]},
+ {m:'robo',t:'Corredor sem fim',l:'frontIsClear() devolve true se a casa da frente está livre. Com while, o robô anda até a parede sem você contar as casas. Limite: 3 linhas.',x:'while (frontIsClear()) {\n  move();\n}',i:[{m:['R.............*'],c:'',max:3}]},
+ {m:'robo',t:'Curva dupla',l:'Junte laços e giros. atGoal() diz se o robô já chegou ao cristal; o sinal ! inverte uma condição.',x:'while (!atGoal()) {\n  // ...\n}',i:[{m:['R.....','#####.','#####.','*.....'],c:''}]}
+]},
+{id:'cli',n:'Linha de comando',s:'&gt;_',c:'#8ff5c4',tr:'ferramentas',lv:'Iniciante',d:'O Calabouço das Pastas: navegue e crie arquivos sem mouse, como quem trabalha com servidores.',f:[
+ {m:'term',t:'Navegando',l:'pwd mostra onde você está. ls lista o que tem na pasta. cd entra numa pasta, e cd .. volta uma.',x:'$ pwd\n/home/aluno\n$ ls\nprojetos/  leia-me.txt\n$ cd projetos',i:[{fs:FS1,cwd:HOME,ms:[
+  {p:'Descubra em que pasta você está.',h:'pwd',ok:(s,t)=>t[0]==='pwd'},
+  {p:'Liste o que existe aqui.',h:'ls',ok:(s,t)=>t[0]==='ls'},
+  {p:'Entre na pasta projetos.',h:'cd projetos',ok:s=>aqui(s)==='home/aluno/projetos'},
+  {p:'Mostre o conteúdo de notas.txt.',h:'cat notas.txt',ok:(s,t)=>t[0]==='cat'&&/notas\.txt$/.test(t[1]||'')},
+  {p:'Volte para a pasta de cima.',h:'cd ..',ok:s=>aqui(s)==='home/aluno'}]}]},
+ {m:'term',t:'Criando arquivos',l:'mkdir cria uma pasta, touch cria um arquivo vazio, echo "texto" > arquivo escreve nele, e cat mostra o conteúdo.',x:'$ mkdir site\n$ cd site\n$ touch index.html\n$ echo "Hi" > index.html\n$ cat index.html',i:[{fs:FS1,cwd:HOME,ms:[
+  {p:'Crie uma pasta chamada site.',h:'mkdir site',ok:s=>ehPasta(s,'home/aluno/site')},
+  {p:'Entre na pasta site.',h:'cd site',ok:s=>aqui(s)==='home/aluno/site'},
+  {p:'Crie o arquivo index.html.',h:'touch index.html',ok:s=>ehArq(s,'home/aluno/site/index.html')},
+  {p:'Escreva <h1>Hi</h1> dentro do arquivo com echo.',h:'echo "<h1>Hi</h1>" > index.html',ok:s=>/Hi/.test(pega(s,'home/aluno/site/index.html')||'')},
+  {p:'Mostre o conteúdo do arquivo.',h:'cat index.html',ok:(s,t)=>t[0]==='cat'}]}]},
+ {m:'term',t:'Arrumando a bagunça',l:'cp copia, mv move ou renomeia e rm apaga (sem lixeira!). Para pastas, use cp -r e rm -r.',x:'$ cp nota.txt copia.txt\n$ mv copia.txt velha.txt\n$ rm velha.txt',i:[{fs:FS1,cwd:HOME,ms:[
+  {p:'Entre na pasta projetos.',h:'cd projetos',ok:s=>aqui(s)==='home/aluno/projetos'},
+  {p:'Faça uma cópia de jogo.py chamada backup.py.',h:'cp jogo.py backup.py',ok:s=>ehArq(s,'home/aluno/projetos/backup.py')&&ehArq(s,'home/aluno/projetos/jogo.py')},
+  {p:'Renomeie notas.txt para todo.txt.',h:'mv notas.txt todo.txt',ok:s=>ehArq(s,'home/aluno/projetos/todo.txt')&&!ehArq(s,'home/aluno/projetos/notas.txt')},
+  {p:'Apague o backup.py.',h:'rm backup.py',ok:s=>!ehArq(s,'home/aluno/projetos/backup.py')&&ehArq(s,'home/aluno/projetos/todo.txt')},
+  {p:'Liste a pasta para conferir.',h:'ls',ok:(s,t)=>t[0]==='ls'}]}]}
+]},
+{id:'git',n:'Git e GitHub',s:'Git',c:'#ff9a6b',tr:'ferramentas',lv:'Intermediário',d:'O Livro das Versões: salve pontos da história do projeto e trabalhe em ramos.',f:[
+ {m:'term',t:'Primeiro commit',l:'git init cria o repositório. git add escolhe os arquivos do próximo ponto da história, git commit -m "mensagem" salva esse ponto e git log mostra a história.',x:'$ git init\n$ git add index.html\n$ git commit -m "first page"\n$ git log',i:[{fs:FS2,cwd:['home','aluno','site'],ms:[
+  {p:'Transforme a pasta num repositório Git.',h:'git init',ok:s=>s.git.on},
+  {p:'Veja o estado dos arquivos.',h:'git status',ok:(s,t)=>t[0]==='git'&&t[1]==='status'},
+  {p:'Prepare o index.html para o commit.',h:'git add index.html',ok:s=>s.git.stage.some(p=>p.endsWith('index.html'))},
+  {p:'Faça um commit com a mensagem "first page".',h:'git commit -m "first page"',ok:s=>s.git.commits.length>0},
+  {p:'Veja a história do projeto.',h:'git log',ok:(s,t)=>t[0]==='git'&&t[1]==='log'}]}]},
+ {m:'term',t:'Ramos',l:'Um ramo (branch) é uma linha paralela da história. git switch -c nome cria o ramo e entra nele; git switch main volta.',x:'$ git switch -c menu\n$ touch menu.html\n$ git add .\n$ git commit -m "add menu"',i:[{fs:FS2,cwd:['home','aluno','site'],git:true,ms:[
+  {p:'Crie o ramo menu e entre nele.',h:'git switch -c menu',ok:s=>s.git.branch==='menu'},
+  {p:'Crie o arquivo menu.html.',h:'touch menu.html',ok:s=>ehArq(s,'home/aluno/site/menu.html')},
+  {p:'Adicione todos os arquivos ao stage.',h:'git add .',ok:s=>s.git.stage.some(p=>p.endsWith('menu.html'))},
+  {p:'Faça um commit com a mensagem "add menu".',h:'git commit -m "add menu"',ok:s=>s.git.commits.length>=2},
+  {p:'Volte para o ramo main.',h:'git switch main',ok:s=>s.git.branch==='main'}]}]}
+]}
+];
+
+const MEDALHAS=[
+ {id:'m1',n:'Primeiro passo',d:'Complete uma fase.',ok:e=>e.fases>=1},
+ {id:'m3',n:'Perfeição',d:'Faça 3 estrelas numa fase.',ok:e=>e.tres>=1},
+ {id:'mpol',n:'Poliglota',d:'Jogue em 5 mundos diferentes.',ok:e=>e.mundos>=5},
+ {id:'mmun',n:'Mundo completo',d:'Termine todas as fases de um mundo.',ok:e=>e.completos>=1},
+ {id:'mbug',n:'Conserta-tudo',d:'Conserte 3 códigos quebrados.',ok:e=>e.porModo.fix>=3},
+ {id:'mrob',n:'Robótica',d:'Complete todas as fases do robô.',ok:e=>e.porModo.robo>=6},
+ {id:'mter',n:'Mãos no terminal',d:'Complete todas as fases de terminal.',ok:e=>e.porModo.term>=5},
+ {id:'mseq',n:'Sequência de 3',d:'Jogue 3 dias seguidos.',ok:e=>e.seq>=3},
+ {id:'mniv',n:'Nível 5',d:'Chegue ao nível 5.',ok:e=>e.nivel>=5}
+];
+const RANKS=['Bit','Byte','Kilobyte','Megabyte','Gigabyte','Terabyte','Petabyte'];
+
+/* ---------- progresso ---------- */
+let S={xp:0,best:{},dias:[],diario:'',med:[],nome:'Thai',log:{},q:null};
+const H=window.claude?.hot;
+function salvar(){try{localStorage.setItem('arcade.v1',JSON.stringify(S))}catch(e){}}
+H?.snapshot?.(()=>S);
+const nivel=()=>1+Math.floor(S.xp/120);
+function seq(){const d=[...new Set(S.dias)].sort();if(!d.length)return 0;let n=1;for(let i=d.length-1;i>0;i--){const a=new Date(d[i]+'T12:00'),b=new Date(d[i-1]+'T12:00');if(Math.round((a-b)/864e5)===1)n++;else break}const ult=new Date(d[d.length-1]+'T12:00'),h=new Date(hoje()+'T12:00');return Math.round((h-ult)/864e5)>1?0:n}
+function estat(){const e={fases:0,tres:0,mundos:0,completos:0,porModo:{fix:0,robo:0,term:0},seq:seq(),nivel:nivel()};for(const w of W){let tocou=0,todas=1;w.f.forEach((f,i)=>{const b=S.best[w.id+'-'+i]||0;if(b){e.fases++;tocou=1;if(b===3)e.tres++;if(f.m in e.porModo)e.porModo[f.m]++;if(f.fix)e.porModo.fix++}else todas=0});e.mundos+=tocou;e.completos+=todas}return e}
+function estrelasTot(){return Object.values(S.best).reduce((a,b)=>a+b,0)}
+function topo(){const n=nivel();$('#sNivel').textContent=n;$('#sRank').textContent='· '+RANKS[Math.min(n-1,RANKS.length-1)];$('#sXp').textContent=S.xp;$('#sBarra').style.width=(S.xp%120)/1.2+'%';$('#sSeq').textContent=seq();$('#sEst').textContent=estrelasTot()}
+function marcarDia(){const h=hoje();if(!S.dias.includes(h))S.dias.push(h);S.dias=S.dias.slice(-60)}
+function checarMedalhas(){const e=estat(),novas=[];for(const m of MEDALHAS)if(!S.med.includes(m.id)&&m.ok(e)){S.med.push(m.id);novas.push(m)}return novas}
+
+/* ---------- desenho ---------- */
+const KW=new Set('def return if elif else for while in and or not import from as class function const let var new public private static void int double String string bool boolean true false True False None null print SELECT FROM WHERE GROUP BY ORDER HAVING JOIN ON COUNT AVG SUM UPDATE SET IS NULL AND DESC ASC include using async await require extends this git'.split(' '));
+function hl(code){const re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|--[^\n]*|#\s[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(\d+(?:\.\d+)?)\b|([A-Za-z_]\w*)/g;let o='',u=0,m;while((m=re.exec(code))){o+=esc(code.slice(u,m.index));u=re.lastIndex;if(m[1])o+='<span class="cm">'+esc(m[1])+'</span>';else if(m[2])o+='<span class="st">'+esc(m[2])+'</span>';else if(m[3])o+='<span class="nu">'+m[3]+'</span>';else o+=KW.has(m[4])?'<span class="kw">'+m[4]+'</span>':esc(m[4])}return o+esc(code.slice(u))}
+const cod=c=>'<pre class="cod">'+hl(c)+'</pre>';
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>';
+const est=n=>'<span class="estrelas" aria-label="'+n+' de 3 estrelas">'+[0,1,2].map(i=>'<span class="'+(i<n?'on':'')+'">'+STAR+'</span>').join('')+'</span>';
+const ico=k=>'<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+MODOS[k].i+'</svg></span>';
+
+let trilha='todas',limpar=[];
+const parar=()=>{limpar.forEach(f=>f());limpar=[]};
+function mapa(){
+ $('#filtros').innerHTML=TRILHAS.map(([k,n])=>'<button data-t="'+k+'" aria-pressed="'+(k===trilha)+'">'+n+'</button>').join('');
+ $('#mapa').innerHTML=W.filter(w=>trilha==='todas'||w.tr===trilha).map(w=>{const feitas=w.f.filter((f,i)=>S.best[w.id+'-'+i]).length,p=Math.round(feitas/w.f.length*100);return '<button class="mundo vidro" data-w="'+w.id+'" style="--c:'+w.c+'"><span class="orbe" style="--p:'+p+'"><span class="anel"></span>'+w.s+'</span><h3>'+w.n+'</h3><p>'+esc(w.d)+'</p><span class="tags"><span class="tag">'+w.lv+'</span><span class="tag">'+feitas+' de '+w.f.length+' fases</span></span></button>'}).join('');
+ $('#modos').innerHTML=Object.keys(MODOS).map(k=>'<div class="modo vidro">'+ico(k)+'<h3>'+MODOS[k].n+'</h3><p>'+MODOS[k].d+'</p></div>').join('');
+ $('#medalhas').innerHTML=MEDALHAS.map(m=>'<div class="med vidro'+(S.med.includes(m.id)?'':' off')+'">'+med(MIC[m.id][0],MIC[m.id][1],'#e9c47c')+'<b>'+m.n+'</b>'+m.d+'</div>').join('');
+ diario();painel();topo();
+}
+/* desafio do dia */
+function idDia(){const todos=[];W.forEach(w=>w.f.forEach((f,k)=>{if(CODIGO.has(f.m))todos.push([w,k])}));let x=0;for(const c of hoje())x=(x*31+c.charCodeAt(0))%9973;return todos[x%todos.length]}
+function diario(){const[w,k]=idDia(),f=w.f[k],feito=S.diario===hoje();
+ $('#dia').innerHTML='<div><span class="tag">'+w.n+' · '+MODOS[f.m].n+'</span><h3 style="font-size:30px;margin:12px 0 8px">'+esc(f.t)+'</h3><p style="margin:0 0 16px">'+esc(f.task)+'</p>'+(feito?'<p class="msg bom">Você venceu o desafio de hoje. Volte amanhã!</p>':'<button class="bt" id="aceitar">Aceitar desafio</button>')+'</div>'+cod(f.x);
+ if(!feito)$('#aceitar').onclick=()=>jogar(w,k)}
+function palco(html){parar();$('#inicio').hidden=true;$('#palco').hidden=false;$('#palcoBox').innerHTML=html;window.scrollTo(0,0)}
+function inicio(){parar();$('#palco').hidden=true;$('#inicio').hidden=false;mapa()}
+const W$=id=>W.find(w=>w.id===id);
+
+function abrirMundo(id){const w=W$(id);
+ palco('<div style="--c:'+w.c+'"><button class="voltar" data-ir="inicio">← Mapa</button><div class="mcab"><span class="orbe" style="--p:0;width:84px;height:84px;font-size:22px">'+w.s+'</span><div><h2>'+w.n+'</h2><p>'+esc(w.d)+'</p></div></div><div class="trilha">'+w.f.map((f,i)=>{const b=S.best[w.id+'-'+i]||0,lib=i===0||S.best[w.id+'-'+(i-1)];return '<button class="fase vidro" data-f="'+i+'"'+(lib?'':' disabled')+'><span class="num">'+(i+1)+'</span><span class="meio"><b>'+esc(f.t)+'</b><small>'+MODOS[f.m].n+(lib?'':' · termine a fase anterior')+'</small></span>'+est(b)+'</button>'}).join('')+'</div></div>');
+ $('#palcoBox .trilha').onclick=e=>{const b=e.target.closest('.fase');if(b&&!b.disabled)licao(w,+b.dataset.f)};
+}
+function licao(w,k){const f=w.f[k];if(CODIGO.has(f.m)||DIRETO.has(f.m))return jogar(w,k);
+ palco('<div style="--c:'+w.c+'"><button class="voltar" data-mundo="'+w.id+'">← '+w.n+'</button><div class="licao vidro"><div><span class="tag">Fase '+(k+1)+' · '+MODOS[f.m].n+'</span><h2>'+esc(f.t)+'</h2><p>'+esc(f.l)+'</p><div class="como"><b>Como jogar:</b> '+MODOS[f.m].d+'</div><div class="acoes"><button class="bt" id="jogar">Jogar</button></div></div><div>'+cod(f.x)+'</div></div></div>');
+ $('#jogar').onclick=()=>jogar(w,k);
+}
+function jogar(w,k){const f=w.f[k];
+ palco('<div style="--c:'+w.c+'"><button class="voltar" data-mundo="'+w.id+'">← Sair da fase</button><h2 style="font-size:28px;margin:6px 0 16px">'+esc(f.t)+'</h2><div class="jogo vidro" id="jogo"></div></div>');
+ MOTOR[f.m]($('#jogo'),f,n=>fim(w,k,n),w,k);
+}
+const nota=r=>r>=1?3:r>=.66?2:r>=.34?1:0;
+function fim(w,k,n){const id=w.id+'-'+k,antes=S.best[id]||0;let xp=0;if(n>antes){xp=(antes?0:20)+(n-antes)*10;S.best[id]=n}ganhar(xp);if(n){marcarDia();const q=qHoje();q.fases++;q.est+=n;const[dw,dk]=idDia();if(dw===w&&dk===k&&S.diario!==hoje()){ganhar(15);xp+=15;S.diario=hoje();q.ok=true}}const novas=checarMedalhas();salvar();topo();const prox=k+1<w.f.length&&n?k+1:-1;
+ palco('<div class="res vidro" style="--c:'+w.c+'">'+est(n)+'<h2>'+(n===3?'Perfeito!':n?'Fase concluída':'Quase lá')+'</h2><p class="sub" style="margin:0 auto 10px">'+(n?'Você ganhou':'Faça pelo menos 1 estrela para liberar a próxima fase.')+'</p>'+(n?'<p class="ganho">+'+xp+' XP</p>':'')+(xp===0&&n?'<p class="sub" style="margin:0 auto">Para ganhar mais XP aqui, supere sua melhor marca.</p>':'')+(novas.length?'<p><b>Medalha nova!</b></p><div class="novas">'+novas.map(m=>'<div class="med vidro">'+med(MIC[m.id][0],MIC[m.id][1],'#e9c47c')+'<b>'+m.n+'</b></div>').join('')+'</div>':'')+'<div class="acoes" style="justify-content:center;margin-top:24px">'+(prox>=0?'<button class="bt" id="prox">Próxima fase</button>':'')+'<button class="bt2" id="denovo">Jogar de novo</button><button class="bt2" data-mundo="'+w.id+'">Voltar a '+w.n+'</button></div></div>');
+ if(prox>=0)$('#prox').onclick=()=>licao(w,prox);$('#denovo').onclick=()=>jogar(w,k);
+}
+const fb=(el,bom,txt,botao,acao)=>{const d=document.createElement('div');d.className='fb '+(bom?'bom':'mau');d.innerHTML='<p><b>'+(bom?'Isso!':'Ops.')+'</b> '+esc(txt||'')+'</p><button class="bt">'+botao+'</button>';el.appendChild(d);const b=d.querySelector('button');b.onclick=acao;b.focus({preventScroll:true});d.scrollIntoView({block:'nearest'})};
+
+/* ---------- execução de código de verdade ---------- */
+const PYW=`importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+let py;const pronto=loadPyodide().then(p=>{py=p;postMessage({pronto:1})}).catch(x=>postMessage({falhou:String(x)}));
+onmessage=async e=>{await pronto;const{code,ts}=e.data;const out=[];py.setStdout({batched:s=>out.push(s)});py.setStderr({batched:s=>out.push(s)});py.setStdin({stdin:()=>{throw new Error("input() is not available here")}});const g=py.globals.get("dict")();let err=null;const res=[];try{await py.runPythonAsync(code,{globals:g})}catch(x){err=String(x.message||x)}g.set("_out",out.join("\\n"));g.set("_src",code);if(!err)for(const t of ts){try{res.push(py.runPython(t,{globals:g})===true)}catch(x){res.push(false)}}g.destroy();postMessage({out:out.join("\\n"),err,res})}`;
+let pyW=null,pyPronto=false;const pyAvisos=new Set();
+function pyWorker(){if(pyW)return pyW;pyPronto=false;pyW=new Worker(URL.createObjectURL(new Blob([PYW],{type:'text/javascript'})));
+ pyW.addEventListener('message',e=>{if(e.data.pronto){pyPronto=true;pyAvisos.forEach(f=>f('pronto'))}else if(e.data.falhou){pyAvisos.forEach(f=>f('falhou'));pyW.terminate();pyW=null}});
+ pyW.addEventListener('error',()=>{pyAvisos.forEach(f=>f('falhou'));pyW&&pyW.terminate();pyW=null});return pyW}
+function rodaPy(code,ts){return new Promise(ok=>{const w=pyWorker();if(!w)return ok({err:'CARGA'});const tm=setTimeout(()=>{w.terminate();pyW=null;ok({err:'TEMPO',out:'',res:[]})},pyPronto?6000:90000);const h=e=>{if(e.data.pronto||e.data.falhou){if(e.data.falhou){clearTimeout(tm);w.removeEventListener('message',h);ok({err:'CARGA'})}return}clearTimeout(tm);w.removeEventListener('message',h);ok(e.data)};w.addEventListener('message',h);w.postMessage({code,ts})})}
+const JSW='onmessage=e=>{const{code,ts,pre}=e.data;const out=[];const fmt=v=>typeof v==="string"?v:(()=>{try{return JSON.stringify(v)}catch(x){return String(v)}})();const con={log:(...a)=>out.push(a.map(fmt).join(" ")),error:(...a)=>out.push(a.map(fmt).join(" ")),warn:(...a)=>out.push(a.map(fmt).join(" "))};let res=[],err=null;try{if(pre)(0,eval)(pre);res=new Function("console","$out","$src",code+"\\n;return ["+ts.map(t=>"(()=>{try{return !!("+t+")}catch(_){return false}})()").join(",")+"];")(con,()=>out.join("\\n"),code)}catch(x){err=x.name+": "+x.message}postMessage({out:out.join("\\n"),err,res})}';
+const jsURL=URL.createObjectURL(new Blob([JSW],{type:'text/javascript'}));
+function rodaJs(code,ts,pre){return new Promise(ok=>{const w=new Worker(jsURL);const tm=setTimeout(()=>{w.terminate();ok({err:'TEMPO',out:'',res:[]})},pre?12000:3000);w.onmessage=e=>{clearTimeout(tm);w.terminate();ok(e.data)};w.onerror=e=>{clearTimeout(tm);w.terminate();ok({err:e.message||'Erro',out:'',res:[]})};w.postMessage({code,ts,pre})})}
+let alaP=null;
+const alaCarrega=()=>alaP||(alaP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/alasql/4.4.0/alasql.min.js';s.onload=ok;s.onerror=()=>{alaP=null;no()};document.head.appendChild(s)}));
+function rodaSql(code,setup){const q=code.trim().replace(/;\s*$/,'');if(!q)return{err:'Escreva uma consulta.'};if(q.includes(';'))return{err:'Escreva só uma consulta por vez.'};const db=new alasql.Database();db.exec(setup);try{const r=db.exec(q);return{rows:Array.isArray(r)?r:[]}}catch(x){return{err:String(x.message||x)}}}
+const ERRPT={NameError:'Um nome não existe. Confira se a variável ou função foi criada e se está escrita igual.',SyntaxError:'Erro de sintaxe: falta ou sobra algum símbolo (dois-pontos, parênteses, aspas, chaves).',IndentationError:'Recuo errado: o bloco dentro de if, for ou def precisa de 4 espaços.',TypeError:'Tipos misturados ou uso errado de um valor (por exemplo, somar texto com número).',ZeroDivisionError:'Divisão por zero.',IndexError:'Você pediu uma posição que não existe na lista.',KeyError:'Essa chave não existe no dicionário.',AttributeError:'Esse valor não tem esse método ou propriedade.',ReferenceError:'Um nome não existe. Quase sempre é erro de digitação.',RangeError:'Um valor fora do permitido.'};
+function explica(err){if(err==='TEMPO')return'Seu código demorou demais. Algum laço está sem fim?';if(err==='CARGA')return'Não consegui carregar o Python. Confira a internet e tente de novo.';const linhas=String(err).trim().split('\n').filter(Boolean),ult=linhas[linhas.length-1]||err;const tipo=(ult.match(/^(\w+Error)/)||[])[1];const ln=(String(err).match(/line (\d+)/g)||[]).pop();return(tipo&&ERRPT[tipo]?ERRPT[tipo]+' ':'')+(ln&&tipo&&tipo!=='TEMPO'?'('+ln.replace('line','linha')+') ':'')+'\n'+ult}
+const txtL=s=>s.split('\n\n').map(p=>'<p>'+esc(p).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>').join('');
+function tabela(rows){if(!rows.length)return'<p class="api">Nenhuma linha.</p>';const cols=Object.keys(rows[0]);return'<div class="scroll"><table class="res"><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+rows.slice(0,30).map(r=>'<tr>'+cols.map(c=>'<td>'+esc(r[c]??'NULL')+'</td>').join('')+'</tr>').join('')+'</table></div>'+(rows.length>30?'<p class="api">+'+(rows.length-30)+' linhas</p>':'')}
+const linhasV=r=>r.map(o=>JSON.stringify(Object.values(o).map(v=>typeof v==='number'?+v.toFixed(4):v)));
+
+function codigo(el,f,end,w,k){
+ const L=f.m,id=w.id+'-'+k,chave='arcade.cod.'+id;let falhas=0,viuSol=false,venceu=false;
+ const salvo=(()=>{try{return localStorage.getItem(chave)}catch(e){return null}})();
+ const ts=f.m==='sql'?[['O resultado é igual ao esperado',null]].concat(f.ts||[]):(f.ts||[]);
+ el.style.maxWidth='none';
+ el.innerHTML='<div class="ide"><div class="missao"><span class="tag">'+MODOS[L].n+'</span><div class="licao-t">'+txtL(f.l)+'</div><p class="rot">Exemplo</p>'+cod(f.x)+'<div class="tarefa"><b>Sua missão</b><p>'+esc(f.task)+'</p></div><ul class="checks" id="checks">'+ts.map((t,i)=>'<li data-i="'+i+'"><span class="s"></span>'+esc(t[0])+'</li>').join('')+'</ul></div><div class="lado"><label class="rot" for="ed">Seu código'+(L==='sql'?' (SQL)':L==='web'?' (HTML e CSS)':L==='py'?' (Python)':' (JavaScript)')+'</label><textarea class="ed" id="ed" spellcheck="false" autocapitalize="off">'+esc(salvo??f.c)+'</textarea><div class="acoes"><button class="bt" id="rodar">Rodar ▸</button><button class="bt2" id="dica">Dica</button><button class="bt2" id="sol" hidden>Ver solução</button><button class="bt2" id="reset">Recomeçar</button><span class="api" id="atalho">Ctrl + Enter também roda</span></div><p class="msg" id="estado"></p>'+(L==='web'?'<p class="rot">Pré-visualização</p><div class="previa" id="previa"></div>':'<p class="rot">'+(L==='sql'?'Resultado':'Saída')+'</p><div class="saida" id="saida"><span class="api">Rode o código para ver o resultado aqui.</span></div>')+'</div></div>';
+ const ed=el.querySelector('#ed'),est=el.querySelector('#estado'),btR=el.querySelector('#rodar'),saida=el.querySelector('#saida');
+ const marca=res=>{el.querySelectorAll('#checks li').forEach((li,i)=>{li.className=res[i]?'ok':'no'})};
+ let raiz=null;
+ if(L==='web'){const h=el.querySelector('#previa');raiz=h.attachShadow({mode:'open'});const pinta=()=>{raiz.innerHTML='<style>:host{all:initial;display:block;font:16px/1.5 system-ui,sans-serif;color:#1d1830;background:#fff;padding:18px;min-height:220px}</style>'+ed.value};pinta();let tm;ed.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(pinta,200)});raiz._pinta=pinta}
+ ed.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ed.setRangeText(L==='py'?'    ':'  ',ed.selectionStart,ed.selectionEnd,'end')}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();rodar()}});
+ ed.addEventListener('input',()=>{try{localStorage.setItem(chave,ed.value)}catch(e){}});
+ el.querySelector('#dica').onclick=()=>{est.className='msg';est.innerHTML='<b>Dica:</b> '+esc(f.h||'Releia a lição e o exemplo ao lado.').replace(/\n/g,'<br>')};
+ el.querySelector('#sol').onclick=()=>{viuSol=true;est.className='msg';est.innerHTML='<b>Uma solução possível</b> (estude e depois escreva do seu jeito):'+cod(f.s)};
+ el.querySelector('#reset').onclick=()=>{ed.value=f.c;try{localStorage.removeItem(chave)}catch(e){}raiz?._pinta();ed.focus()};
+ if(L==='py'&&!pyPronto){est.className='msg';est.textContent='Preparando o Python... (só demora na primeira vez)';btR.disabled=true;const av=s=>{if(s==='pronto'){est.textContent='Python pronto. Escreva e rode!';btR.disabled=false}else{est.className='msg mau';est.textContent='Não consegui carregar o Python. Confira a internet e recarregue.';btR.disabled=false}pyAvisos.delete(av)};pyAvisos.add(av);limpar.push(()=>pyAvisos.delete(av));pyWorker()}
+ if(L==='sql'){alaCarrega().catch(()=>{est.className='msg mau';est.textContent='Não consegui carregar o banco de dados. Confira a internet.'})}
+ const conclui=res=>{marca(res);const ok=res.length&&res.every(Boolean);if(!ok){falhas++;if(falhas>=2)el.querySelector('#sol').hidden=false;est.className='msg mau';est.textContent='Ainda não. Veja as missões em vermelho ao lado e tente de novo.';return}
+  if(venceu)return;venceu=true;est.className='msg bom';est.textContent='Funcionou!';const n=viuSol?1:falhas===0?3:falhas<=2?2:1;fb(el,true,'Todas as missões cumpridas'+(falhas?' depois de '+(falhas+1)+' tentativas':' de primeira')+'.','Concluir fase',()=>end(n))};
+ async function rodar(){if(btR.disabled)return;btR.disabled=true;est.className='msg';est.textContent='Rodando...';const code=ed.value;
+  try{
+   if(L==='py'||L==='js'){const r=await(L==='py'?rodaPy(code,ts.map(t=>t[1])):rodaJs(code,ts.map(t=>t[1]),f.pre));saida.innerHTML=(r.out?'<pre>'+esc(r.out)+'</pre>':'')+(r.err?'<pre class="er">'+esc(explica(r.err))+'</pre>':'')+(!r.out&&!r.err?'<span class="api">(o código rodou, mas não mostrou nada)</span>':'');if(r.err){falhas++;marca(ts.map(()=>false));if(falhas>=2)el.querySelector('#sol').hidden=false;est.className='msg mau';est.textContent='O código deu erro. Leia a mensagem na saída.'}else conclui(r.res)}
+   else if(L==='sql'){await alaCarrega();const r=rodaSql(code,w.db);if(r.err){falhas++;saida.innerHTML='<pre class="er">Erro na consulta. Confira as palavras (SELECT, FROM, WHERE, ORDER BY...) e os nomes das colunas.\n'+esc(r.err)+'</pre>';marca(ts.map(()=>false));if(falhas>=2)el.querySelector('#sol').hidden=false;est.className='msg mau';est.textContent='A consulta deu erro.'}
+    else{const esp=rodaSql(f.s,w.db).rows;let a=linhasV(r.rows),b=linhasV(esp);if(!f.o){a=a.slice().sort();b=b.slice().sort()}const igual=a.length===b.length&&a.every((x,i)=>x===b[i]);saida.innerHTML=tabela(r.rows)+(igual?'':'<p class="api">Esperado: '+esp.length+' linha(s) com '+Object.keys(esp[0]||{}).length+' coluna(s)'+(f.o?', nessa ordem':'')+'. Você trouxe '+r.rows.length+' linha(s) com '+Object.keys(r.rows[0]||{}).length+' coluna(s).</p>');conclui(ts.map((t,i)=>i===0?igual:t[1].test(code)))}}
+   else{raiz._pinta();await new Promise(r=>requestAnimationFrame(r));conclui(ts.map(t=>{try{return!!new Function('r','return ('+t[1]+')')(raiz)}catch(e){return false}}))}
+  }catch(x){est.className='msg mau';est.textContent='Algo deu errado ao rodar: '+(x.message||x)}
+  btR.disabled=false}
+ btR.onclick=rodar;
+}
+
+/* ---------- motores dos jogos ---------- */
+const MOTOR={
+py(el,f,end,w,k){codigo(el,f,end,w,k)},js(el,f,end,w,k){codigo(el,f,end,w,k)},web(el,f,end,w,k){codigo(el,f,end,w,k)},sql(el,f,end,w,k){codigo(el,f,end,w,k)},
+
+robo(el,f,end){const it=f.i[0],m=it.m,R=m.length,C=Math.max(...m.map(r=>r.length));let tent=0,anim=0;
+ let sr=0,sc=0;m.forEach((row,i)=>{const j=row.indexOf('R');if(j>=0){sr=i;sc=j}});
+ const BOT='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#e8ecff"/><circle cx="20" cy="20" r="15" fill="none" stroke="#7ff0ff" stroke-width="2"/><rect x="22" y="13" width="9" height="14" rx="4" fill="#10122a"/><circle cx="27" cy="17" r="2" fill="#7ff0ff"/><circle cx="27" cy="23" r="2" fill="#7ff0ff"/></svg>';
+ const GEM='<svg viewBox="0 0 24 24"><path d="M12 2l8 8-8 12L4 10z" fill="#ffa6dc"/><path d="M12 2l8 8H4z" fill="#cdbaff"/></svg>';
+ const salvo=(()=>{try{return localStorage.getItem('arcade.robo.'+f.t)}catch(e){return null}})();
+ el.innerHTML='<div class="robo"><div><div class="grade" id="gr" style="grid-template-columns:repeat('+C+',1fr)">'+m.map(r=>r.padEnd(C,'#').split('').map(ch=>'<div class="cel '+(ch==='#'?'p':ch==='*'?'g':'')+'">'+(ch==='*'?GEM:'')+'</div>').join('')).join('')+'<div class="bot" id="bot" style="width:'+100/C+'%;height:'+100/R+'%">'+BOT+'</div></div><p class="api">Comandos: <code>move()</code> <code>turnLeft()</code> <code>turnRight()</code> <code>frontIsClear()</code> <code>atGoal()</code>'+(it.max?' · Limite: <b>'+it.max+' linhas</b>':'')+'</p></div><div><label for="edRobo" class="perg" style="display:block;margin-top:0">Seu código (JavaScript)</label><textarea class="ed" id="edRobo" spellcheck="false">'+esc(salvo??it.c)+'</textarea><div class="acoes"><button class="bt" id="rodar">Rodar</button><button class="bt2" id="dica">Ver exemplo</button></div><p class="msg" id="msg"></p></div></div>';
+ const bot=el.querySelector('#bot'),svg=bot.querySelector('svg'),msg=el.querySelector('#msg'),ed=el.querySelector('#edRobo');
+ const poe=(r,c,d)=>{bot.style.transform='translate('+c*100+'%,'+r*100+'%)';svg.style.transform='rotate('+d*90+'deg)'};poe(sr,sc,0);
+ ed.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ed.setRangeText('  ',ed.selectionStart,ed.selectionEnd,'end')}});
+ ed.addEventListener('input',()=>{try{localStorage.setItem('arcade.robo.'+f.t,ed.value)}catch(e){}});
+ el.querySelector('#dica').onclick=()=>{msg.className='msg';msg.innerHTML='Exemplo da lição:'+cod(f.x)};
+ const WK='onmessage=e=>{const{code,m}=e.data;const g=m.map(r=>r.split(""));let r=0,c=0,d=0;g.forEach((row,i)=>row.forEach((ch,j)=>{if(ch==="R"){r=i;c=j}}));const D=[[0,1],[1,0],[0,-1],[-1,0]];const st=[];let n=0,err=null;const free=(a,b)=>!!(g[a]&&g[a][b]&&g[a][b]!=="#");const lim=()=>{if(++n>3000)throw new Error("LIMITE")};function move(){lim();const a=r+D[d][0],b=c+D[d][1];if(!free(a,b))throw new Error("BATEU");r=a;c=b;st.push([r,c,d])}function turnLeft(){lim();d=(d+3)%4;st.push([r,c,d])}function turnRight(){lim();d=(d+1)%4;st.push([r,c,d])}function frontIsClear(){lim();return free(r+D[d][0],c+D[d][1])}function atGoal(){lim();return g[r][c]==="*"}try{new Function("move","turnLeft","turnRight","frontIsClear","atGoal",code)(move,turnLeft,turnRight,frontIsClear,atGoal)}catch(x){err=x.name==="SyntaxError"?"SINTAXE: "+x.message:x.message}postMessage({st,err,goal:g[r][c]==="*"})}';
+ const url=URL.createObjectURL(new Blob([WK],{type:'text/javascript'}));limpar.push(()=>{URL.revokeObjectURL(url);clearTimeout(anim)});
+ el.querySelector('#rodar').onclick=()=>{const code=ed.value,linhas=code.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('//')).length;clearTimeout(anim);poe(sr,sc,0);msg.className='msg';
+  if(it.max&&linhas>it.max){msg.className='msg mau';msg.textContent='Seu código tem '+linhas+' linhas; o limite é '+it.max+'. Use um laço!';return}
+  tent++;msg.textContent='Rodando...';const wk=new Worker(url);const tmo=setTimeout(()=>{wk.terminate();msg.className='msg mau';msg.textContent='Seu código não terminou. Algum laço está sem fim?'},1500);
+  wk.onmessage=e=>{clearTimeout(tmo);wk.terminate();const{st,err,goal}=e.data;let i=0;const vel=st.length>40?70:230;
+   const anda=()=>{if(i<st.length){const[r,c,d]=st[i++];poe(r,c,d);anim=setTimeout(anda,vel);return}
+    if(err==='BATEU'){msg.className='msg mau';msg.textContent='O robô bateu na parede. Confira os giros.'}
+    else if(err==='LIMITE'){msg.className='msg mau';msg.textContent='Passos demais: o robô andou em círculos?'}
+    else if(err){msg.className='msg mau';msg.textContent=err.startsWith('SINTAXE')?'Erro de sintaxe: confira parênteses, chaves e ponto e vírgula. ('+err.slice(9)+')':'Erro: '+err+'. Os comandos se escrevem assim: move(), turnLeft()...'}
+    else if(goal){msg.className='msg bom';msg.textContent='Chegou ao cristal!';fb(el,true,'Tentativas: '+tent+'.','Concluir fase',()=>end(tent===1?3:tent<=3?2:1))}
+    else{msg.className='msg mau';msg.textContent='O código terminou, mas o robô não chegou ao cristal.'}};
+   anda()};
+  wk.onerror=()=>{clearTimeout(tmo);wk.terminate();msg.className='msg mau';msg.textContent='Não consegui rodar este código.'};
+  wk.postMessage({code,m:m.map(r=>r.padEnd(C,'#'))});
+ }},
+
+term(el,f,end){const it=f.i[0],s={fs:JSON.parse(JSON.stringify(it.fs)),cwd:[...it.cwd],git:{on:!!it.git,stage:[],commits:it.git?[{m:'first page',b:'main'}]:[],branch:'main',branches:['main'],trk:{}}};
+ if(it.git){const d=pega(s,s.cwd.join('/'));for(const k in d)if(typeof d[k]==='string')s.git.trk[s.cwd.join('/')+'/'+k]=d[k]}
+ let mi=0,erros=0,dicas=0;const hist=[];let hi=0;
+ el.innerHTML='<div class="term"><div class="tela" id="tela"><pre id="saida">Terminal de treino. Digite help para ver os comandos.\n</pre><form id="tf"><span class="pr" id="pr"></span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Comando"></form></div><div><p class="perg" style="margin-top:0">Missões</p><ol class="missoes" id="ms"></ol><div class="acoes"><button class="bt2" id="dc">Mostrar dica</button></div><p class="msg" id="dmsg"></p></div></div>';
+ const saida=el.querySelector('#saida'),inp=el.querySelector('#cmd'),tela=el.querySelector('#tela');
+ const caminho=()=>{const p='/'+s.cwd.join('/');return p.startsWith('/home/aluno')?'~'+p.slice(11):p};
+ const pr=()=>el.querySelector('#pr').textContent='aluno@arcade:'+caminho()+(s.git.on?' ('+s.git.branch+')':'')+'$';
+ const lista=()=>el.querySelector('#ms').innerHTML=it.ms.map((x,i)=>'<li class="'+(i<mi?'feita':i===mi?'agora':'')+'">'+(i<mi?'✓ ':'')+esc(x.p)+'</li>').join('');
+ const out=(t,cls)=>{const sp=document.createElement('span');if(cls)sp.className=cls;sp.textContent=t+'\n';saida.appendChild(sp);tela.scrollTop=tela.scrollHeight};
+ const res=a=>{let p=a.startsWith('/')?[]:a.startsWith('~')?[...HOME]:[...s.cwd];for(const g of a.replace(/^~\/?/,'').split('/')){if(g==='..')p.pop();else if(g&&g!=='.')p.push(g)}return p};
+ const pai=p=>pega(s,p.slice(0,-1).join('/'));
+ const naPasta=()=>pega(s,s.cwd.join('/'));
+ const arqs=(d,base)=>{let r=[];for(const k in d){const p=base+'/'+k;if(typeof d[k]==='string')r.push(p);else r=r.concat(arqs(d[k],p))}return r};
+ const rel=p=>p.startsWith(s.cwd.join('/')+'/')?p.slice(s.cwd.join('/').length+1):'/'+p;
+ const G={
+  init(){if(s.git.on)return'Reinitialized existing Git repository';s.git.on=true;return'Initialized empty Git repository in /'+s.cwd.join('/')+'/.git/'},
+  status(){const todos=arqs(naPasta(),s.cwd.join('/'));const st=s.git.stage,un=todos.filter(p=>!st.includes(p)&&s.git.trk[p]!==pega(s,p));let o='On branch '+s.git.branch;if(st.length)o+='\nChanges to be committed:\n'+st.map(p=>'\t'+(p in s.git.trk?'modified:   ':'new file:   ')+rel(p)).join('\n');if(un.length)o+='\nUntracked or modified files:\n'+un.map(p=>'\t'+rel(p)).join('\n')+'\n(use "git add <file>..." to include in what will be committed)';if(!st.length&&!un.length)o+='\nnothing to commit, working tree clean';return o},
+  add(t){if(!t[2])return'Nothing specified, nothing added.';const todos=arqs(naPasta(),s.cwd.join('/'));const alvo=t[2]==='.'||t[2]==='-A'?todos.filter(p=>s.git.trk[p]!==pega(s,p)):[res(t[2]).join('/')];for(const p of alvo){if(!ehArq(s,p))return"fatal: pathspec '"+t[2]+"' did not match any files";if(!s.git.stage.includes(p))s.git.stage.push(p)}return''},
+  commit(t){const i=t.indexOf('-m');if(i<0||!t[i+1])return'Use: git commit -m "mensagem"';if(!s.git.stage.length)return'nothing to commit (use "git add" first)';const h=Math.random().toString(16).slice(2,9);s.git.commits.push({m:t[i+1],b:s.git.branch,h});const n=s.git.stage.length;s.git.stage.forEach(p=>s.git.trk[p]=pega(s,p));s.git.stage=[];return'['+s.git.branch+' '+h+'] '+t[i+1]+'\n '+n+' file(s) changed'},
+  log(){return s.git.commits.slice().reverse().map(c=>'commit '+(c.h||'a1b2c3d')+' ('+c.b+')\n    '+c.m).join('\n\n')||'fatal: your current branch has no commits yet'},
+  branch(t){if(t[2]){if(s.git.branches.includes(t[2]))return"fatal: a branch named '"+t[2]+"' already exists";s.git.branches.push(t[2]);return''}return s.git.branches.map(b=>(b===s.git.branch?'* ':'  ')+b).join('\n')},
+  switch(t){const cria=t[2]==='-c'||t[2]==='-b',nome=cria?t[3]:t[2];if(!nome)return'Diga o nome do ramo.';if(cria){if(s.git.branches.includes(nome))return"fatal: a branch named '"+nome+"' already exists";s.git.branches.push(nome)}else if(!s.git.branches.includes(nome))return"fatal: invalid reference: "+nome;s.git.branch=nome;return(cria?"Switched to a new branch '":"Switched to branch '")+nome+"'"},
+  push(){return'(simulado) Enviando para origin/'+s.git.branch+'... pronto.'},
+  pull(){return'(simulado) Already up to date.'}
+ };G.checkout=G.switch;
+ const roda=linha=>{const t=(linha.match(/"[^"]*"|'[^']*'|\S+/g)||[]).map(x=>x.replace(/^["']|["']$/g,''));const c=t[0];if(!c)return;
+  const ER=x=>{out(x,'er');erros++};
+  switch(c){
+   case'help':out('pwd  ls  cd  mkdir  touch  cat  echo  rm  mv  cp  clear\ngit init | status | add | commit -m | log | branch | switch [-c] | push | pull');break;
+   case'pwd':out('/'+s.cwd.join('/'));break;
+   case'ls':{const p=t.find((x,i)=>i&&!x.startsWith('-'));const d=p?pega(s,res(p).join('/')):naPasta();if(!d||typeof d!=='object'){ER("ls: cannot access '"+p+"': No such file or directory");break}out(Object.keys(d).sort().map(k=>typeof d[k]==='object'?k+'/':k).join('  ')||'(pasta vazia)');break}
+   case'cd':{const p=t[1]?res(t[1]):[...HOME];if(!ehPasta(s,p.join('/'))&&p.length){ER('cd: '+t[1]+': No such file or directory');break}s.cwd=p;break}
+   case'mkdir':{if(!t[1]){ER('mkdir: missing operand');break}const p=res(t[t.length-1]),d=pai(p);if(!d||typeof d!=='object'){ER('mkdir: cannot create directory');break}if(d[p.at(-1)]!==undefined){ER("mkdir: cannot create directory '"+t[1]+"': File exists");break}d[p.at(-1)]={};break}
+   case'touch':{if(!t[1]){ER('touch: missing file operand');break}const p=res(t[1]),d=pai(p);if(!d||typeof d!=='object'){ER('touch: No such file or directory');break}if(d[p.at(-1)]===undefined)d[p.at(-1)]='';break}
+   case'cat':{const v=t[1]&&pega(s,res(t[1]).join('/'));if(typeof v!=='string'){ER('cat: '+(t[1]||'')+': No such file');break}out(v||'(arquivo vazio)');break}
+   case'echo':{const i=t.findIndex(x=>x==='>'||x==='>>');if(i<0){out(t.slice(1).join(' '));break}const txt=t.slice(1,i).join(' '),p=res(t[i+1]||''),d=pai(p);if(!t[i+1]||!d||typeof d!=='object'){ER('echo: destino inválido');break}d[p.at(-1)]=t[i]==='>>'&&typeof d[p.at(-1)]==='string'?d[p.at(-1)]+'\n'+txt:txt;break}
+   case'rm':{const r=t.includes('-r')||t.includes('-rf'),a=t.find((x,i)=>i&&!x.startsWith('-'));const p=a?res(a):[],d=pai(p),v=d&&d[p.at(-1)];if(v===undefined){ER("rm: cannot remove '"+(a||'')+"': No such file");break}if(typeof v==='object'&&!r){ER("rm: cannot remove '"+a+"': Is a directory (use rm -r)");break}delete d[p.at(-1)];break}
+   case'mv':case'cp':{const a=t.filter((x,i)=>i&&!x.startsWith('-'));if(a.length<2){ER(c+': missing operand');break}const p1=res(a[0]),d1=pai(p1),v=d1&&d1[p1.at(-1)];if(v===undefined){ER(c+": cannot stat '"+a[0]+"'");break}if(typeof v==='object'&&c==='cp'&&!t.includes('-r')){ER('cp: -r not specified; omitting directory');break}let p2=res(a[1]);if(ehPasta(s,p2.join('/')))p2=[...p2,p1.at(-1)];const d2=pai(p2);if(!d2||typeof d2!=='object'){ER(c+': destino inválido');break}d2[p2.at(-1)]=JSON.parse(JSON.stringify(v));if(c==='mv')delete d1[p1.at(-1)];break}
+   case'clear':saida.textContent='';break;
+   case'git':{const sub=t[1];if(!sub||!G[sub]){ER("git: '"+(sub||'')+"' is not a git command (tente help)");break}if(sub!=='init'&&!s.git.on){ER('fatal: not a git repository (use git init)');break}const o=G[sub](t);if(o)out(o,/^fatal|^Nothing|^Use|^Diga/.test(o)?'er':'');if(/^fatal/.test(o||''))erros++;break}
+   default:ER(c+': comando não encontrado (digite help)');
+  }
+  if(mi<it.ms.length&&it.ms[mi].ok(s,t)){mi++;lista();el.querySelector('#dmsg').textContent='';if(mi===it.ms.length){out('\n✓ Todas as missões cumpridas!','pr');inp.disabled=true;fb(el.querySelector('.term').parentNode,true,'Comandos com erro: '+erros+'. Dicas usadas: '+dicas+'.','Concluir fase',()=>end(erros+dicas<=2?3:erros+dicas<=5?2:1))}}
+ };
+ el.querySelector('#tf').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();out(el.querySelector('#pr').textContent+' '+v,'pr');inp.value='';if(v){hist.push(v);hi=hist.length}roda(v);pr()};
+ inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hi>0){inp.value=hist[--hi];e.preventDefault()}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||''}});
+ tela.onclick=()=>inp.focus({preventScroll:true});
+ el.querySelector('#dc').onclick=()=>{if(mi<it.ms.length){dicas++;el.querySelector('#dmsg').innerHTML='Tente: <code>'+esc(it.ms[mi].h)+'</code>'}};
+ pr();lista();inp.focus({preventScroll:true});
+}
+};
+
+/* ---------- salão (painel) ---------- */
+const IC={crown:'M3 8l4 4 5-7 5 7 4-4-2 11H5z',sword:'M14 3h7v7L9 22l-3-3zM5 15l4 4M3 21l3-3',star:'M12 2l3 7 7 .6-5.4 4.7L18 22l-6-3.8L6 22l1.4-7.7L2 9.6 9 9z',potion:'M9 2h6M10 2v6L5 18a3 3 0 0 0 3 4h8a3 3 0 0 0 3-4l-5-10V2M7 15h10',scroll:'M6 4h11a3 3 0 0 1 0 6H8M6 4a3 3 0 0 0 0 6h2v8a3 3 0 0 0 3 3h7a3 3 0 0 0 3-3v-1H11',crystal:'M12 2l6 7-6 13-6-13zM6 9h12M12 2v20',axe:'M14 4l6 6M9 9a6 6 0 0 1 8-6l4 4a6 6 0 0 1-6 8zM12 12l-9 9',shield:'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM12 7v10M8 11h8',book:'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z',key:'M8 15a4 4 0 1 1 0-.01M11 12l9-9M17 6l3 3M15 8l2 2',ring:'M12 8a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM9 2h6l-3 6z',orb:'M12 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8 22h8M9 11a3 3 0 0 1 3-3',bow:'M5 3c8 3 11 9 8 18M5 3l8 18M3 12h14M15 10l2 2-2 2',hourglass:'M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10',check:'M5 12l5 5 9-10',seta:'M5 12h14M13 6l6 6-6 6',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4'};
+const svgI=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';
+const med=(k,a,aro,cl)=>'<span class="medalhao '+(cl||'')+'" style="--a:'+a+';--aro:'+aro+'">'+(IC[k]?svgI(k):k)+'</span>';
+const RELIQ={py:'orb',dados:'crystal',html:'scroll',css:'potion',js:'crown',react:'ring',node:'key',sql:'book',java:'shield',cpp:'axe',cs:'bow',algo:'hourglass',cli:'sword',git:'star'};
+const MIC={m1:['sword','#9b5cff'],m3:['star','#4f8bff'],mpol:['scroll','#c25cff'],mmun:['crown','#ff4fb0'],mbug:['axe','#ff5c7a'],mrob:['hourglass','#ffb35c'],mter:['key','#5fe0c8'],mseq:['potion','#b05cff'],mniv:['shield','#e9c47c']};
+const ORN='<svg class="orn" viewBox="0 0 120 24" aria-hidden="true"><path d="M60 2l7 10-7 10-7-10z" fill="#d3a8ff"/><path d="M2 12h40M78 12h40" stroke="#b98cff" stroke-width="1.5"/><path d="M42 12c4-8 10-8 11 0M78 12c-4-8-10-8-11 0M42 12c4 8 10 8 11 0M78 12c-4 8-10 8-11 0" fill="none" stroke="#e8d6ff" stroke-width="1.5"/></svg>';
+const ORNB=ORN.replace('class="orn"','class="orn b"');
+const ESTRELAS=n=>Array.from({length:n},(_,i)=>{const x=(i*137)%700,y=(i*53)%260,r=(i%3)*.5+.6;return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" opacity="'+(.3+(i%4)*.15)+'"/>'}).join('');
+const ARTE_H='<svg class="arte" viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1478"/><stop offset=".6" stop-color="#1c0b3d"/><stop offset="1" stop-color="#0c0618"/></linearGradient><radialGradient id="hl"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e2ccff" stop-opacity=".7"/><stop offset="1" stop-color="#e2ccff" stop-opacity="0"/></radialGradient><linearGradient id="hp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a33c2"/><stop offset=".6" stop-color="#2a1052"/><stop offset="1" stop-color="#12071f"/></linearGradient><linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#0c0618" stop-opacity="0"/><stop offset="1" stop-color="#0c0618" stop-opacity=".97"/></linearGradient><radialGradient id="ho"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#7ff0ff"/><stop offset="1" stop-color="#7ff0ff" stop-opacity="0"/></radialGradient></defs><rect width="700" height="440" fill="url(#hc)"/>'+ESTRELAS(40)+'<circle cx="610" cy="78" r="95" fill="url(#hl)" opacity=".55"/><circle cx="610" cy="78" r="30" fill="#efe2ff"/><path fill="#160930" d="M560 330V215h12v-28l9-24 9 24v28h12v-48l11-30 11 30v48h14v-72l14-38 14 38v72h12v-34l10-22 10 22v34h22v115z"/><g fill="#c79bff" opacity=".8"><rect x="618" y="210" width="5" height="9"/><rect x="646" y="196" width="5" height="9"/><rect x="590" y="226" width="5" height="8"/></g><path fill="#1d0c3c" d="M0 340L120 260 220 316 330 244 460 326 560 286 700 336V440H0z"/><ellipse cx="350" cy="350" rx="360" ry="40" fill="#9b5cff" opacity=".14"/><line x1="530" y1="150" x2="505" y2="440" stroke="#7a5a32" stroke-width="7" stroke-linecap="round"/><circle cx="532" cy="140" r="34" fill="url(#ho)"/><circle cx="532" cy="140" r="11" fill="#e9fdff"/><path d="M420 96c-62 0-96 56-102 122-5 56-24 120-46 222h296c-22-102-41-166-46-222-6-66-40-122-102-122z" fill="url(#hp)" stroke="#b98cff" stroke-opacity=".55" stroke-width="2"/><path d="M420 128c-33 0-53 31-53 68 0 33 22 57 53 57s53-24 53-57c0-37-20-68-53-68z" fill="#07030f"/><circle cx="402" cy="198" r="12" fill="#7ff0ff" opacity=".25"/><circle cx="438" cy="198" r="12" fill="#7ff0ff" opacity=".25"/><circle cx="402" cy="198" r="5" fill="#bff8ff"/><circle cx="438" cy="198" r="5" fill="#bff8ff"/><text x="420" y="338" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="38" font-weight="600" fill="#d3a8ff" opacity=".9">&lt;/&gt;</text><rect width="700" height="440" fill="url(#hf)"/></svg>';
+const ARTE_E='<svg class="arte" viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b0c4f"/><stop offset=".7" stop-color="#3d1070"/><stop offset="1" stop-color="#12061f"/></linearGradient><radialGradient id="el"><stop offset="0" stop-color="#ff3d4f"/><stop offset=".55" stop-color="#c0102c"/><stop offset=".56" stop-color="#ff3d4f" stop-opacity=".35"/><stop offset="1" stop-color="#ff3d4f" stop-opacity="0"/></radialGradient><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#12061f" stop-opacity="0"/><stop offset="1" stop-color="#12061f" stop-opacity=".95"/></linearGradient></defs><rect width="520" height="440" fill="url(#ec)"/>'+ESTRELAS(24)+'<circle cx="300" cy="110" r="120" fill="url(#el)"/><path fill="#0e0418" d="M250 300V190h14v-40l10-30 10 30v40h14v-70l13-40 13 40v70h16v-46l11-28 11 28v46h14v-30l9-20 9 20v30h20v-60l12-34 12 34v60h20v190H250z"/><g fill="#ff8a5c"><rect x="306" y="170" width="5" height="9"/><rect x="340" y="200" width="5" height="9"/><rect x="390" y="190" width="5" height="9"/></g><path fill="#1a0830" d="M0 330L140 270 250 300 520 260V440H0z"/><path d="M0 380c120-40 260-30 520-70V440H0z" fill="#9b5cff" opacity=".16"/><rect width="520" height="440" fill="url(#ef)"/></svg>';
+const ARTE_C='<svg class="arte" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25104a"/><stop offset="1" stop-color="#0d0618"/></linearGradient><radialGradient id="cc2"><stop offset="0" stop-color="#c79bff" stop-opacity=".8"/><stop offset="1" stop-color="#c79bff" stop-opacity="0"/></radialGradient><linearGradient id="cc3" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#0d0618" stop-opacity="0"/><stop offset="1" stop-color="#0d0618" stop-opacity=".96"/></linearGradient></defs><rect width="400" height="330" fill="url(#cc1)"/><g fill="none" stroke="#5a3a9a" stroke-width="10" opacity=".7"><path d="M210 330V120a50 50 0 0 1 100 0v210"/><path d="M320 330V90a40 40 0 0 1 80 0v240"/></g><path d="M230 330V130a30 30 0 0 1 60 0v200z" fill="#9b5cff" opacity=".25"/><circle cx="120" cy="150" r="90" fill="url(#cc2)" opacity=".5"/><path d="M40 190l80-20 80 20v30l-80-18-80 18z" fill="#3a2456"/><path d="M40 180l80-18v40l-80 18zM200 180l-80-18v40l80 18z" fill="#e8dcc0"/><path d="M120 162v40" stroke="#b9a77e" stroke-width="2"/><circle cx="88" cy="186" r="12" fill="none" stroke="#c79bff" stroke-width="2"/><path d="M150 180h30M150 188h24M150 196h28" stroke="#9a8a6a" stroke-width="2"/><rect x="250" y="40" width="22" height="70" rx="3" fill="#5a2aa0"/><path d="M250 110l11 12 11-12" fill="#5a2aa0"/><rect width="400" height="330" fill="url(#cc3)"/></svg>';
+const CENA=[
+ '<svg class="arte" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="q1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3f78"/><stop offset="1" stop-color="#0b0f22"/></linearGradient><linearGradient id="qf" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#090716" stop-opacity="0"/><stop offset="1" stop-color="#090716" stop-opacity=".95"/></linearGradient></defs><rect width="200" height="200" fill="url(#q1)"/><circle cx="140" cy="46" r="20" fill="#dff1ff" opacity=".9"/><circle cx="140" cy="46" r="40" fill="#9fd4ff" opacity=".15"/><g fill="#0a1830"><path d="M10 200l22-90 22 90zM40 200l26-120 26 120zM120 200l24-100 24 100zM160 200l20-80 20 80z"/></g><path d="M78 150l10-30 6 14 10-6-4 22z" fill="#c9d6ff" opacity=".85"/><rect width="200" height="200" fill="url(#qf)"/></svg>',
+ '<svg class="arte" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="q2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1240"/><stop offset="1" stop-color="#0c0618"/></linearGradient><radialGradient id="q2g"><stop offset="0" stop-color="#ffc06b"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient><linearGradient id="qf2" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#090716" stop-opacity="0"/><stop offset="1" stop-color="#090716" stop-opacity=".95"/></linearGradient></defs><rect width="200" height="200" fill="url(#q2)"/><circle cx="100" cy="110" r="60" fill="url(#q2g)" opacity=".7"/><path d="M40 200V100a60 60 0 0 1 120 0v100h-20V104a40 40 0 0 0-80 0v96z" fill="#3b2a52" stroke="#6b52a0" stroke-width="2"/><g fill="#c79bff"><path d="M30 150l6-12 6 12zM158 140l6-14 6 14z"/></g><rect width="200" height="200" fill="url(#qf2)"/></svg>',
+ '<svg class="arte" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="q3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1478"/><stop offset="1" stop-color="#120822"/></linearGradient><linearGradient id="q3c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e2ff"/><stop offset=".5" stop-color="#b47cff"/><stop offset="1" stop-color="#5a1fc2"/></linearGradient><linearGradient id="qf3" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#090716" stop-opacity="0"/><stop offset="1" stop-color="#090716" stop-opacity=".95"/></linearGradient></defs><rect width="200" height="200" fill="url(#q3)"/><circle cx="100" cy="80" r="62" fill="#b47cff" opacity=".2"/><path d="M100 18l34 44-34 70-34-70z" fill="url(#q3c)"/><path d="M66 62h68M100 18v114" stroke="#fff" stroke-opacity=".5"/><path d="M50 70l8 4-8 4-4 8-4-8-8-4 8-4 4-8zM158 40l6 3-6 3-3 6-3-6-6-3 6-3 3-6z" fill="#fff" opacity=".8"/><rect width="200" height="200" fill="url(#qf3)"/></svg>'];
+const QD=[
+ {t:'Caçada do dia',d:q=>Math.min(q.fases,2)+' / 2 fases concluídas',p:q=>Math.min(1,q.fases/2),xp:40},
+ {t:'Desafio do Oráculo',d:q=>q.ok?'Desafio vencido':'Vença o desafio do dia',p:q=>q.ok?1:0,xp:25},
+ {t:'Chuva de estrelas',d:q=>Math.min(q.est,5)+' / 5 estrelas ganhas',p:q=>Math.min(1,q.est/5),xp:60}];
+const ARC={web:'Arcanista da Web',dados:'Vidente dos Dados',sistemas:'Artífice de Sistemas',ferramentas:'Xamã do Terminal',seguranca:'Sentinela Cibernética'};
+const EVN=['Noite da Lua Rubra','Torneio das Runas','Eclipse do Laço','Cerco ao Castelo Bug'];
+const RIV=[['Morgana Byte',1900,38,'#e9c47c'],['Ravi Stack',1300,30,'#7fb8ff'],['Lyra Null',820,22,'#c79bff'],['Dante Loop',380,14,'#ff8a9e']];
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function ganhar(x){S.xp+=x;S.log=S.log||{};const h=hoje();S.log[h]=(S.log[h]||0)+x;const ks=Object.keys(S.log).sort();while(ks.length>40)delete S.log[ks.shift()]}
+function qHoje(){if(!S.q||S.q.d!==hoje())S.q={d:hoje(),fases:0,est:0,ok:false,res:[]};return S.q}
+function semanaXP(off){const d=new Date(),seg=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7-7*off);return Array.from({length:7},(_,i)=>(S.log||{})[fmt(new Date(seg.getFullYear(),seg.getMonth(),seg.getDate()+i))]||0)}
+function grafico(){const svg=$('#graf');if(!svg)return;const w=Math.max(220,svg.clientWidth),h=170,pd=16,base=h-26;const v=semanaXP(0),mx=Math.max(20,...v),hj=(new Date().getDay()+6)%7;
+ const pt=v.map((x,i)=>[pd+i*(w-2*pd)/6,base-10-(x/mx)*(base-44)]);let d='M'+pt[0];for(let i=1;i<7;i++){const[a,b]=pt[i-1],[c,e]=pt[i],m=(a+c)/2;d+=' C'+m+','+b+' '+m+','+e+' '+c+','+e}
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.innerHTML='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe0c8" stop-opacity=".45"/><stop offset="1" stop-color="#5fe0c8" stop-opacity="0"/></linearGradient></defs>'+pt.map(p=>'<line x1="'+p[0]+'" x2="'+p[0]+'" y1="'+p[1]+'" y2="'+base+'" stroke="#fff" stroke-opacity=".07"/>').join('')+'<path d="'+d+' L'+pt[6][0]+','+base+' L'+pt[0][0]+','+base+'Z" fill="url(#ga)"/><path d="'+d+'" fill="none" stroke="#5fe0c8" stroke-width="2.5"/><line x1="'+pt[hj][0]+'" x2="'+pt[hj][0]+'" y1="'+pt[hj][1]+'" y2="'+base+'" stroke="#8ff5e0" stroke-dasharray="3 4"/>'+pt.map((p,i)=>i<=hj?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===hj?7:4)+'" fill="'+(i===hj?'#c8fff4':'#0d0b1c')+'" stroke="#5fe0c8" stroke-width="2"'+(i===hj?' style="filter:drop-shadow(0 0 8px #5fe0c8)"':'')+'/>':'').join('')+'<text x="'+Math.min(w-34,Math.max(34,pt[hj][0]))+'" y="'+Math.max(14,pt[hj][1]-16)+'" text-anchor="middle" fill="#f3eeff" font-size="14" font-family="Barlow">'+v[hj]+' XP</text>'+['S','T','Q','Q','S','S','D'].map((l,i)=>'<text x="'+pt[i][0]+'" y="'+(h-4)+'" text-anchor="middle" font-size="14" font-family="Barlow" fill="'+(i===hj?'#fff':'#a99bcf')+'" font-weight="'+(i===hj?700:400)+'">'+l+'</text>').join('')}
+const ro=new ResizeObserver(()=>grafico());
+let editandoNome=false;
+function painel(){
+ const n=nivel(),dentro=S.xp%120,q=qHoje();
+ const tri={web:0,dados:0,sistemas:0,ferramentas:0,seguranca:0};W.forEach(w=>w.f.forEach((f,i)=>tri[w.tr]+=S.best[w.id+'-'+i]||0));
+ const top=Object.entries(tri).sort((a,b)=>b[1]-a[1])[0],classe=top[1]?ARC[top[0]]:'Aprendiz de Runas',perf=Object.values(S.best).filter(b=>b===3).length;
+ const atr=[['sword','Web',tri.web],['orb','Dados',tri.dados],['shield','Sistemas',tri.sistemas],['axe','Ferramentas',tri.ferramentas],['key','Segurança',tri.seguranca],['star','Perfeição',perf]];
+ const maxA=Math.max(...atr.map(a=>a[2]));
+ const heroi='<div class="vidro cartao heroi c7">'+ARTE_H+'<div class="topo-h"><span class="pilula">Nível '+n+'</span><span class="pilula">'+svgI('crystal')+estrelasTot()+' estrelas</span></div><div><div class="classe">'+classe+' · Guilda do Arcade</div>'+(editandoNome?'<span class="nome"><input id="nomeInp" maxlength="14" value="'+esc(S.nome)+'" aria-label="Seu nome de jogador"></span>':'<button class="nome" id="nomeBt" title="Clique para mudar o nome">'+esc(S.nome)+'</button>')+'<div class="xpinfo"><span><b>'+dentro+' /</b> 120 XP</span><span>'+(120-dentro)+' XP para o nível '+(n+1)+'</span></div><div class="barra"><i style="width:'+dentro/1.2+'%"></i></div><div class="atrib">'+atr.map(a=>'<div>'+svgI(a[0])+'<span><small>'+a[1]+'</small><b class="'+(a[2]&&a[2]===maxA?'top':'')+'">'+a[2]+'</b></span></div>').join('')+'</div></div></div>';
+ const sem=Math.floor((Date.now()/864e5+3)/7),ew=W[sem%W.length],ept=ew.f.reduce((a,f,i)=>a+(S.best[ew.id+'-'+i]||0),0),emx=ew.f.length*3;
+ const ag=new Date(),fimS=new Date(ag.getFullYear(),ag.getMonth(),ag.getDate()+7-(ag.getDay()+6)%7),ms=fimS-ag,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);
+ const evento='<div class="vidro cartao evento c5">'+ARTE_E+'<span class="pilula ped">Evento · '+dd+'d '+hh+'h restantes</span><h3>'+EVN[sem%EVN.length]+'</h3><p style="margin:0;color:#d9ccf5">Esta semana o desafio é no mundo <b>'+ew.n+'</b>. Junte todas as estrelas dele.</p><div class="fila"><div><small>'+ept+' / '+emx+' estrelas</small><div class="barra v"><i style="width:'+ept/emx*100+'%"></i></div></div><button class="bt" data-w="'+ew.id+'">Entrar</button></div></div>';
+ const feitas=QD.filter((x,i)=>q.res.includes(i)).length,hr=24-new Date().getHours();
+ const missoes='<div class="vidro cartao c7">'+ORN+'<div class="lin-ttl"><span style="color:#e9c47c;display:grid">'+svgI('scroll')+'</span><h3 class="ttl">Missões do dia</h3><span class="dir">'+feitas+' de 3 resgatadas · renova em '+hr+'h</span></div><div class="qcards">'+QD.map((x,i)=>{const p=x.p(q),res=q.res.includes(i);return '<div class="qcard">'+CENA[i]+'<div class="lt"><span class="pilula" style="font-size:13px;padding:3px 10px">+'+x.xp+' XP</span>'+(res?'<span class="check" title="Resgatada">'+svgI('check')+'</span>':p>=1?'<button class="resg" data-q="'+i+'">Resgatar</button>':p>0?'<span class="ativa">Ativa</span>':'')+'</div><div><h4>'+x.t+'</h4><p>'+x.d(q)+'</p><div class="barra t"><i style="width:'+p*100+'%"></i></div></div></div>'}).join('')+'</div>'+ORNB+'</div>';
+ const s0=semanaXP(0).reduce((a,b)=>a+b,0),s1=semanaXP(1).reduce((a,b)=>a+b,0),pc=s1?Math.round((s0-s1)/s1*100):null;
+ const semana='<div class="vidro cartao semana c5"><div class="lin-ttl"><h3 class="ttl">XP desta semana</h3>'+(pc!==null?'<span class="louro">'+(pc>=0?'↑ +':'↓ ')+pc+'%</span>':'<span class="louro">semana nova</span>')+'</div><div class="num-g">'+s0+'<small>XP</small></div><svg id="graf" role="img" aria-label="XP ganho em cada dia desta semana"></svg></div>';
+ let cw=W.find(w=>{const k=w.f.filter((f,i)=>S.best[w.id+'-'+i]).length;return k>0&&k<w.f.length})||W.find(w=>w.f.some((f,i)=>!S.best[w.id+'-'+i]))||W[0];
+ const cf=cw.f.filter((f,i)=>S.best[cw.id+'-'+i]).length,cp=Math.min(cf,cw.f.length-1);
+ const capitulo='<div class="vidro cartao capitulo c4">'+ARTE_C+'<span class="pilula" style="position:absolute;top:22px;left:22px">Capítulo '+(W.indexOf(cw)+1)+'</span><h3>'+cw.n+'</h3><div class="pontos">'+cw.f.map((f,i)=>(i?'<s></s>':'')+'<i class="'+(S.best[cw.id+'-'+i]?'f':i===cp?'a':'n')+'"></i>').join('')+'</div><div class="rod"><div><small>Fase '+(cp+1)+' de '+cw.f.length+'</small><b>'+esc(cw.f[cp].t)+'</b></div><button class="seta" data-lic="'+cw.id+'" data-k="'+cp+'" aria-label="Jogar a fase '+esc(cw.f[cp].t)+'">'+svgI('seta')+'</button></div></div>';
+ const achadas=W.filter(w=>S.best[w.id+'-0']).length;
+ const inv='<div class="vidro cartao c4">'+ORN+'<div class="lin-ttl"><h3 class="ttl">Inventário</h3><span class="dir">'+achadas+' / '+W.length+'</span></div><div class="inv">'+W.map(w=>{const tem=S.best[w.id+'-0'],todo=w.f.every((f,i)=>S.best[w.id+'-'+i]);return '<button class="slot'+(tem?'':' off')+(todo?' ouro':'')+'" style="--c:'+w.c+'" data-w="'+w.id+'" title="'+w.n+(tem?(todo?': relíquia dourada':': relíquia encontrada'):': ainda escondida')+'" aria-label="Relíquia de '+w.n+'">'+svgI(tem?(RELIQ[w.id]||'orb'):'lock')+'</button>'}).join('')+'</div></div>';
+ const dias=Math.max(0,Math.floor((new Date()-new Date(2026,11,1))/864e5));
+ const todos=RIV.map(([nm,b,g,c])=>({nm,xp:b+g*dias,c})).concat({nm:S.nome,xp:S.xp,c:'#9b5cff',eu:1}).sort((a,b)=>b.xp-a.xp);
+ const pos=todos.findIndex(x=>x.eu),mostra=pos<3?todos.slice(0,4):todos.slice(0,3).concat(todos[pos]);
+ const rank='<div class="vidro cartao c4"><div class="lin-ttl"><h3 class="ttl">Ranking</h3></div><div class="rank">'+mostra.map(x=>{const i=todos.indexOf(x);return '<div class="rk'+(x.eu?' eu':'')+'">'+med(esc(x.nm[0]),x.c,i<3?['#e9c47c','#c9d3e8','#d9a273'][i]:'#c79bff','p')+'<span class="nm">'+esc(x.nm)+'<small>#'+(i+1)+'</small></span><b>'+x.xp.toLocaleString('pt-BR')+'</b></div>'}).join('')+'</div><p class="nota">Os rivais são personagens do jogo.</p></div>';
+ const conq='<div class="vidro cartao c12">'+ORN+'<div class="conq"><div class="tot"><span>Conquistas</span>'+S.med.length+'<small> de '+MEDALHAS.length+'</small></div><div class="ms">'+MEDALHAS.map(m=>'<span title="'+m.n+': '+m.d+'">'+med(MIC[m.id][0],MIC[m.id][1],'#e9c47c',S.med.includes(m.id)?'':'off')+'</span>').join('')+'</div></div></div>';
+ $('#painel').innerHTML=heroi+evento+missoes+semana+capitulo+inv+rank+conq;
+ $('#trilho').innerHTML=[['crown','#ff4fb0','#e9c47c','painel','Painel'],['sword','#9b5cff','#c9d3e8','sec-mundos','Mundos'],['star','#4f8bff','#e9c47c','sec-oraculo','Oráculo do dia'],['potion','#b05cff','#c9d3e8','sec-conquistas','Conquistas']].map(([k,a,r,id,t])=>'<button data-sec="'+id+'" title="'+t+'" aria-label="'+t+'">'+med(k,a,r)+'</button>').join('');
+ ro.disconnect();ro.observe($('#graf'));grafico();
+ if(editandoNome){const i=$('#nomeInp');i.focus();i.select();const ok=()=>{if(!editandoNome)return;editandoNome=false;S.nome=i.value.trim().slice(0,14)||S.nome;salvar();mapa()};i.onkeydown=e=>{if(e.key==='Enter')ok();if(e.key==='Escape'){editandoNome=false;mapa()}};i.onblur=ok}
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ir],[data-mundo],[data-w],[data-t]');if(!t)return;
+ if(t.dataset.t){trilha=t.dataset.t;mapa()}else if(t.dataset.w)abrirMundo(t.dataset.w);else if(t.dataset.mundo)abrirMundo(t.dataset.mundo);else inicio()});
+$('#logo').onclick=inicio;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-q],[data-sec],[data-lic],#nomeBt');if(!t)return;
+ if(t.id==='nomeBt'){editandoNome=true;painel()}
+ else if(t.dataset.q){const i=+t.dataset.q,q=qHoje();if(!q.res.includes(i)&&QD[i].p(q)>=1){ganhar(QD[i].xp);q.res.push(i);checarMedalhas();salvar();mapa()}}
+ else if(t.dataset.sec)document.getElementById(t.dataset.sec).scrollIntoView({behavior:'smooth',block:'start'});
+ else if(t.dataset.lic){const w=W$(t.dataset.lic),k=+t.dataset.k;if(k===0||S.best[w.id+'-'+(k-1)])licao(w,k);else abrirMundo(w.id)}});
+$('#zerar').onclick=e=>{const b=e.currentTarget;if(b.dataset.ok){S={xp:0,best:{},dias:[],diario:'',med:[],nome:S.nome,log:{},q:null};salvar();b.textContent='Zerar progresso';delete b.dataset.ok;inicio()}else{b.dataset.ok=1;b.textContent='Clique de novo para confirmar'}};
+
+window.ARC={esc,cod,fb,txtL,tabela,alaCarrega,limpar:fn=>limpar.push(fn)};
+(window.ARCADE_EXT||[]).forEach(x=>{W.push(...(x.mundos||[]));Object.assign(MOTOR,x.motores||{});Object.assign(MODOS,x.modos||{});Object.assign(RELIQ,x.reliq||{});(x.trilhas||[]).forEach(t=>TRILHAS.push(t))});
+const start=d=>{let x=d&&typeof d.xp==='number'?d:null;if(!x)try{x=JSON.parse(localStorage.getItem('arcade.v1'))}catch(e){}if(x&&typeof x.xp==='number')S=Object.assign(S,x);mapa()};
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
