@@ -1,8 +1,8 @@
-/* Service worker do Arcade do Código: deixa o app abrir offline e se atualizar sozinho.
-   Arquivos do próprio Arcade: busca na rede primeiro (pega fases novas) e guarda uma cópia.
-   Bibliotecas de CDN com versão fixa (Pyodide, alasql, fontes): usa a cópia guardada primeiro. */
-const VERSAO = 'arcade-v3';
-const BASE = ['./', 'index.html', 'manifest.webmanifest', 'js/seguranca.js', 'js/ataques-web.js', 'js/qa.js', 'js/caso-policial.js', 'js/regex.js', 'js/nuvem.js',
+/* Service worker do Arcade do CÃ³digo: deixa o app abrir offline e se atualizar sozinho.
+   Arquivos do prÃ³prio Arcade: busca na rede primeiro (pega fases novas) e guarda uma cÃ³pia.
+   Bibliotecas de CDN com versÃ£o fixa (Pyodide, alasql, fontes): usa a cÃ³pia guardada primeiro. */
+const VERSAO = 'arcade-v5';
+const BASE = ['./', 'index.html', 'manifest.webmanifest', 'js/seguranca.js', 'js/ataques-web.js', 'js/qa.js', 'js/caso-policial.js', 'js/regex.js', 'js/pentest.js', 'js/arena.js', 'js/py-curso-1.js', 'js/py-curso-2.js', 'js/py-curso-3.js', 'js/py-curso-4.js', 'js/py-curso-5.js', 'js/py-curso-6.js', 'js/nuvem.js',
   'icones/icone-192.png', 'icones/icone-512.png'];
 
 self.addEventListener('install', e => {
