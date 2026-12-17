@@ -280,7 +280,7 @@ table.res{border-collapse:collapse;width:100%;font-size:14px}table.res th,table.
 </div>
 <section id="palco" hidden><div class="box" id="palcoBox"></div></section>
 </main>
-<footer><div class="box">Conteúdo e visual originais, inspirados em plataformas de cursos com jogos. O seu progresso fica salvo só neste navegador. <button class="bt2" id="zerar" style="margin-left:8px;min-height:36px;padding:4px 14px;font-size:13px">Zerar progresso</button></div></footer>
+<footer><div class="box">Conteúdo e visual originais, inspirados em plataformas de cursos com jogos. O seu progresso fica salvo só neste navegador: para levar a outro aparelho, copie aqui e cole lá. <button class="bt2" id="copiarProg" style="margin-left:8px;min-height:36px;padding:4px 14px;font-size:13px">Copiar progresso</button> <button class="bt2" id="colarProg" style="margin-left:4px;min-height:36px;padding:4px 14px;font-size:13px">Colar progresso</button> <button class="bt2" id="zerar" style="margin-left:8px;min-height:36px;padding:4px 14px;font-size:13px">Zerar progresso</button></div></footer>
 
 <script src="js/seguranca.js"></script>
 <script src="js/ataques-web.js"></script>
@@ -700,6 +700,17 @@ $('#zerar').onclick=e=>{const b=e.currentTarget;if(b.dataset.ok){S={xp:0,best:{}
 
 window.ARC={esc,cod,fb,txtL,tabela,alaCarrega,limpar:fn=>limpar.push(fn)};
 (window.ARCADE_EXT||[]).forEach(x=>{W.push(...(x.mundos||[]));Object.assign(MOTOR,x.motores||{});Object.assign(MODOS,x.modos||{});Object.assign(RELIQ,x.reliq||{});(x.trilhas||[]).forEach(t=>TRILHAS.push(t))});
+/* Levar o progresso entre aparelhos: um código de texto. Ao colar, junta os dois (fica o melhor de cada fase). */
+(()=>{const cod=o=>'ARCADE1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+ const des=t=>{t=String(t||'').trim();if(!t.startsWith('ARCADE1.'))throw 0;return JSON.parse(decodeURIComponent(escape(atob(t.slice(8)))))};
+ const avisa=(b,txt)=>{const o=b.textContent;b.textContent=txt;setTimeout(()=>b.textContent=o,2500)};
+ document.getElementById('copiarProg').onclick=async e=>{const b=e.currentTarget,t=cod(S);try{await navigator.clipboard.writeText(t);avisa(b,'Copiado! Cole no outro aparelho')}catch(x){prompt('Copie este código e cole no outro aparelho:',t)}};
+ document.getElementById('colarProg').onclick=e=>{const b=e.currentTarget,t=prompt('Cole aqui o código de progresso do outro aparelho:');if(!t)return;let o;try{o=des(t)}catch(x){avisa(b,'Código inválido');return}
+  if(typeof o.xp!=='number'){avisa(b,'Código inválido');return}
+  S.xp=Math.max(S.xp||0,o.xp);S.best=S.best||{};for(const[k,v]of Object.entries(o.best||{}))S.best[k]=Math.max(S.best[k]||0,v);
+  S.dias=[...new Set([...(S.dias||[]),...(o.dias||[])])].sort();S.med=[...new Set([...(S.med||[]),...(o.med||[])])];
+  S.log=Object.assign({},o.log||{},S.log||{});if(!S.nome&&o.nome)S.nome=o.nome;
+  salvar();avisa(b,'Progresso juntado!');inicio()}})();
 const start=d=>{let x=d&&typeof d.xp==='number'?d:null;if(!x)try{x=JSON.parse(localStorage.getItem('arcade.v1'))}catch(e){}if(x&&typeof x.xp==='number')S=Object.assign(S,x);mapa()};
 H?.ready?H.ready(start):start(H?.data??{});
 }
