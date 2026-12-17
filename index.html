@@ -432,9 +432,12 @@ const MEDALHAS=[
 const RANKS=['Bit','Byte','Kilobyte','Megabyte','Gigabyte','Terabyte','Petabyte'];
 
 /* ---------- progresso ---------- */
-let S={xp:0,best:{},dias:[],diario:'',med:[],nome:'Thai',log:{},q:null};
+let S={xp:0,best:{},dias:[],diario:'',med:[],nome:'Aventureira',log:{},q:null};
 const H=window.claude?.hot;
-function salvar(){try{localStorage.setItem('arcade.v1',JSON.stringify(S))}catch(e){}}
+function salvarLocal(){try{localStorage.setItem('arcade.v1',JSON.stringify(S))}catch(e){}}
+function salvar(){salvarLocal();if(window.arcadeNuvem)window.arcadeNuvem()}
+/* Junta outro progresso ao atual sem perder nada: fica o melhor de cada fase e o maior XP. */
+function juntarProgresso(o){if(!o||typeof o.xp!=='number')return false;S.xp=Math.max(S.xp||0,o.xp);S.best=S.best||{};for(const[k,v]of Object.entries(o.best||{}))S.best[k]=Math.max(S.best[k]||0,v);S.dias=[...new Set([...(S.dias||[]),...(o.dias||[])])].sort();S.med=[...new Set([...(S.med||[]),...(o.med||[])])];S.log=S.log||{};for(const[k,v]of Object.entries(o.log||{}))S.log[k]=Math.max(S.log[k]||0,v);if((!S.nome||S.nome==='Aventureira')&&o.nome)S.nome=o.nome;return true}
 H?.snapshot?.(()=>S);
 const nivel=()=>1+Math.floor(S.xp/120);
 function seq(){const d=[...new Set(S.dias)].sort();if(!d.length)return 0;let n=1;for(let i=d.length-1;i>0;i--){const a=new Date(d[i]+'T12:00'),b=new Date(d[i-1]+'T12:00');if(Math.round((a-b)/864e5)===1)n++;else break}const ult=new Date(d[d.length-1]+'T12:00'),h=new Date(hoje()+'T12:00');return Math.round((h-ult)/864e5)>1?0:n}
@@ -699,6 +702,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-q],[data-s
 $('#zerar').onclick=e=>{const b=e.currentTarget;if(b.dataset.ok){S={xp:0,best:{},dias:[],diario:'',med:[],nome:S.nome,log:{},q:null};salvar();b.textContent='Zerar progresso';delete b.dataset.ok;inicio()}else{b.dataset.ok=1;b.textContent='Clique de novo para confirmar'}};
 
 window.ARC={esc,cod,fb,txtL,tabela,alaCarrega,limpar:fn=>limpar.push(fn)};
+window.ARC_ESTADO={get S(){return S},salvarLocal,juntar:juntarProgresso,mapa,emJogo:()=>!$('#palco').hidden};
 (window.ARCADE_EXT||[]).forEach(x=>{W.push(...(x.mundos||[]));Object.assign(MOTOR,x.motores||{});Object.assign(MODOS,x.modos||{});Object.assign(RELIQ,x.reliq||{});(x.trilhas||[]).forEach(t=>TRILHAS.push(t))});
 /* Levar o progresso entre aparelhos: um código de texto. Ao colar, junta os dois (fica o melhor de cada fase). */
 (()=>{const cod=o=>'ARCADE1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
@@ -706,15 +710,13 @@ window.ARC={esc,cod,fb,txtL,tabela,alaCarrega,limpar:fn=>limpar.push(fn)};
  const avisa=(b,txt)=>{const o=b.textContent;b.textContent=txt;setTimeout(()=>b.textContent=o,2500)};
  document.getElementById('copiarProg').onclick=async e=>{const b=e.currentTarget,t=cod(S);try{await navigator.clipboard.writeText(t);avisa(b,'Copiado! Cole no outro aparelho')}catch(x){prompt('Copie este código e cole no outro aparelho:',t)}};
  document.getElementById('colarProg').onclick=e=>{const b=e.currentTarget,t=prompt('Cole aqui o código de progresso do outro aparelho:');if(!t)return;let o;try{o=des(t)}catch(x){avisa(b,'Código inválido');return}
-  if(typeof o.xp!=='number'){avisa(b,'Código inválido');return}
-  S.xp=Math.max(S.xp||0,o.xp);S.best=S.best||{};for(const[k,v]of Object.entries(o.best||{}))S.best[k]=Math.max(S.best[k]||0,v);
-  S.dias=[...new Set([...(S.dias||[]),...(o.dias||[])])].sort();S.med=[...new Set([...(S.med||[]),...(o.med||[])])];
-  S.log=Object.assign({},o.log||{},S.log||{});if(!S.nome&&o.nome)S.nome=o.nome;
+  if(!juntarProgresso(o)){avisa(b,'Código inválido');return}
   salvar();avisa(b,'Progresso juntado!');inicio()}})();
 const start=d=>{let x=d&&typeof d.xp==='number'?d:null;if(!x)try{x=JSON.parse(localStorage.getItem('arcade.v1'))}catch(e){}if(x&&typeof x.xp==='number')S=Object.assign(S,x);mapa()};
 H?.ready?H.ready(start):start(H?.data??{});
 }
 </script>
+<script src="js/nuvem.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
