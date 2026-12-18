@@ -311,6 +311,9 @@ table.res{border-collapse:collapse;width:100%;font-size:14px}table.res th,table.
 <script src="js/oficina.js"></script>
 <script src="js/oficina-py.js"></script>
 <script src="js/git-avancado.js"></script>
+<script src="js/apis.js"></script>
+<script src="js/robo-py.js"></script>
+<script src="js/pintor.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -338,7 +341,7 @@ const MODOS={
  term:{n:'Terminal',d:'Digite comandos reais num terminal de treino e cumpra as missões.',i:'<path d="M4 6l6 6-6 6M12 18h8"/>'}
 };
 const CODIGO=new Set(['py','js','web','sql']);
-const DIRETO=new Set(['sqli','xss','ctf','firewall','ofi']);
+const DIRETO=new Set(['sqli','xss','ctf','firewall','ofi','robopy','pintor']);
 const TRILHAS=[['todas','Todas'],['web','Web'],['dados','Dados'],['sistemas','Lógica'],['ferramentas','Ferramentas']];
 const BIBLIO=`CREATE TABLE books (id INT, title STRING, author STRING, published INT, pages INT, genre STRING);
 INSERT INTO books VALUES (1,'The Hobbit','Tolkien',1937,310,'fantasy'),(2,'Dune','Herbert',1965,412,'scifi'),(3,'Emma','Austen',1815,474,'romance'),(4,'Neuromancer','Gibson',1984,271,'scifi'),(5,'Dracula','Stoker',1897,418,'horror'),(6,'Coraline','Gaiman',2002,162,'fantasy'),(7,'Frankenstein','Shelley',1818,280,'horror'),(8,'Mistborn','Sanderson',2006,541,'fantasy');
