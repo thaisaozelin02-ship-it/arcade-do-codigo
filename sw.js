@@ -1,8 +1,8 @@
 /* Service worker do Arcade do CÃ³digo: deixa o app abrir offline e se atualizar sozinho.
    Arquivos do prÃ³prio Arcade: busca na rede primeiro (pega fases novas) e guarda uma cÃ³pia.
    Bibliotecas de CDN com versÃ£o fixa (Pyodide, alasql, fontes): usa a cÃ³pia guardada primeiro. */
-const VERSAO = 'arcade-v7';
-const BASE = ['./', 'index.html', 'manifest.webmanifest', 'js/seguranca.js', 'js/ataques-web.js', 'js/qa.js', 'js/caso-policial.js', 'js/regex.js', 'js/pentest.js', 'js/arena.js', 'js/py-curso-1.js', 'js/py-curso-2.js', 'js/py-curso-3.js', 'js/py-curso-4.js', 'js/py-curso-5.js', 'js/py-curso-6.js', 'js/sql-curso-1.js', 'js/sql-curso-2.js', 'js/sql-curso-3.js', 'js/sql-curso-4.js', 'js/sql-curso-5.js', 'js/sql-inter-1.js', 'js/sql-inter-2.js', 'js/oficina.js', 'js/nuvem.js',
+const VERSAO = 'arcade-v8';
+const BASE = ['./', 'index.html', 'manifest.webmanifest', 'js/seguranca.js', 'js/ataques-web.js', 'js/qa.js', 'js/caso-policial.js', 'js/regex.js', 'js/pentest.js', 'js/arena.js', 'js/py-curso-1.js', 'js/py-curso-2.js', 'js/py-curso-3.js', 'js/py-curso-4.js', 'js/py-curso-5.js', 'js/py-curso-6.js', 'js/py-inter-1.js', 'js/py-inter-2.js', 'js/sql-curso-1.js', 'js/sql-curso-2.js', 'js/sql-curso-3.js', 'js/sql-curso-4.js', 'js/sql-curso-5.js', 'js/sql-inter-1.js', 'js/sql-inter-2.js', 'js/oficina.js', 'js/nuvem.js',
   'icones/icone-192.png', 'icones/icone-512.png'];
 
 self.addEventListener('install', e => {
