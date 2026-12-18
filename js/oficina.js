@@ -22,7 +22,7 @@ EXT.motores.ofi=(el,f,end)=>{const{esc,cod,fb,txtL}=A();const ch='arcade.ofi.'+f
   +'<div class="ofi-barra"><span style="width:'+Math.round(n/tot*100)+'%"></span></div><p class="api">'+n+' de '+tot+' etapas</p>'
   +'<ol class="ofi-et">'+f.etapas.map((e,i)=>{const ok=feitas.includes(i),ab=i===a;
     return '<li class="'+(ok?'ok':ab?'ab':'')+'"><button class="ofi-tit" data-i="'+i+'"><span class="s">'+(ok?'✓':i+1)+'</span>'+esc(e.t)+'</button>'
-    +(ab||(ok&&aberta===i)?'<div class="ofi-corpo">'+txtL(e.o)+(e.cod?cod(e.cod):'')+(e.confere?'<div class="ofi-conf"><b>Confira</b>'+txtL(e.confere)+'</div>':'')
+    +(ab||(ok&&aberta===i)?'<div class="ofi-corpo">'+txtL(e.o)+(e.baixa?'<p class="ofi-bx">'+e.baixa.map(([h,n])=>'<a class="bt2" href="'+esc(h)+'" download="'+esc(n)+'">⬇ Baixar '+esc(n)+'</a>').join(' ')+'</p>':'')+(e.cod?cod(e.cod):'')+(e.confere?'<div class="ofi-conf"><b>Confira</b>'+txtL(e.confere)+'</div>':'')
     +(e.dica?'<details><summary>Preciso de uma pista</summary>'+txtL(e.dica)+'</details>':'')
     +(ok?'<button class="bt2" data-des="'+i+'">Desmarcar</button>':'<button class="bt" data-fiz="'+i+'">Fiz esta etapa ✓</button>')+'</div>':'')+'</li>'}).join('')+'</ol>'
   +'<div class="ofi-pedido"><p class="rot">O que entregar</p><ul class="ofi-ac">'+f.entrega.map(x=>'<li>'+txtL(x)+'</li>').join('')+'</ul></div>'
@@ -44,6 +44,7 @@ const css=document.createElement('style');css.textContent=`
 .ofi-tit{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 16px;width:calc(100% - 32px);font-weight:600}
 .ofi-tit .s{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);font-size:13px;flex:none}.ofi-et li.ok .s{background:#3fdcbf;color:#06121a}
 .ofi-corpo{padding:0 18px 16px 56px}.ofi-corpo details{margin:10px 0}.ofi-corpo summary{cursor:pointer;color:#7ff0d8}.ofi-conf p{margin:4px 0 0}.ofi-fala p,.ofi-ac p{margin:0}.ofi-conf{margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(63,220,191,.1);border:1px solid rgba(63,220,191,.35)}
+.ofi-bx{display:flex;flex-wrap:wrap;gap:8px}.ofi-bx a{text-decoration:none;display:inline-block}
 @media(max-width:700px){.ofi-corpo{padding-left:18px}}`;document.head.appendChild(css);
 
 const P=(id,t,x)=>({m:'ofi',id,t,l:x.cliente,x:'',task:x.historia,...x});
