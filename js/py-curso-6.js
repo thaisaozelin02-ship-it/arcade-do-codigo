@@ -63,7 +63,12 @@ print(aria.name)`},
 
     def status(self):
         return f"{self.name}: {self.hp}/{self.max_hp} HP"`},
- {t:'Vários objetos',l:'Cada objeto tem seus **próprios** dados: mudar um não muda os outros. Listas de objetos são muito comuns.',x:r`party = [Hero("A", 10), Hero("B", 20)]
+ {t:'Vários objetos',l:'Cada objeto tem seus **próprios** dados: mudar um não muda os outros. Listas de objetos são muito comuns.',x:r`class Hero:
+    def __init__(self, name, hp):
+        self.name = name
+        self.hp = hp
+
+party = [Hero("A", 10), Hero("B", 20)]
 for h in party:
     print(h.name)`,task:'Crie party com 3 heróis: Aria (100), Bruno (150) e Caio (80). Guarde em total_hp a soma dos hp e em strongest o nome de quem tem mais hp.',c:r`class Hero:
     def __init__(self, name, hp):
@@ -182,9 +187,15 @@ class Mage(Hero):
             self.mana -= 10
             return "Fireball!"
         return "Not enough mana"`},
- {t:'Sobrescrevendo métodos',l:'A classe filha pode ter um método com o mesmo nome da mãe: ele **substitui** o da mãe (sobrescrever). Com `super().metodo()` dá para usar o da mãe e acrescentar algo.',x:r`class Loud(Animal):
+ {t:'Sobrescrevendo métodos',l:'A classe filha pode ter um método com o mesmo nome da mãe: ele **substitui** o da mãe (sobrescrever). Com `super().metodo()` dá para usar o da mãe e acrescentar algo.',x:r`class Animal:
     def speak(self):
-        return super().speak().upper()`,task:'Crie Warrior(Hero) que sobrescreve attack(): devolve o dano da Hero vezes 2. E Rogue(Hero), cujo attack() devolve o da Hero mais 5.',c:r`class Hero:
+        return "hello"
+
+class Loud(Animal):
+    def speak(self):
+        return super().speak().upper()
+
+print(Loud().speak())`,task:'Crie Warrior(Hero) que sobrescreve attack(): devolve o dano da Hero vezes 2. E Rogue(Hero), cujo attack() devolve o da Hero mais 5.',c:r`class Hero:
     def __init__(self, name, strength):
         self.name = name
         self.strength = strength
@@ -277,7 +288,7 @@ def pending(tasks):
     return [t["title"] for t in tasks if not t["done"]]`},
  {t:'Jogo da velha',l:'O tabuleiro é uma lista de 3 textos, como "XO ". Para saber quem ganhou, confira as **8 linhas** possíveis: 3 horizontais, 3 verticais e 2 diagonais. Dica: monte uma lista com as 8 linhas como textos e procure "XXX" ou "OOO".',x:r`board = ["XOX",
          " X ",
-         "O X"]`,task:'Crie winner(board) que devolve "X", "O" ou None.',c:'',ts:[['Diagonal','winner(["XOX", " X ", "O X"]) == "X"'],['Coluna','winner(["OX ", "OX ", "O  "]) == "O"'],['Linha','winner(["XXX", "OO ", "   "]) == "X"'],['Ninguém','winner(["XOX", "XOO", "OXX"]) is None'],['Outra diagonal','winner(["  O", " O ", "O  "]) == "O"']],h:'lines = list(board) + ["".join(row[c] for row in board) for c in range(3)] + [board[0][0] + board[1][1] + board[2][2], board[0][2] + board[1][1] + board[2][0]]',s:r`def winner(board):
+         "O X"]`,task:'Jogo da velha: board é uma lista com 3 textos, um por linha do tabuleiro. Crie winner(board) que devolve "X" ou "O" se alguém fechou uma linha, coluna ou diagonal, ou None se ninguém ganhou.',c:'',ts:[['Diagonal','winner(["XOX", " X ", "O X"]) == "X"'],['Coluna','winner(["OX ", "OX ", "O  "]) == "O"'],['Linha','winner(["XXX", "OO ", "   "]) == "X"'],['Ninguém','winner(["XOX", "XOO", "OXX"]) is None'],['Outra diagonal','winner(["  O", " O ", "O  "]) == "O"']],h:'lines = list(board) + ["".join(row[c] for row in board) for c in range(3)] + [board[0][0] + board[1][1] + board[2][2], board[0][2] + board[1][1] + board[2][0]]',s:r`def winner(board):
     lines = list(board)
     for c in range(3):
         lines.append("".join(row[c] for row in board))
@@ -287,8 +298,9 @@ def pending(tasks):
         if p * 3 in lines:
             return p
     return None`},
- {t:'Agenda de contatos',l:'Uma agenda guarda nome → telefone. A busca deve ser amigável: sem diferenciar maiúsculas e achando pelo começo do nome.',x:r`if name.lower().startswith(prefix.lower()):
-    ...`,task:'Crie a classe Contacts com add(name, phone), search(prefix) (devolve os nomes que começam com prefix, sem diferenciar maiúsculas, em ordem alfabética) e remove(name) (devolve True se removeu, False se não existia).',c:'',ts:[['search','(lambda c: (c.add("Ana", "1"), c.add("anabela", "2"), c.add("Rui", "3"), c.search("AN"))[3])(Contacts()) == ["Ana", "anabela"]'],['remove','(lambda c: (c.add("Ana", "1"), c.remove("Ana"), c.remove("Ana"), c.search("a"))[1:])(Contacts()) == (True, False, [])']],h:'Guarde self.book = {} e use sorted(n for n in self.book if n.lower().startswith(prefix.lower()))',s:r`class Contacts:
+ {t:'Agenda de contatos',l:'Uma agenda guarda nome → telefone. A busca deve ser amigável: sem diferenciar maiúsculas e achando pelo começo do nome.',x:r`name, prefix = "Marina", "mar"
+if name.lower().startswith(prefix.lower()):
+    print("match:", name)`,task:'Crie a classe Contacts com add(name, phone), search(prefix) (devolve os nomes que começam com prefix, sem diferenciar maiúsculas, em ordem alfabética) e remove(name) (devolve True se removeu, False se não existia).',c:'',ts:[['search','(lambda c: (c.add("Ana", "1"), c.add("anabela", "2"), c.add("Rui", "3"), c.search("AN"))[3])(Contacts()) == ["Ana", "anabela"]'],['remove','(lambda c: (c.add("Ana", "1"), c.remove("Ana"), c.remove("Ana"), c.search("a"))[1:])(Contacts()) == (True, False, [])']],h:'Guarde self.book = {} e use sorted(n for n in self.book if n.lower().startswith(prefix.lower()))',s:r`class Contacts:
     def __init__(self):
         self.book = {}
 
@@ -338,7 +350,9 @@ def low_stock(stock, limit):
             out += sym
             n -= value
     return out`},
- {t:'Validador de CPF',l:'O CPF tem 2 **dígitos verificadores**, calculados a partir dos 9 primeiros. 1º dígito: multiplique os 9 dígitos por 10, 9, 8... 2, some, e calcule `soma * 10 % 11` (se der 10, vira 0). 2º dígito: o mesmo com os 10 primeiros e pesos 11, 10... 2. CPFs com todos os dígitos iguais (111.111.111-11) são inválidos.',x:r`digits = [int(c) for c in cpf if c.isdigit()]`,task:'Crie is_valid_cpf(cpf): aceita com ou sem pontos e traço.',c:'',ts:[['CPF válido','is_valid_cpf("529.982.247-25") is True and is_valid_cpf("52998224725") is True'],['Dígito errado','is_valid_cpf("529.982.247-26") is False'],['Todos iguais','is_valid_cpf("111.111.111-11") is False'],['Tamanho errado','is_valid_cpf("123") is False']],h:'def check(digits, start): total = sum(d * w for d, w in zip(digits, range(start, 1, -1))); return total * 10 % 11 % 10',s:r`def is_valid_cpf(cpf):
+ {t:'Validador de CPF',l:'O CPF tem 2 **dígitos verificadores**, calculados a partir dos 9 primeiros. 1º dígito: multiplique os 9 dígitos por 10, 9, 8... 2, some, e calcule `soma * 10 % 11` (se der 10, vira 0). 2º dígito: o mesmo com os 10 primeiros e pesos 11, 10... 2. CPFs com todos os dígitos iguais (111.111.111-11) são inválidos.',x:r`cpf = "529.982.247-25"
+digits = [int(c) for c in cpf if c.isdigit()]
+print(digits)`,task:'Crie is_valid_cpf(cpf): aceita com ou sem pontos e traço.',c:'',ts:[['CPF válido','is_valid_cpf("529.982.247-25") is True and is_valid_cpf("52998224725") is True'],['Dígito errado','is_valid_cpf("529.982.247-26") is False'],['Todos iguais','is_valid_cpf("111.111.111-11") is False'],['Tamanho errado','is_valid_cpf("123") is False']],h:'def check(digits, start): total = sum(d * w for d, w in zip(digits, range(start, 1, -1))); return total * 10 % 11 % 10',s:r`def is_valid_cpf(cpf):
     d = [int(c) for c in cpf if c.isdigit()]
     if len(d) != 11 or len(set(d)) == 1:
         return False
@@ -377,8 +391,13 @@ def detect(lines):
                 attackers.append(ip)
                 break
     return sorted(attackers)`},
- {t:'Banco de dados em JSON',l:'Um mini banco de dados: os registros ficam num arquivo JSON, e a classe carrega no início e salva a cada mudança. Assim os dados sobrevivem quando o programa fecha.',x:r`with open(self.path, "w") as f:
-    json.dump(self.records, f)`,task:'Crie JsonDB(path): carrega os registros do arquivo se ele existir (senão começa com lista vazia); insert(record) adiciona um id automático (1, 2, 3...) ao dicionário, salva e devolve o id; find(**filters) devolve os registros cujos campos batem com todos os filtros.',c:r`import json
+ {t:'Banco de dados em JSON',l:'Um mini banco de dados: os registros ficam num arquivo JSON, e a classe carrega no início e salva a cada mudança. Assim os dados sobrevivem quando o programa fecha.',x:r`import json
+
+records = [{"id": 1, "name": "Lia"}]
+with open("db.json", "w") as f:
+    json.dump(records, f)
+with open("db.json") as f:
+    print(json.load(f))`,task:'Crie JsonDB(path): carrega os registros do arquivo se ele existir (senão começa com lista vazia); insert(record) adiciona um id automático (1, 2, 3...) ao dicionário, salva e devolve o id; find(**filters) devolve os registros cujos campos batem com todos os filtros.',c:r`import json
 import os
 if os.path.exists("db.json"):
     os.remove("db.json")
@@ -459,7 +478,10 @@ def play(commands):
             bag.append(arg)
     return room, bag`},
  {t:'Relatório de vendas',l:'Análise de dados de verdade, só com Python puro: leia um CSV, agrupe por produto e por mês, e ache o campeão.',x:r`import csv, io
-rows = list(csv.DictReader(io.StringIO(text)))`,task:'Crie sales_report(text): text é um CSV com date (AAAA-MM-DD), product, qty e price. Devolva um dicionário com "by_product" (produto → total em dinheiro, arredondado em 2 casas), "by_month" (AAAA-MM → total) e "top" (o produto que mais faturou).',c:r`import csv
+
+text = "item,qty\nrope,2\nlamp,1\n"
+rows = list(csv.DictReader(io.StringIO(text)))
+print(rows)`,task:'Crie sales_report(text): text é um CSV com date (AAAA-MM-DD), product, qty e price. Devolva um dicionário com "by_product" (produto → total em dinheiro, arredondado em 2 casas), "by_month" (AAAA-MM → total) e "top" (o produto que mais faturou).',c:r`import csv
 import io
 
 DATA = """date,product,qty,price
@@ -491,8 +513,12 @@ def sales_report(text):
         by_month[m] = round(by_month.get(m, 0) + value, 2)
     top = max(by_product, key=by_product.get)
     return {"by_product": by_product, "by_month": by_month, "top": top}`},
- {t:'Projeto final: cofre de senhas',l:'O projeto final junta classes, dicionários, funções, erros, módulos e segurança. Um gerenciador de senhas guarda as credenciais por site, gera senhas fortes com `secrets` e **nunca** mostra senhas inteiras na listagem.\n\nSe você chegou até aqui escrevendo cada fase, você já sabe programar em Python.',x:r`vault = Vault()
-vault.add("github", "lia", vault.generate(16))`,task:'Crie Vault com: add(site, user, pw) (ValueError se a senha tiver menos de 12 caracteres); get(site) devolve (user, pw) ou dá KeyError; generate(n) gera senha de n caracteres com letras, dígitos e "!@#$%" usando secrets, garantindo pelo menos um de cada tipo; listing() devolve textos "site: user / ab**********" (2 primeiros caracteres da senha e o resto em *), em ordem de site.',c:r`import secrets
+ {t:'Projeto final: cofre de senhas',l:'O projeto final junta classes, dicionários, funções, erros, módulos e segurança. Um gerenciador de senhas guarda as credenciais por site, gera senhas fortes com `secrets` e **nunca** mostra senhas inteiras na listagem.\n\nSe você chegou até aqui escrevendo cada fase, você já sabe programar em Python.',x:r`import secrets
+import string
+
+print(secrets.choice(string.digits))
+pw = "moonlight-42"
+print(pw[:2] + "*" * (len(pw) - 2))`,task:'Crie Vault com: add(site, user, pw) (ValueError se a senha tiver menos de 12 caracteres); get(site) devolve (user, pw) ou dá KeyError; generate(n) gera senha de n caracteres com letras, dígitos e "!@#$%" usando secrets, garantindo pelo menos um de cada tipo; listing() devolve textos "site: user / ab**********" (2 primeiros caracteres da senha e o resto em *), em ordem de site.',c:r`import secrets
 import string
 `,ts:[['add e get','(lambda v: (v.add("github", "lia", "Sunflower#2026"), v.get("github"))[1])(Vault()) == ("lia", "Sunflower#2026")'],['Senha curta dá erro',RUNERR('Vault().add("x", "u", "short")')],['Site inexistente dá KeyError',RUNERR('Vault().get("nada")','KeyError')],['generate forte','all((lambda p: len(p) == 16 and any(c.islower() for c in p) and any(c.isupper() for c in p) and any(c.isdigit() for c in p) and any(c in "!@#$%" for c in p))(Vault().generate(16)) for _ in range(30))'],['listing mascarada','(lambda v: (v.add("zeta", "rui", "abcdefghijkl"), v.add("alpha", "lia", "Sunflower#2026"), v.listing())[2])(Vault()) == ["alpha: lia / Su************", "zeta: rui / ab**********"]'],TEM('secrets','Usa secrets')]
 ,h:'Em generate, sorteie um de cada tipo primeiro e complete com o alfabeto todo; depois embaralhe com secrets.SystemRandom().shuffle(lista).',s:r`import secrets

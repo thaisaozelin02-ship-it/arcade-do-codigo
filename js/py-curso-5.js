@@ -7,7 +7,9 @@ const RUNERR=(e,k='ValueError')=>'try:\n    '+e+'\n    _ok = False\nexcept '+k+'
 const M=(id,n,s,c,d,f)=>{EXT.mundos.push({id,n,s,c,tr:'python',lv:'Intermediário',d,f:f.map(x=>({m:'py',...x}))});EXT.reliq[id]='orb'};
 
 M('p12','Py 12 · Erros e exceções','P12','#9b4fe0','A Enfermaria dos Bugs: leia mensagens de erro sem medo e faça programas que não quebram.',[
- {t:'Lendo o NameError',l:'Quando o programa quebra, o Python mostra o **traceback**: a última linha diz o tipo do erro e o motivo, e a linha anterior diz **onde**. NameError quer dizer "não conheço esse nome": quase sempre é erro de digitação.',x:r`NameError: name 'totl' is not defined`,task:'Rode, leia o erro e conserte. A saída deve ser "Total: 30".',c:r`price = 10
+ {t:'Lendo o NameError',l:'Quando o programa quebra, o Python mostra o **traceback**: a última linha diz o tipo do erro e o motivo, e a linha anterior diz **onde**. NameError quer dizer "não conheço esse nome": quase sempre é erro de digitação.',x:r`# rode e leia a última linha do erro
+total = 10
+print(totl)`,task:'Rode, leia o erro e conserte. A saída deve ser "Total: 30".',c:r`price = 10
 quantity = 3
 total = price * quantty
 print(f"Total: {totl}")
@@ -15,7 +17,8 @@ print(f"Total: {totl}")
 quantity = 3
 total = price * quantity
 print(f"Total: {total}")`},
- {t:'Lendo o TypeError',l:'TypeError quer dizer "tipo errado": você misturou coisas que não combinam, como somar texto com número, ou chamou uma função com a quantidade errada de argumentos.',x:r`TypeError: can only concatenate str (not "int") to str`,task:'Conserte os erros de tipo. A saída deve ser "Lia has 15 points".',c:r`name = "Lia"
+ {t:'Lendo o TypeError',l:'TypeError quer dizer "tipo errado": você misturou coisas que não combinam, como somar texto com número, ou chamou uma função com a quantidade errada de argumentos.',x:r`# rode e leia a última linha do erro
+print("Age: " + 30)`,task:'Conserte os erros de tipo. A saída deve ser "Lia has 15 points".',c:r`name = "Lia"
 points = "10"
 points = points + 5
 print(name + " has " + points + " points")
@@ -23,7 +26,8 @@ print(name + " has " + points + " points")
 points = "10"
 points = int(points) + 5
 print(f"{name} has {points} points")`},
- {t:'Lendo o IndentationError',l:'Em Python o **recuo** é parte da linguagem. IndentationError quer dizer que um bloco está com recuo faltando ou sobrando. Todo bloco depois de `:` precisa de recuo, e linhas do mesmo bloco precisam do mesmo recuo.',x:r`if ok:
+ {t:'Lendo o IndentationError',l:'Em Python o **recuo** é parte da linguagem. IndentationError quer dizer que um bloco está com recuo faltando ou sobrando. Todo bloco depois de `:` precisa de recuo, e linhas do mesmo bloco precisam do mesmo recuo.',x:r`ok = True
+if ok:
     print("a")
     print("b")`,task:'Conserte o recuo para que a saída seja "Checking", "Even" e "Done", uma por linha.',c:r`n = 4
 if n % 2 == 0:
@@ -35,8 +39,9 @@ if n % 2 == 0:
     print("Checking")
     print("Even")
 print("Done")`},
- {t:'Lendo o IndexError',l:'IndexError: "posição fora da lista". Numa lista de 3 itens, as posições vão de 0 a 2. Um erro clássico é o **off-by-one** (errar por um): usar `range(len(x) + 1)` ou `<=` no lugar de `<`.',x:r`items = ["a", "b", "c"]
-items[3]   # IndexError`,task:'Conserte o laço para mostrar os 3 nomes sem erro.',c:r`names = ["ana", "rui", "bia"]
+ {t:'Lendo o IndexError',l:'IndexError: "posição fora da lista". Numa lista de 3 itens, as posições vão de 0 a 2. Um erro clássico é o **off-by-one** (errar por um): usar `range(len(x) + 1)` ou `<=` no lugar de `<`.',x:r`# rode e leia a última linha do erro
+items = ["a", "b", "c"]
+print(items[3])   # IndexError`,task:'Conserte o laço para mostrar os 3 nomes sem erro.',c:r`names = ["ana", "rui", "bia"]
 for i in range(len(names) + 1):
     print(names[i])
 `,ts:[O('ana\nrui\nbia')],h:'range(len(names))',s:r`names = ["ana", "rui", "bia"]
@@ -50,10 +55,12 @@ except ValueError:
         return int(text)
     except ValueError:
         return None`},
- {t:'Pegando o erro certo',l:'Sempre diga **qual** erro espera: `except ZeroDivisionError:`. Um `except:` sem nada esconde todos os erros, inclusive os bugs do seu código, e isso é um pesadelo para achar problemas.',x:r`try:
+ {t:'Pegando o erro certo',l:'Sempre diga **qual** erro espera: `except ZeroDivisionError:`. Um `except:` sem nada esconde todos os erros, inclusive os bugs do seu código, e isso é um pesadelo para achar problemas.',x:r`a, b = 10, 0
+try:
     x = a / b
 except ZeroDivisionError:
-    x = 0`,task:'Crie divide(a, b): devolve a / b, ou o texto "cannot divide by zero" se b for 0. Use except ZeroDivisionError.',c:'',ts:[['Divide','divide(10, 4) == 2.5'],['Zero','divide(1, 0) == "cannot divide by zero"'],TEM('except ZeroDivisionError','Pega o erro específico')],h:'try: return a / b\nexcept ZeroDivisionError: return "cannot divide by zero"',s:r`def divide(a, b):
+    x = 0
+print(x)`,task:'Crie divide(a, b): devolve a / b, ou o texto "cannot divide by zero" se b for 0. Use except ZeroDivisionError.',c:'',ts:[['Divide','divide(10, 4) == 2.5'],['Zero','divide(1, 0) == "cannot divide by zero"'],TEM('except ZeroDivisionError','Pega o erro específico')],h:'try: return a / b\nexcept ZeroDivisionError: return "cannot divide by zero"',s:r`def divide(a, b):
     try:
         return a / b
     except ZeroDivisionError:
@@ -76,13 +83,21 @@ finally:
     finally:
         log.append("done")
     return log`},
- {t:'raise: criando o erro',l:'Às vezes **você** precisa avisar que algo está errado: `raise ValueError("mensagem")` interrompe a função com um erro. Quem chamou pode tratar com try/except. É melhor falhar alto do que continuar com dados errados.',x:r`if age < 0:
-    raise ValueError("age cannot be negative")`,task:'Crie withdraw(balance, amount): dá ValueError se amount for 0 ou negativo, ou maior que balance. Senão, devolve o novo saldo.',c:'',ts:[['Saque normal','withdraw(100, 30) == 70'],['Saldo inteiro','withdraw(100, 100) == 0'],['Negativo dá erro',RUNERR('withdraw(100, -5)')],['Maior que o saldo dá erro',RUNERR('withdraw(100, 101)')],['Zero dá erro',RUNERR('withdraw(100, 0)')]],h:'if amount <= 0 or amount > balance: raise ValueError("invalid amount")',s:r`def withdraw(balance, amount):
+ {t:'raise: criando o erro',l:'Às vezes **você** precisa avisar que algo está errado: `raise ValueError("mensagem")` interrompe a função com um erro. Quem chamou pode tratar com try/except. É melhor falhar alto do que continuar com dados errados.',x:r`age = -5
+try:
+    if age < 0:
+        raise ValueError("age cannot be negative")
+except ValueError as e:
+    print("error:", e)`,task:'Crie withdraw(balance, amount): dá ValueError se amount for 0 ou negativo, ou maior que balance. Senão, devolve o novo saldo.',c:'',ts:[['Saque normal','withdraw(100, 30) == 70'],['Saldo inteiro','withdraw(100, 100) == 0'],['Negativo dá erro',RUNERR('withdraw(100, -5)')],['Maior que o saldo dá erro',RUNERR('withdraw(100, 101)')],['Zero dá erro',RUNERR('withdraw(100, 0)')]],h:'if amount <= 0 or amount > balance: raise ValueError("invalid amount")',s:r`def withdraw(balance, amount):
     if amount <= 0 or amount > balance:
         raise ValueError("invalid amount")
     return balance - amount`},
- {t:'Validando entrada',l:'Nunca confie em dados que vêm de fora (formulários, arquivos, internet): **valide** tudo. Isso evita bugs e ataques. Junte o que aprendeu: confira o formato e o intervalo, e dê erro com uma mensagem clara.',x:r`if not text.isdigit():
-    raise ValueError("digits only")`,task:'Crie parse_age(text): tira espaços das pontas; dá ValueError se não for só dígitos, ou se a idade não estiver entre 0 e 130. Senão devolve a idade como int.',c:'',ts:[['Válida','parse_age(" 42 ") == 42'],['Letras dão erro',RUNERR('parse_age("4a")')],['Negativa dá erro',RUNERR('parse_age("-1")')],['Grande demais dá erro',RUNERR('parse_age("200")')],['Injeção dá erro',RUNERR('parse_age("1; DROP TABLE users")')]],h:'text = text.strip(); if not text.isdigit(): raise ...; age = int(text); if age > 130: raise ...',s:r`def parse_age(text):
+ {t:'Validando entrada',l:'Nunca confie em dados que vêm de fora (formulários, arquivos, internet): **valide** tudo. Isso evita bugs e ataques. Junte o que aprendeu: confira o formato e o intervalo, e dê erro com uma mensagem clara.',x:r`text = "12a"
+try:
+    if not text.isdigit():
+        raise ValueError("digits only")
+except ValueError as e:
+    print("error:", e)`,task:'Crie parse_age(text): tira espaços das pontas; dá ValueError se não for só dígitos, ou se a idade não estiver entre 0 e 130. Senão devolve a idade como int.',c:'',ts:[['Válida','parse_age(" 42 ") == 42'],['Letras dão erro',RUNERR('parse_age("4a")')],['Negativa dá erro',RUNERR('parse_age("-1")')],['Grande demais dá erro',RUNERR('parse_age("200")')],['Injeção dá erro',RUNERR('parse_age("1; DROP TABLE users")')]],h:'text = text.strip(); if not text.isdigit(): raise ...; age = int(text); if age > 130: raise ...',s:r`def parse_age(text):
     text = text.strip()
     if not text.isdigit():
         raise ValueError("digits only")
@@ -93,18 +108,24 @@ finally:
  {t:'Seu próprio tipo de erro',l:'Dá para criar um tipo de erro com nome próprio: `class AccessDenied(Exception): pass`. Fica claro o que aconteceu, e quem chama pode tratar só esse erro. (Classes são o assunto do capítulo 14; aqui é só essa linha.)',x:r`class OutOfMana(Exception):
     pass
 
-raise OutOfMana("need 10 mana")`,task:'Crie a exceção AccessDenied e a função open_vault(role): devolve "vault opened" se role for "admin"; senão faz raise AccessDenied.',c:'',ts:[['Admin abre','open_vault("admin") == "vault opened"'],['Outro dá AccessDenied',RUNERR('open_vault("user")','AccessDenied')]],h:'class AccessDenied(Exception):\n    pass',s:r`class AccessDenied(Exception):
+try:
+    raise OutOfMana("need 10 mana")
+except OutOfMana as e:
+    print("error:", e)`,task:'Crie a exceção AccessDenied e a função open_vault(role): devolve "vault opened" se role for "admin"; senão faz raise AccessDenied.',c:'',ts:[['Admin abre','open_vault("admin") == "vault opened"'],['Outro dá AccessDenied',RUNERR('open_vault("user")','AccessDenied')]],h:'class AccessDenied(Exception):\n    pass',s:r`class AccessDenied(Exception):
     pass
 
 def open_vault(role):
     if role != "admin":
         raise AccessDenied("admins only")
     return "vault opened"`},
- {t:'Desafio: linhas quebradas',l:'Arquivos reais têm linhas com defeito. Um bom programa **pula** as linhas ruins, conta quantas foram e continua, em vez de parar tudo.',x:r`for line in lines:
+ {t:'Desafio: linhas quebradas',l:'Arquivos reais têm linhas com defeito. Um bom programa **pula** as linhas ruins, conta quantas foram e continua, em vez de parar tudo.',x:r`lines = ["10", "abc", "7"]
+errors = 0
+for line in lines:
     try:
-        ...
+        print(int(line))
     except ValueError:
-        errors += 1`,task:'Crie process(lines): cada linha é "nome,valor". Some os valores válidos e conte as linhas inválidas (sem vírgula, ou valor que não é número). Devolva (total, errors). Valores podem ter decimais.',c:'',ts:[['Exemplo','process(["ana,10", "rui,abc", "bia,5.5", "broken", "leo,-2"]) == (13.5, 2)'],['Tudo certo','process(["a,1", "b,2"]) == (3, 0)'],['Lista vazia','process([]) == (0, 0)']],h:'name, value = line.split(",") dá ValueError se não houver exatamente uma vírgula. float(value) também dá ValueError.',s:r`def process(lines):
+        errors += 1
+print("errors:", errors)`,task:'Crie process(lines): cada linha é "nome,valor". Some os valores válidos e conte as linhas inválidas (sem vírgula, ou valor que não é número). Devolva (total, errors). Valores podem ter decimais.',c:'',ts:[['Exemplo','process(["ana,10", "rui,abc", "bia,5.5", "broken", "leo,-2"]) == (13.5, 2)'],['Tudo certo','process(["a,1", "b,2"]) == (3, 0)'],['Lista vazia','process([]) == (0, 0)']],h:'name, value = line.split(",") dá ValueError se não houver exatamente uma vírgula. float(value) também dá ValueError.',s:r`def process(lines):
     total = 0
     errors = 0
     for line in lines:
@@ -193,6 +214,9 @@ def log_event(msg):
 log_event("login lia")
 log_event("logout lia")`},
  {t:'CSV',l:'**CSV** é o formato de planilha em texto: valores separados por vírgula, com um cabeçalho na primeira linha. O módulo `csv` lê sem dor de cabeça: `csv.DictReader(f)` devolve cada linha como um dicionário com os nomes do cabeçalho. Os valores vêm como texto!',x:r`import csv
+with open("data.csv", "w") as f:
+    f.write("name,age\nAna,30\nRui,45\n")
+
 with open("data.csv") as f:
     for row in csv.DictReader(f):
         print(row["name"])`,task:'O começo cria sales.csv. Leia com csv.DictReader e guarde em total a soma de price vezes qty de todas as linhas.',c:r`import csv
@@ -220,11 +244,15 @@ with open("settings.json", "w") as f:
 with open("settings.json") as f:
     loaded = json.load(f)
 loaded["theme"] = "light"`},
- {t:'Seu próprio módulo',l:'Programas grandes são divididos em vários arquivos. Um arquivo `.py` é um módulo: `import tools` traz as funções de tools.py. Aqui o código cria o arquivo e depois importa ele.',x:r`# tools.py
-def shout(t):
-    return t.upper()
+ {t:'Seu próprio módulo',l:'Programas grandes são divididos em vários arquivos. Um arquivo `.py` é um módulo: `import tools` traz as funções de tools.py. Aqui o código cria o arquivo e depois importa ele.',x:r`# cria o arquivo tools.py
+with open("tools.py", "w") as f:
+    f.write("def shout(t):\n    return t.upper()\n")
 
-# main.py
+import sys, importlib
+if "" not in sys.path:
+    sys.path.insert(0, "")
+importlib.invalidate_caches()
+
 import tools
 print(tools.shout("hi"))`,task:'O começo cria geometry.py com a função area. Importe geometry e guarde em result a área de um retângulo 6 x 7 usando geometry.area.',c:r`with open("geometry.py", "w") as f:
     f.write("def area(w, h):\n    return w * h\n")

@@ -132,12 +132,16 @@ class = "mage"
 player_name = "Ana"
 hero_class = "mage"`},
  {t:'Várias de uma vez',l:'Dá para guardar várias variáveis numa linha: `a, b = 1, 2`. E o truque famoso para **trocar** os valores de duas variáveis: `a, b = b, a`.',x:r`hp, mana = 100, 50
-x, y = y, x`,task:'As armas estão nas mãos trocadas. Troque os valores de left e right numa linha só.',c:r`left = "shield"
+x, y = 1, 2
+x, y = y, x
+print(hp, mana)
+print(x, y)`,task:'As armas estão nas mãos trocadas. Troque os valores de left e right numa linha só.',c:r`left = "shield"
 right = "sword"
 `,ts:[['left virou sword','left == "sword"'],['right virou shield','right == "shield"'],SEM('"sword"\nright','Não reescreve os valores à mão'),['Troca com uma linha a, b = b, a','"left, right = right, left" in _src or "right, left = left, right" in _src']],h:'left, right = right, left',s:r`left = "shield"
 right = "sword"
 left, right = right, left`},
- {t:'Desafio: ficha do herói',l:'Junte variáveis, tipos e conversões. Lembre: para juntar texto com número, use `str()` ou a vírgula do print.',x:r`print("Name:", name)`,task:'Com as variáveis dadas, calcule hp_left = hp - damage e mostre exatamente:\n\nAria | level 5 | HP 70',c:r`name = "Aria"
+ {t:'Desafio: ficha do herói',l:'Junte variáveis, tipos e conversões. Lembre: para juntar texto com número, use `str()` ou a vírgula do print.',x:r`name = "Lia"
+print("Name:", name)`,task:'Com as variáveis dadas, calcule hp_left = hp - damage e mostre exatamente:\n\nAria | level 5 | HP 70',c:r`name = "Aria"
 level = 5
 hp = 120
 damage = 50
@@ -221,7 +225,9 @@ tens = change // 10
 rest = change % 10
 fives = rest // 5
 ones = rest % 5`},
- {t:'Média ponderada',l:'Na média ponderada, cada nota tem um **peso**: multiplique cada nota pelo peso, some tudo e divida pela soma dos pesos.',x:r`(nota1 * peso1 + nota2 * peso2) / (peso1 + peso2)`,task:'Calcule final, a média ponderada das provas (pesos 2, 3 e 5), arredondada para 1 casa.',c:r`test1 = 8
+ {t:'Média ponderada',l:'Na média ponderada, cada nota tem um **peso**: multiplique cada nota pelo peso, some tudo e divida pela soma dos pesos.',x:r`nota1, nota2 = 8, 6
+peso1, peso2 = 3, 1
+print((nota1 * peso1 + nota2 * peso2) / (peso1 + peso2))`,task:'Calcule final, a média ponderada das provas (pesos 2, 3 e 5), arredondada para 1 casa.',c:r`test1 = 8
 test2 = 6
 test3 = 9
 `,ts:[['final == 7.9','final == 7.9'],OUTRO('Funciona com outra nota','test3 = 9','test3 = 5','r["final"] == 5.9')],h:'final = round((test1 * 2 + test2 * 3 + test3 * 5) / 10, 1)',s:r`test1 = 8
@@ -241,7 +247,9 @@ speed = 1_000_000_000
 speed = 1_000_000_000
 days = round(62 ** length / speed / 86400, 2)
 print(days)`},
- {t:'Desafio: a conta da mesa',l:'Junte tudo o que aprendeu: multiplicação, soma, porcentagem, divisão e arredondamento.',x:r`tip = total * 0.10`,task:'A mesa pediu ales (4.5 cada) e stews (7.25 cada). Some 10% de gorjeta e divida entre people pessoas. Guarde em each, arredondado para 2 casas.',c:r`ales = 3
+ {t:'Desafio: a conta da mesa',l:'Junte tudo o que aprendeu: multiplicação, soma, porcentagem, divisão e arredondamento.',x:r`total = 80
+tip = total * 0.10
+print(tip)`,task:'A mesa pediu ales (4.5 cada) e stews (7.25 cada). Some 10% de gorjeta e divida entre people pessoas. Guarde em each, arredondado para 2 casas.',c:r`ales = 3
 stews = 2
 people = 3
 `,ts:[['each == 10.27','each == 10.27'],OUTRO('Funciona com 4 pessoas','people = 3','people = 4','r["each"] == 7.7')],h:'total = ales * 4.5 + stews * 7.25; each = round(total * 1.1 / people, 2)',s:r`ales = 3

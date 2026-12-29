@@ -9,42 +9,52 @@ M('p10','Py 10 · Dicionários','P10','#7a5cff','O Arquivo do Reino: guarde dado
  {t:'Chave e valor',l:'Um **dicionário** guarda pares **chave: valor** entre chaves. Em vez de posição, você busca pelo nome: `hero["hp"]`. É como uma ficha de cadastro.',x:r`hero = {"name": "Aria", "hp": 100}
 print(hero["name"])`,task:'Crie user com as chaves "name" ("lia"), "role" ("analyst") e "active" (True). Mostre o role usando a chave.',c:'',ts:[['user certo','user == {"name": "lia", "role": "analyst", "active": True}'],O('analyst'),TEM('user["role"]','Busca pela chave')],h:'user = {"name": "lia", "role": "analyst", "active": True}',s:r`user = {"name": "lia", "role": "analyst", "active": True}
 print(user["role"])`},
- {t:'Adicionar e alterar',l:'`d[chave] = valor` cria a chave se ela não existir, ou troca o valor se já existir. Os atalhos `+=` e `-=` também funcionam.',x:r`hero["level"] = 2
-hero["hp"] -= 30`,task:'O herói subiu de nível: crie a chave "level" com 2, tire 30 de "hp" e troque "weapon" para "axe".',c:r`hero = {"name": "Aria", "hp": 100, "weapon": "sword"}
+ {t:'Adicionar e alterar',l:'`d[chave] = valor` cria a chave se ela não existir, ou troca o valor se já existir. Os atalhos `+=` e `-=` também funcionam.',x:r`hero = {"name": "Lia", "hp": 100}
+hero["level"] = 2
+hero["hp"] -= 30
+print(hero)`,task:'O herói subiu de nível: crie a chave "level" com 2, tire 30 de "hp" e troque "weapon" para "axe".',c:r`hero = {"name": "Aria", "hp": 100, "weapon": "sword"}
 `,ts:[['hero certo','hero == {"name": "Aria", "hp": 70, "weapon": "axe", "level": 2}']],h:'hero["level"] = 2; hero["hp"] -= 30; hero["weapon"] = "axe"',s:r`hero = {"name": "Aria", "hp": 100, "weapon": "sword"}
 hero["level"] = 2
 hero["hp"] -= 30
 hero["weapon"] = "axe"`},
- {t:'get: buscar sem erro',l:'Buscar uma chave que não existe com `d["x"]` dá **KeyError**. `d.get("x", padrão)` devolve o padrão em vez de dar erro.',x:r`print(prices.get("dragon egg", 0))   # 0`,task:'Guarde em price o preço de item, ou 0 se ele não estiver no catálogo.',c:r`prices = {"sword": 50, "potion": 5}
+ {t:'get: buscar sem erro',l:'Buscar uma chave que não existe com `d["x"]` dá **KeyError**. `d.get("x", padrão)` devolve o padrão em vez de dar erro.',x:r`prices = {"sword": 50}
+print(prices.get("dragon egg", 0))   # 0`,task:'Guarde em price o preço de item, ou 0 se ele não estiver no catálogo.',c:r`prices = {"sword": 50, "potion": 5}
 item = "dragon egg"
 `,ts:[['price == 0','price == 0'],OUTRO('Item que existe','item = "dragon egg"','item = "sword"','r["price"] == 50'),TEM('.get(','Usa get')],h:'price = prices.get(item, 0)',s:r`prices = {"sword": 50, "potion": 5}
 item = "dragon egg"
 price = prices.get(item, 0)`},
- {t:'in e del',l:'`chave in d` pergunta se a chave existe. `del d[chave]` apaga o par. Segurança: dados sensíveis (como senhas temporárias) devem ser apagados assim que não forem mais necessários.',x:r`if "temp" in d:
-    del d["temp"]`,task:'Apague "temp_password" do registro, se existir, e guarde em has_email se o registro tem a chave "email".',c:r`record = {"user": "lia", "temp_password": "x9!k", "email": "lia@nebula.com"}
+ {t:'in e del',l:'`chave in d` pergunta se a chave existe. `del d[chave]` apaga o par. Segurança: dados sensíveis (como senhas temporárias) devem ser apagados assim que não forem mais necessários.',x:r`d = {"name": "Lia", "temp": 1}
+if "temp" in d:
+    del d["temp"]
+print(d)`,task:'Apague "temp_password" do registro, se existir, e guarde em has_email se o registro tem a chave "email".',c:r`record = {"user": "lia", "temp_password": "x9!k", "email": "lia@nebula.com"}
 `,ts:[['Senha apagada','"temp_password" not in record and record["user"] == "lia"'],['has_email True','has_email is True'],OUTRO('Sem a senha temporária, não dá erro','"temp_password": "x9!k", ','','"user" in r["record"]')],h:'if "temp_password" in record: del record["temp_password"]',s:r`record = {"user": "lia", "temp_password": "x9!k", "email": "lia@nebula.com"}
 if "temp_password" in record:
     del record["temp_password"]
 has_email = "email" in record`},
- {t:'Percorrendo pares',l:'`for chave, valor in d.items():` passa por cada par. Só `for chave in d:` passa pelas chaves.',x:r`for item, price in prices.items():
+ {t:'Percorrendo pares',l:'`for chave, valor in d.items():` passa por cada par. Só `for chave in d:` passa pelas chaves.',x:r`prices = {"sword": 50, "potion": 8}
+for item, price in prices.items():
     print(item, price)`,task:'Mostre cada item do catálogo no formato "sword: 50".',c:r`prices = {"sword": 50, "shield": 30, "potion": 5}
 `,ts:[O('sword: 50\nshield: 30\npotion: 5'),TEM('.items()','Usa items()')],h:'for item, price in prices.items(): print(f"{item}: {price}")',s:r`prices = {"sword": 50, "shield": 30, "potion": 5}
 for item, price in prices.items():
     print(f"{item}: {price}")`},
- {t:'keys e values',l:'`d.keys()` são as chaves e `d.values()` os valores. Dá para usar `sum()`, `max()`, `len()` e `sorted()` neles.',x:r`print(sum(stock.values()))`,task:'Guarde em total_items a soma do estoque e em names a lista dos nomes em ordem alfabética.',c:r`stock = {"sword": 3, "potion": 12, "arrow": 40}
+ {t:'keys e values',l:'`d.keys()` são as chaves e `d.values()` os valores. Dá para usar `sum()`, `max()`, `len()` e `sorted()` neles.',x:r`stock = {"rope": 3, "lamp": 7}
+print(sum(stock.values()))`,task:'Guarde em total_items a soma do estoque e em names a lista dos nomes em ordem alfabética.',c:r`stock = {"sword": 3, "potion": 12, "arrow": 40}
 `,ts:[['total_items == 55','total_items == 55'],['names certo','names == ["arrow", "potion", "sword"]']],h:'total_items = sum(stock.values()); names = sorted(stock.keys())',s:r`stock = {"sword": 3, "potion": 12, "arrow": 40}
 total_items = sum(stock.values())
 names = sorted(stock.keys())`},
- {t:'Contando com dicionário',l:'O uso mais famoso do dicionário: **contar**. Para cada item, `count[item] = count.get(item, 0) + 1`. Na primeira vez o get devolve 0.',x:r`count = {}
+ {t:'Contando com dicionário',l:'O uso mais famoso do dicionário: **contar**. Para cada item, `count[item] = count.get(item, 0) + 1`. Na primeira vez o get devolve 0.',x:r`words = ["sun", "moon", "sun"]
+count = {}
 for w in words:
-    count[w] = count.get(w, 0) + 1`,task:'Crie count com quantas vezes cada palavra aparece.',c:r`words = ["fire", "ice", "fire", "wind", "fire", "ice"]
+    count[w] = count.get(w, 0) + 1
+print(count)`,task:'Crie count com quantas vezes cada palavra aparece.',c:r`words = ["fire", "ice", "fire", "wind", "fire", "ice"]
 `,ts:[['count certo','count == {"fire": 3, "ice": 2, "wind": 1}'],OUTRO('Funciona com outra lista','words = ["fire", "ice", "fire", "wind", "fire", "ice"]','words = ["a"]','r["count"] == {"a": 1}')],h:'count = {}; for w in words: count[w] = count.get(w, 0) + 1',s:r`words = ["fire", "ice", "fire", "wind", "fire", "ice"]
 count = {}
 for w in words:
     count[w] = count.get(w, 0) + 1`},
- {t:'Falhas por IP',l:'O mesmo padrão de contagem, agora como analista de segurança: conte as falhas de login de cada IP.',x:r`for ip, ok in attempts:
+ {t:'Falhas por IP',l:'O mesmo padrão de contagem, agora como analista de segurança: conte as falhas de login de cada IP.',x:r`attempts = [("10.0.0.1", True), ("9.9.9.9", False)]
+for ip, ok in attempts:
     if not ok:
-        ...`,task:'Crie fails: para cada IP, quantas tentativas falharam (ok é False). IPs sem falha não entram.',c:r`attempts = [
+        print("fail:", ip)`,task:'Crie fails: para cada IP, quantas tentativas falharam (ok é False). IPs sem falha não entram.',c:r`attempts = [
     ("203.0.113.66", False),
     ("10.0.0.5", True),
     ("203.0.113.66", False),
@@ -62,20 +72,26 @@ fails = {}
 for ip, ok in attempts:
     if not ok:
         fails[ip] = fails.get(ip, 0) + 1`},
- {t:'Quem tem o maior valor?',l:'`max(d, key=d.get)` devolve a **chave** com o maior valor. O `key=` diz ao max: "compare usando o valor de cada chave".',x:r`best = max(scores, key=scores.get)`,task:'Guarde em top_ip o IP com mais falhas e em top_count quantas foram.',c:r`fails = {"203.0.113.66": 14, "198.51.100.23": 31, "10.0.0.7": 2}
+ {t:'Quem tem o maior valor?',l:'`max(d, key=d.get)` devolve a **chave** com o maior valor. O `key=` diz ao max: "compare usando o valor de cada chave".',x:r`scores = {"Ana": 70, "Rui": 95}
+best = max(scores, key=scores.get)
+print(best)`,task:'Guarde em top_ip o IP com mais falhas e em top_count quantas foram.',c:r`fails = {"203.0.113.66": 14, "198.51.100.23": 31, "10.0.0.7": 2}
 `,ts:[['top_ip e top_count','top_ip == "198.51.100.23" and top_count == 31'],TEM('key=','Usa key=')],h:'top_ip = max(fails, key=fails.get); top_count = fails[top_ip]',s:r`fails = {"203.0.113.66": 14, "198.51.100.23": 31, "10.0.0.7": 2}
 top_ip = max(fails, key=fails.get)
 top_count = fails[top_ip]`},
- {t:'Agrupando',l:'Um dicionário pode guardar listas como valores. Para agrupar: se a chave ainda não existe, crie uma lista vazia; depois dê append.',x:r`if cls not in groups:
+ {t:'Agrupando',l:'Um dicionário pode guardar listas como valores. Para agrupar: se a chave ainda não existe, crie uma lista vazia; depois dê append.',x:r`groups = {}
+cls, name = "mage", "Lia"
+if cls not in groups:
     groups[cls] = []
-groups[cls].append(name)`,task:'Crie by_class agrupando os nomes dos jogadores pela classe, na ordem em que aparecem.',c:r`players = [("aria", "mage"), ("bruno", "warrior"), ("caio", "mage"), ("duda", "rogue")]
+groups[cls].append(name)
+print(groups)`,task:'Crie by_class agrupando os nomes dos jogadores pela classe, na ordem em que aparecem.',c:r`players = [("aria", "mage"), ("bruno", "warrior"), ("caio", "mage"), ("duda", "rogue")]
 `,ts:[['by_class certo','by_class == {"mage": ["aria", "caio"], "warrior": ["bruno"], "rogue": ["duda"]}']],h:'by_class = {}; for name, cls in players: ...',s:r`players = [("aria", "mage"), ("bruno", "warrior"), ("caio", "mage"), ("duda", "rogue")]
 by_class = {}
 for name, cls in players:
     if cls not in by_class:
         by_class[cls] = []
     by_class[cls].append(name)`},
- {t:'Lista de dicionários',l:'Dados reais (de APIs, bancos e planilhas) quase sempre chegam como uma **lista de dicionários**: cada dicionário é um registro.',x:r`for u in users:
+ {t:'Lista de dicionários',l:'Dados reais (de APIs, bancos e planilhas) quase sempre chegam como uma **lista de dicionários**: cada dicionário é um registro.',x:r`users = [{"name": "Ana"}, {"name": "Rui"}]
+for u in users:
     print(u["name"])`,task:'Crie admins com os nomes dos usuários ativos que têm role "admin".',c:r`users = [
     {"name": "ana", "role": "admin", "active": True},
     {"name": "rui", "role": "user", "active": True},
@@ -89,7 +105,8 @@ for name, cls in players:
     {"name": "bia", "role": "admin", "active": True},
 ]
 admins = [u["name"] for u in users if u["role"] == "admin" and u["active"]]`},
- {t:'Dicionário dentro de dicionário',l:'Configurações costumam ter níveis: `config["db"]["port"]`. Para mudar um valor de dentro, use as duas chaves.',x:r`print(config["db"]["host"])`,task:'Guarde em port a porta do banco, troque debug para False (deixar debug ligado em produção é falha de segurança) e mostre a porta.',c:r`config = {
+ {t:'Dicionário dentro de dicionário',l:'Configurações costumam ter níveis: `config["db"]["port"]`. Para mudar um valor de dentro, use as duas chaves.',x:r`config = {"db": {"host": "localhost", "port": 5432}}
+print(config["db"]["host"])`,task:'Guarde em port a porta do banco, troque debug para False (deixar debug ligado em produção é falha de segurança) e mostre a porta.',c:r`config = {
     "app": {"name": "nebula", "debug": True},
     "db": {"host": "localhost", "port": 5432},
 }
@@ -104,14 +121,18 @@ print(port)`},
 `,ts:[['sale certo','sale == {"sword": 45.0, "potion": 4.95, "map": 10.8}'],['cheap certo','cheap == {"potion": 5.5, "map": 12}']],h:'sale = {k: round(v * 0.9, 2) for k, v in prices.items()}',s:r`prices = {"sword": 50, "potion": 5.5, "map": 12}
 sale = {k: round(v * 0.9, 2) for k, v in prices.items()}
 cheap = {k: v for k, v in prices.items() if v < 20}`},
- {t:'Ordenando por valor',l:'`sorted(d.items())` dá uma lista de pares (chave, valor) ordenada pela chave. Para ordenar pelo **valor**, passe `key=lambda par: par[1]`. Uma **lambda** é uma mini função de uma linha: recebe par e devolve `par[1]`, o valor.',x:r`sorted(d.items(), key=lambda p: p[1])`,task:'Crie ranking: a lista de pares (nome, pontos) do maior para o menor número de pontos.',c:r`points = {"ana": 30, "rui": 85, "bia": 50}
+ {t:'Ordenando por valor',l:'`sorted(d.items())` dá uma lista de pares (chave, valor) ordenada pela chave. Para ordenar pelo **valor**, passe `key=lambda par: par[1]`. Uma **lambda** é uma mini função de uma linha: recebe par e devolve `par[1]`, o valor.',x:r`d = {"Ana": 70, "Rui": 40}
+print(sorted(d.items(), key=lambda p: p[1]))`,task:'Crie ranking: a lista de pares (nome, pontos) do maior para o menor número de pontos.',c:r`points = {"ana": 30, "rui": 85, "bia": 50}
 `,ts:[['ranking certo','ranking == [("rui", 85), ("bia", 50), ("ana", 30)]'],TEM('lambda','Usa lambda')],h:'ranking = sorted(points.items(), key=lambda p: p[1], reverse=True)',s:r`points = {"ana": 30, "rui": 85, "bia": 50}
 ranking = sorted(points.items(), key=lambda p: p[1], reverse=True)`},
- {t:'Invertendo o dicionário',l:'Às vezes você tem nome → id e precisa de id → nome. Percorra os pares e monte o dicionário ao contrário.',x:r`inv = {v: k for k, v in d.items()}`,task:'Crie by_id, que vai do id para o nome de usuário.',c:r`ids = {"ana": 101, "rui": 102, "bia": 103}
+ {t:'Invertendo o dicionário',l:'Às vezes você tem nome → id e precisa de id → nome. Percorra os pares e monte o dicionário ao contrário.',x:r`d = {"a": 1, "b": 2}
+inv = {v: k for k, v in d.items()}
+print(inv)`,task:'Crie by_id, que vai do id para o nome de usuário.',c:r`ids = {"ana": 101, "rui": 102, "bia": 103}
 `,ts:[['by_id certo','by_id == {101: "ana", 102: "rui", 103: "bia"}']],h:'by_id = {v: k for k, v in ids.items()}',s:r`ids = {"ana": 101, "rui": 102, "bia": 103}
 by_id = {v: k for k, v in ids.items()}`},
- {t:'Desafio: carrinho de compras',l:'Junte dicionários, listas e tuplas: o catálogo é um dicionário, e o carrinho uma lista de (item, quantidade). Itens que não existem no catálogo não podem quebrar o programa.',x:r`for item, qty in cart:
-    ...`,task:'Guarde em total o valor do carrinho e em unknown a lista dos itens que não estão no catálogo.',c:r`catalog = {"sword": 50, "potion": 5, "arrow": 1}
+ {t:'Desafio: carrinho de compras',l:'Junte dicionários, listas e tuplas: o catálogo é um dicionário, e o carrinho uma lista de (item, quantidade). Itens que não existem no catálogo não podem quebrar o programa.',x:r`cart = [("rope", 2), ("lamp", 1)]
+for item, qty in cart:
+    print(item, qty)`,task:'Guarde em total o valor do carrinho e em unknown a lista dos itens que não estão no catálogo.',c:r`catalog = {"sword": 50, "potion": 5, "arrow": 1}
 cart = [("sword", 1), ("potion", 4), ("dragon", 1), ("arrow", 20)]
 `,ts:[['total == 90','total == 90'],['unknown certo','unknown == ["dragon"]'],OUTRO('Funciona com outro carrinho','cart = [("sword", 1), ("potion", 4), ("dragon", 1), ("arrow", 20)]','cart = [("x", 1), ("arrow", 3)]','r["total"] == 3 and r["unknown"] == ["x"]')],h:'if item in catalog: total += catalog[item] * qty; else: unknown.append(item)',s:r`catalog = {"sword": 50, "potion": 5, "arrow": 1}
 cart = [("sword", 1), ("potion", 4), ("dragon", 1), ("arrow", 20)]
@@ -122,9 +143,10 @@ for item, qty in cart:
         total += catalog[item] * qty
     else:
         unknown.append(item)`},
- {t:'Desafio: relatório de acessos',l:'Agora um relatório de verdade a partir de registros: conte as falhas por usuário e liste quem passou do limite.',x:r`for e in events:
+ {t:'Desafio: relatório de acessos',l:'Agora um relatório de verdade a partir de registros: conte as falhas por usuário e liste quem passou do limite.',x:r`events = [{"user": "ana", "result": "ok"}, {"user": "zed", "result": "fail"}]
+for e in events:
     if e["result"] == "fail":
-        ...`,task:'Crie fails (usuário → número de falhas) e alert: a lista, em ordem alfabética, dos usuários com 3 ou mais falhas.',c:r`events = [
+        print("fail:", e["user"])`,task:'Crie fails (usuário → número de falhas) e alert: a lista, em ordem alfabética, dos usuários com 3 ou mais falhas.',c:r`events = [
     {"user": "ana", "result": "ok"},
     {"user": "rui", "result": "fail"},
     {"user": "rui", "result": "fail"},
@@ -237,7 +259,9 @@ def describe(c):
  {t:'Escopo: variáveis de dentro',l:'Variáveis criadas **dentro** de uma função só existem lá dentro (são locais). Mudar o valor de fora dentro da função não funciona do jeito que parece. O jeito limpo: receba o valor como parâmetro e devolva o novo.',x:r`def add_gold(gold, amount):
     return gold + amount
 
-gold = add_gold(gold, 5)`,task:'O código dá erro. Mude add_xp para receber xp e amount e devolver o novo xp, e use o resultado para atualizar xp duas vezes (+50 e +25).',c:r`xp = 100
+gold = 10
+gold = add_gold(gold, 5)
+print(gold)`,task:'O código dá erro. Mude add_xp para receber xp e amount e devolver o novo xp, e use o resultado para atualizar xp duas vezes (+50 e +25).',c:r`xp = 100
 
 def add_xp(amount):
     xp = xp + amount
@@ -265,7 +289,9 @@ def above(nums, limit):
 
 show("a", "b", "c")`,task:'Crie total(*prices) que devolve a soma de todos (0 se não vier nenhum).',c:'',ts:[['Três valores','total(10, 20, 5) == 35'],['Nenhum','total() == 0'],TEM('*prices','Usa *prices')],h:'def total(*prices):\n    return sum(prices)',s:r`def total(*prices):
     return sum(prices)`},
- {t:'lambda e key',l:'Uma **lambda** é uma função de uma linha, sem nome: `lambda u: u["age"]`. Ela é muito usada com `sorted`, `min` e `max` para dizer **por qual campo** comparar.',x:r`oldest = max(users, key=lambda u: u["age"])`,task:'Crie by_age (users ordenados pela idade, do mais novo ao mais velho) e oldest_name (o nome do mais velho).',c:r`users = [{"name": "ana", "age": 31}, {"name": "rui", "age": 19}, {"name": "bia", "age": 45}]
+ {t:'lambda e key',l:'Uma **lambda** é uma função de uma linha, sem nome: `lambda u: u["age"]`. Ela é muito usada com `sorted`, `min` e `max` para dizer **por qual campo** comparar.',x:r`users = [{"name": "Ana", "age": 30}, {"name": "Rui", "age": 45}]
+oldest = max(users, key=lambda u: u["age"])
+print(oldest["name"])`,task:'Crie by_age (users ordenados pela idade, do mais novo ao mais velho) e oldest_name (o nome do mais velho).',c:r`users = [{"name": "ana", "age": 31}, {"name": "rui", "age": 19}, {"name": "bia", "age": 45}]
 `,ts:[['by_age certo','[u["name"] for u in by_age] == ["rui", "ana", "bia"]'],['oldest_name certo','oldest_name == "bia"'],TEM('lambda','Usa lambda')],h:'by_age = sorted(users, key=lambda u: u["age"])',s:r`users = [{"name": "ana", "age": 31}, {"name": "rui", "age": 19}, {"name": "bia", "age": 45}]
 by_age = sorted(users, key=lambda u: u["age"])
 oldest_name = max(users, key=lambda u: u["age"])["name"]`},
@@ -287,9 +313,11 @@ assert double(0) == 0`,task:'Crie slugify(title): minúsculas, sem espaços nas 
 assert slugify("  Hello World ") == "hello-world"
 assert slugify("Python") == "python"
 assert slugify("a  b") == "a-b"`},
- {t:'Desafio: validador de senha',l:'Um validador profissional não diz só "fraca": ele lista **todos** os problemas, para a pessoa saber o que corrigir.',x:r`problems = []
+ {t:'Desafio: validador de senha',l:'Um validador profissional não diz só "fraca": ele lista **todos** os problemas, para a pessoa saber o que corrigir.',x:r`pw = "moon"
+problems = []
 if len(pw) < 12:
-    problems.append("too short")`,task:'Crie check_password(pw) que devolve a lista de problemas, nesta ordem: "too short" (menos de 12), "no lowercase", "no uppercase", "no digit", "no symbol" (nenhum caractere que não seja letra nem dígito: use .isalnum()). Senha perfeita devolve [].',c:'',ts:[['Senha perfeita','check_password("Sunflower#2026") == []'],['Vários problemas','check_password("abc") == ["too short", "no uppercase", "no digit", "no symbol"]'],['Sem minúscula','check_password("SUNFLOWER#2026") == ["no lowercase"]'],['Sem símbolo','check_password("Sunflower2026x") == ["no symbol"]']],h:'Use any(): any(ch.islower() for ch in pw) é True se pelo menos uma letra for minúscula.',s:r`def check_password(pw):
+    problems.append("too short")
+print(problems)`,task:'Crie check_password(pw) que devolve a lista de problemas, nesta ordem: "too short" (menos de 12), "no lowercase", "no uppercase", "no digit", "no symbol" (nenhum caractere que não seja letra nem dígito: use .isalnum()). Senha perfeita devolve [].',c:'',ts:[['Senha perfeita','check_password("Sunflower#2026") == []'],['Vários problemas','check_password("abc") == ["too short", "no uppercase", "no digit", "no symbol"]'],['Sem minúscula','check_password("SUNFLOWER#2026") == ["no lowercase"]'],['Sem símbolo','check_password("Sunflower2026x") == ["no symbol"]']],h:'Use any(): any(ch.islower() for ch in pw) é True se pelo menos uma letra for minúscula.',s:r`def check_password(pw):
     problems = []
     if len(pw) < 12:
         problems.append("too short")

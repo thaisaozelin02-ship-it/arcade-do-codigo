@@ -74,4 +74,5 @@ P('html-portfolio','Projeto 7 · Seu portfólio no ar',{
   {t:'README e LinkedIn',o:'Crie o README.md do repositório: o que é a página, as tecnologias, os resultados do validador e do Lighthouse (com os prints) e o que você aprendeu. Depois, ponha o link do portfólio no LinkedIn (seção Destaque e no Sobre) e no currículo.',confere:'o link aparece no seu perfil do LinkedIn e abre a página.',dica:'Me chame quando chegar aqui: eu ajudo a escrever o texto do Destaque. Quem publica é você.'},
  ]}),
 ]});
+EXT.reliq.of3='book';
 })();

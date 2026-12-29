@@ -13,7 +13,8 @@ hp = 120
 `,ts:[O('Aria has 120 HP'),TEM('f"','Usa f-string'),OUTRO('Funciona com outro HP','hp = 120','hp = 7','r["_out"] == "Aria has 7 HP"')],h:'print(f"{name} has {hp} HP")',s:r`name = "Aria"
 hp = 120
 print(f"{name} has {hp} HP")`},
- {t:'Contas dentro da f-string',l:'Dentro das chaves pode ir qualquer conta: `f"{a + b}"`.',x:r`print(f"Double: {n * 2}")`,task:'Mostre "3 x 12 = 36" usando qty e price dentro de uma f-string (a conta também dentro das chaves).',c:r`qty = 3
+ {t:'Contas dentro da f-string',l:'Dentro das chaves pode ir qualquer conta: `f"{a + b}"`.',x:r`n = 7
+print(f"Double: {n * 2}")`,task:'Mostre "3 x 12 = 36" usando qty e price dentro de uma f-string (a conta também dentro das chaves).',c:r`qty = 3
 price = 12
 `,ts:[O('3 x 12 = 36'),OUTRO('Funciona com outra quantidade','qty = 3','qty = 5','r["_out"] == "5 x 12 = 60"')],h:'print(f"{qty} x {price} = {qty * price}")',s:r`qty = 3
 price = 12
@@ -83,7 +84,8 @@ if gold >= 10:
 `,ts:[O('Game over'),OUTRO('Não mostra nada com hp = 5','hp = 0','hp = 5','r["_out"] == ""'),OUTRO('Mostra com hp = -3','hp = 0','hp = -3','r["_out"] == "Game over"')],h:'if hp <= 0:\n    print("Game over")',s:r`hp = 0
 if hp <= 0:
     print("Game over")`},
- {t:'else',l:'`else:` é o "senão": roda quando a condição do if é falsa. Ele fica no mesmo recuo do if.',x:r`if age >= 18:
+ {t:'else',l:'`else:` é o "senão": roda quando a condição do if é falsa. Ele fica no mesmo recuo do if.',x:r`age = 20
+if age >= 18:
     print("Adult")
 else:
     print("Minor")`,task:'Se age for 18 ou mais, mostre "Welcome"; senão, "Entry denied".',c:r`age = 15
@@ -92,14 +94,16 @@ if age >= 18:
     print("Welcome")
 else:
     print("Entry denied")`},
- {t:'Comparando senhas',l:'`==` compara se dois valores são iguais (e `!=` se são diferentes). Na comparação de textos, maiúsculas importam: `"A" == "a"` é False.',x:r`if answer == "yes":
+ {t:'Comparando senhas',l:'`==` compara se dois valores são iguais (e `!=` se são diferentes). Na comparação de textos, maiúsculas importam: `"A" == "a"` é False.',x:r`answer = "yes"
+if answer == "yes":
     print("ok")`,task:'Se password for exatamente "s3cret!", mostre "Access granted"; senão, "Access denied".',c:r`password = "dragon"
 `,ts:[O('Access denied'),OUTRO('A senha certa entra','password = "dragon"','password = "s3cret!"','r["_out"] == "Access granted"'),OUTRO('Maiúscula diferente não entra','password = "dragon"','password = "S3cret!"','r["_out"] == "Access denied"')],h:'if password == "s3cret!":',s:r`password = "dragon"
 if password == "s3cret!":
     print("Access granted")
 else:
     print("Access denied")`},
- {t:'elif',l:'`elif` ("senão, se") testa outra condição quando a anterior falhou. O Python testa de cima para baixo e para no **primeiro** que for verdade. Por isso a ordem importa: comece pela faixa mais alta.',x:r`if score >= 90:
+ {t:'elif',l:'`elif` ("senão, se") testa outra condição quando a anterior falhou. O Python testa de cima para baixo e para no **primeiro** que for verdade. Por isso a ordem importa: comece pela faixa mais alta.',x:r`score = 85
+if score >= 90:
     print("A")
 elif score >= 80:
     print("B")
@@ -114,7 +118,9 @@ elif score >= 70:
     print("C")
 else:
     print("F")`},
- {t:'and',l:'`and` junta duas condições: o resultado só é True se **as duas** forem verdade. Um login precisa do usuário certo **e** da senha certa.',x:r`if hp > 0 and mana >= 10:
+ {t:'and',l:'`and` junta duas condições: o resultado só é True se **as duas** forem verdade. Um login precisa do usuário certo **e** da senha certa.',x:r`hp = 30
+mana = 15
+if hp > 0 and mana >= 10:
     print("Cast spell")`,task:'Mostre "Welcome, lia" se user for "lia" e password for "Sunflower22"; senão, "Invalid login". (A mensagem de erro é a mesma nos dois casos: assim quem ataca não descobre qual dos dois errou.)',c:r`user = "lia"
 password = "sunflower22"
 `,ts:[O('Invalid login'),OUTRO('Login certo entra','password = "sunflower22"','password = "Sunflower22"','r["_out"] == "Welcome, lia"'),OUTRO('Usuário errado não entra','user = "lia"','user = "rui"','r["_out"] == "Invalid login"'),TEM(' and ','Usa and')],h:'if user == "lia" and password == "Sunflower22":',s:r`user = "lia"
@@ -123,21 +129,24 @@ if user == "lia" and password == "Sunflower22":
     print("Welcome, lia")
 else:
     print("Invalid login")`},
- {t:'or',l:'`or` é True se **pelo menos uma** das condições for verdade. Atenção: `day == "sat" or "sun"` está errado! Repita a comparação: `day == "sat" or day == "sun"`.',x:r`if weather == "rain" or weather == "snow":
+ {t:'or',l:'`or` é True se **pelo menos uma** das condições for verdade. Atenção: `day == "sat" or "sun"` está errado! Repita a comparação: `day == "sat" or day == "sun"`.',x:r`weather = "rain"
+if weather == "rain" or weather == "snow":
     print("Take a coat")`,task:'Se day for "sat" ou "sun", mostre "Tavern closed"; senão, "Tavern open".',c:r`day = "mon"
 `,ts:[O('Tavern open'),OUTRO('Sábado fecha','day = "mon"','day = "sat"','r["_out"] == "Tavern closed"'),OUTRO('Domingo fecha','day = "mon"','day = "sun"','r["_out"] == "Tavern closed"'),TEM(' or ','Usa or')],h:'if day == "sat" or day == "sun":',s:r`day = "mon"
 if day == "sat" or day == "sun":
     print("Tavern closed")
 else:
     print("Tavern open")`},
- {t:'not',l:'`not` inverte: `not True` é False. Lê-se como "não": `if not is_banned:` quer dizer "se não está banido".',x:r`if not is_ready:
+ {t:'not',l:'`not` inverte: `not True` é False. Lê-se como "não": `if not is_banned:` quer dizer "se não está banido".',x:r`is_ready = False
+if not is_ready:
     print("Wait")`,task:'Se o usuário NÃO estiver banido, mostre "Welcome"; senão, "Banned". Use not.',c:r`is_banned = False
 `,ts:[O('Welcome'),OUTRO('Banido não entra','is_banned = False','is_banned = True','r["_out"] == "Banned"'),TEM('not ','Usa not')],h:'if not is_banned:',s:r`is_banned = False
 if not is_banned:
     print("Welcome")
 else:
     print("Banned")`},
- {t:'Faixas de valores',l:'Python deixa escrever faixas como na matemática: `12 <= age < 65` quer dizer "age é pelo menos 12 e menor que 65".',x:r`if 0 <= x < 10:
+ {t:'Faixas de valores',l:'Python deixa escrever faixas como na matemática: `12 <= age < 65` quer dizer "age é pelo menos 12 e menor que 65".',x:r`x = 7
+if 0 <= x < 10:
     print("one digit")`,task:'Guarde em price o preço do ingresso: menores de 12 pagam 5; de 12 a 64 pagam 10; 65 ou mais pagam 6.',c:r`age = 30
 `,ts:[['30 paga 10','price == 10'],OUTRO('11 paga 5','age = 30','age = 11','r["price"] == 5'),OUTRO('12 paga 10','age = 30','age = 12','r["price"] == 10'),OUTRO('65 paga 6','age = 30','age = 65','r["price"] == 6')],h:'if age < 12: price = 5 / elif age < 65: price = 10 / else: price = 6',s:r`age = 30
 if age < 12:
@@ -146,7 +155,9 @@ elif age < 65:
     price = 10
 else:
     price = 6`},
- {t:'if dentro de if',l:'Um if pode ficar dentro de outro: é só aumentar o recuo. Use quando a segunda pergunta só faz sentido se a primeira for verdade.',x:r`if logged_in:
+ {t:'if dentro de if',l:'Um if pode ficar dentro de outro: é só aumentar o recuo. Use quando a segunda pergunta só faz sentido se a primeira for verdade.',x:r`logged_in = True
+is_admin = True
+if logged_in:
     if is_admin:
         print("Admin panel")`,task:'Sem ingresso: "Buy a ticket". Com ingresso e 18 anos ou mais: "Enjoy the show". Com ingresso e menos de 18: "Adult required".',c:r`has_ticket = True
 age = 16
@@ -159,7 +170,8 @@ if has_ticket:
         print("Adult required")
 else:
     print("Buy a ticket")`},
- {t:'Vazio é falso',l:'Num if, valores "vazios" contam como False: o texto vazio `""`, o número `0` e a lista vazia `[]`. Qualquer outro conta como True. Por isso `if name:` quer dizer "se name não está vazio".',x:r`if not items:
+ {t:'Vazio é falso',l:'Num if, valores "vazios" contam como False: o texto vazio `""`, o número `0` e a lista vazia `[]`. Qualquer outro conta como True. Por isso `if name:` quer dizer "se name não está vazio".',x:r`items = []
+if not items:
     print("Empty bag")`,task:'Se name estiver vazio (depois de tirar os espaços com strip), mostre "Name required"; senão, "Hello, " e o nome limpo.',c:r`name = "   "
 `,ts:[O('Name required'),OUTRO('Com nome','name = "   "','name = "  Lia "','r["_out"] == "Hello, Lia"')],h:'name = name.strip() e depois if not name:',s:r`name = "   "
 name = name.strip()
@@ -167,8 +179,10 @@ if not name:
     print("Name required")
 else:
     print(f"Hello, {name}")`},
- {t:'Força da senha',l:'Regras de segurança viram ifs. A ordem importa: confira primeiro o caso mais grave.',x:r`if len(pw) >= 12:
-    level = "strong"`,task:'Guarde em level: "terrible" se pw em minúsculas for "password" ou "123456"; senão "strong" com 12+ caracteres; "medium" com 8+; senão "weak".',c:r`pw = "dragon2026"
+ {t:'Força da senha',l:'Regras de segurança viram ifs. A ordem importa: confira primeiro o caso mais grave.',x:r`pw = "purple-moon-42"
+if len(pw) >= 12:
+    level = "strong"
+    print(level)`,task:'Guarde em level: "terrible" se pw em minúsculas for "password" ou "123456"; senão "strong" com 12+ caracteres; "medium" com 8+; senão "weak".',c:r`pw = "dragon2026"
 `,ts:[['dragon2026 é medium','level == "medium"'],OUTRO('PASSWORD é terrible','pw = "dragon2026"','pw = "PASSWORD"','r["level"] == "terrible"'),OUTRO('12 caracteres é strong','pw = "dragon2026"','pw = "dragon2026!!"','r["level"] == "strong"'),OUTRO('Curta é weak','pw = "dragon2026"','pw = "abc"','r["level"] == "weak"'),OUTRO('123456 é terrible','pw = "dragon2026"','pw = "123456"','r["level"] == "terrible"')],h:'if pw.lower() == "password" or pw == "123456": level = "terrible"\nelif len(pw) >= 12: ...',s:r`pw = "dragon2026"
 if pw.lower() == "password" or pw == "123456":
     level = "terrible"
@@ -184,12 +198,16 @@ if email.count("@") == 1 and not email.startswith("@") and "." in email.split("@
     print("valid")
 else:
     print("invalid")`},
- {t:'if numa linha só',l:'Para escolher entre dois valores, existe a forma curta: `x if condição else y`. Ela devolve x quando a condição é verdade e y quando não é.',x:r`status = "online" if connected else "offline"`,task:'Guarde em kind "even" se n for par e "odd" se for ímpar, numa linha só. (Par: o resto da divisão por 2 é 0.)',c:r`n = 7
+ {t:'if numa linha só',l:'Para escolher entre dois valores, existe a forma curta: `x if condição else y`. Ela devolve x quando a condição é verdade e y quando não é.',x:r`connected = True
+status = "online" if connected else "offline"
+print(status)`,task:'Guarde em kind "even" se n for par e "odd" se for ímpar, numa linha só. (Par: o resto da divisão por 2 é 0.)',c:r`n = 7
 `,ts:[['7 é odd','kind == "odd"'],OUTRO('10 é even','n = 7','n = 10','r["kind"] == "even"'),['Usa a forma de uma linha','" if " in _src and " else " in _src and "else:" not in _src']],h:'kind = "even" if n % 2 == 0 else "odd"',s:r`n = 7
 kind = "even" if n % 2 == 0 else "odd"`},
- {t:'Desafio: caixa eletrônico',l:'Um caixa precisa recusar operações perigosas antes de mexer no dinheiro. Confira os erros primeiro e só no final altere o saldo.',x:r`if amount <= 0:
+ {t:'Desafio: caixa eletrônico',l:'Um caixa precisa recusar operações perigosas antes de mexer no dinheiro. Confira os erros primeiro e só no final altere o saldo.',x:r`amount = 0
+if amount <= 0:
     print("Invalid amount")
-elif ...`,task:'Saque de amount: se for 0 ou negativo, "Invalid amount"; se for maior que balance, "Insufficient funds"; se não for múltiplo de 10, "Notes of 10 only"; senão tire do saldo e mostre "New balance: N".',c:r`balance = 500
+elif amount > 1000:
+    print("Too much")`,task:'Saque de amount: se for 0 ou negativo, "Invalid amount"; se for maior que balance, "Insufficient funds"; se não for múltiplo de 10, "Notes of 10 only"; senão tire do saldo e mostre "New balance: N".',c:r`balance = 500
 amount = 120
 `,ts:[O('New balance: 380'),OUTRO('Valor negativo','amount = 120','amount = -5','r["_out"] == "Invalid amount" and r["balance"] == 500'),OUTRO('Mais que o saldo','amount = 120','amount = 600','r["_out"] == "Insufficient funds"'),OUTRO('Não é múltiplo de 10','amount = 120','amount = 125','r["_out"] == "Notes of 10 only"'),OUTRO('Saldo inteiro pode','amount = 120','amount = 500','r["_out"] == "New balance: 0"')],h:'if amount <= 0 / elif amount > balance / elif amount % 10 != 0 / else: balance -= amount',s:r`balance = 500
 amount = 120
@@ -242,7 +260,8 @@ for ch in word:
 `,ts:[['Primeira e última linhas','_out.strip().split("\\n")[0] == "7 x 1 = 7" and _out.strip().split("\\n")[-1] == "7 x 10 = 70"'],['10 linhas','len(_out.strip().split("\\n")) == 10'],OUTRO('Funciona com 3','n = 7','n = 3','r["_out"].split("\\n")[4] == "3 x 5 = 15"')],h:'for i in range(1, 11): print(f"{n} x {i} = {n * i}")',s:r`n = 7
 for i in range(1, 11):
     print(f"{n} x {i} = {n * i}")`},
- {t:'FizzBuzz',l:'O exercício mais famoso de entrevista. Dica de ouro: confira primeiro o caso que junta as duas regras (múltiplo de 3 **e** de 5, ou seja, de 15).',x:r`if i % 15 == 0:
+ {t:'FizzBuzz',l:'O exercício mais famoso de entrevista. Dica de ouro: confira primeiro o caso que junta as duas regras (múltiplo de 3 **e** de 5, ou seja, de 15).',x:r`i = 30
+if i % 15 == 0:
     print("FizzBuzz")`,task:'De 1 a 15: múltiplos de 3 e 5 mostram "FizzBuzz", só de 3 "Fizz", só de 5 "Buzz", e os outros o próprio número.',c:'',ts:[O('1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz')],h:'if i % 15 == 0 / elif i % 3 == 0 / elif i % 5 == 0 / else',s:r`for i in range(1, 16):
     if i % 15 == 0:
         print("FizzBuzz")
@@ -294,11 +313,13 @@ for i in range(10000):
     if check(pin):
         found = pin
         break`},
- {t:'Desafio: números primos',l:'Um número é **primo** se só é divisível por 1 e por ele mesmo. Para cada número, teste os divisores possíveis com um laço interno; use uma variável "bandeira" (`is_prime = True`) e mude para False quando achar um divisor.',x:r`is_prime = True
+ {t:'Desafio: números primos',l:'Um número é **primo** se só é divisível por 1 e por ele mesmo. Para cada número, teste os divisores possíveis com um laço interno; use uma variável "bandeira" (`is_prime = True`) e mude para False quando achar um divisor.',x:r`n = 9
+is_prime = True
 for d in range(2, n):
     if n % d == 0:
         is_prime = False
-        break`,task:'Monte o texto primes com os primos de 2 até limit separados por espaço (ex.: "2 3 5 7") e mostre.',c:r`limit = 50
+        break
+print(is_prime)`,task:'Monte o texto primes com os primos de 2 até limit separados por espaço (ex.: "2 3 5 7") e mostre.',c:r`limit = 50
 `,ts:[['primes até 50','primes.strip() == "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47"'],OUTRO('Funciona até 10','limit = 50','limit = 10','r["primes"].strip() == "2 3 5 7"')],h:'primes = ""; para cada n: confira os divisores; se for primo: primes += str(n) + " "',s:r`limit = 50
 primes = ""
 for n in range(2, limit + 1):

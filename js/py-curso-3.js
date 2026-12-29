@@ -31,7 +31,8 @@ hours = 0
 while infected <= limit:
     infected *= 2
     hours += 1`},
- {t:'Bloqueio por tentativas',l:'Sistemas seguros limitam as tentativas de senha. Aqui as tentativas vêm numa lista; `tries[i]` é a tentativa número i (começando do 0), e `len(tries)` diz quantas existem.',x:r`i = 0
+ {t:'Bloqueio por tentativas',l:'Sistemas seguros limitam as tentativas de senha. Aqui as tentativas vêm numa lista; `tries[i]` é a tentativa número i (começando do 0), e `len(tries)` diz quantas existem.',x:r`tries = ["abc", "123", "moon"]
+i = 0
 while i < len(tries):
     print(tries[i])
     i += 1`,task:'Teste as tentativas em ordem, no máximo 3. Se alguma for igual a correct, mostre "Access granted" e pare. Se as 3 (ou todas, se forem menos) falharem, mostre "Account locked".',c:r`correct = "dragon"
@@ -57,16 +58,23 @@ total = 0
 while n > 0:
     total += n % 10
     n //= 10`},
- {t:'Invertendo um número',l:'Mesmo truque: tire o último dígito e "empurre" para o resultado multiplicando por 10.',x:r`rev = rev * 10 + n % 10`,task:'Guarde em rev o número n de trás para frente (1234 vira 4321), sem converter para texto.',c:r`n = 1234
+ {t:'Invertendo um número',l:'Mesmo truque: tire o último dígito e "empurre" para o resultado multiplicando por 10.',x:r`n = 47
+rev = 0
+rev = rev * 10 + n % 10
+print(rev)`,task:'Guarde em rev o número n de trás para frente (1234 vira 4321), sem converter para texto.',c:r`n = 1234
 `,ts:[['rev == 4321','rev == 4321'],OUTRO('Funciona com 507','n = 1234','n = 507','r["rev"] == 705'),SEM('str(','Sem converter para texto')],h:'rev = 0; while n > 0: rev = rev * 10 + n % 10; n //= 10',s:r`n = 1234
 rev = 0
 while n > 0:
     rev = rev * 10 + n % 10
     n //= 10`},
- {t:'while True com break',l:'`while True:` roda para sempre, até um `break`. É o formato de menus e servidores: "fique esperando comandos até mandarem sair".',x:r`while True:
-    cmd = next_command()
+ {t:'while True com break',l:'`while True:` roda para sempre, até um `break`. É o formato de menus e servidores: "fique esperando comandos até mandarem sair".',x:r`commands = ["look", "walk", "quit", "jump"]
+i = 0
+while True:
+    cmd = commands[i]
+    i += 1
     if cmd == "quit":
-        break`,task:'Processe os comandos da lista em ordem até achar "quit". Guarde em actions quantos comandos vieram antes do quit e mostre "Bye".',c:r`commands = ["look", "take", "quit", "look"]
+        break
+    print(cmd)`,task:'Processe os comandos da lista em ordem até achar "quit". Guarde em actions quantos comandos vieram antes do quit e mostre "Bye".',c:r`commands = ["look", "take", "quit", "look"]
 `,ts:[['actions == 2','actions == 2'],O('Bye'),OUTRO('Funciona com quit no começo','commands = ["look", "take", "quit", "look"]','commands = ["quit"]','r["actions"] == 0'),TEM('while True','Usa while True')],h:'i = 0; actions = 0; while True: if commands[i] == "quit": break; actions += 1; i += 1',s:r`commands = ["look", "take", "quit", "look"]
 i = 0
 actions = 0
@@ -76,7 +84,9 @@ while True:
     actions += 1
     i += 1
 print("Bye")`},
- {t:'A sequência de Collatz',l:'Um mistério da matemática: pegue um número; se for par, divida por 2; se for ímpar, multiplique por 3 e some 1. Repita. Ninguém provou, mas parece que sempre se chega ao 1!',x:r`n = n // 2 if n % 2 == 0 else 3 * n + 1`,task:'Guarde em steps quantos passos n leva para chegar a 1.',c:r`n = 27
+ {t:'A sequência de Collatz',l:'Um mistério da matemática: pegue um número; se for par, divida por 2; se for ímpar, multiplique por 3 e some 1. Repita. Ninguém provou, mas parece que sempre se chega ao 1!',x:r`n = 6
+n = n // 2 if n % 2 == 0 else 3 * n + 1
+print(n)`,task:'Regra: se n é par, divida por 2; se é ímpar, faça 3 * n + 1. Repita até n virar 1 e guarde em steps quantos passos foram.',c:r`n = 27
 `,ts:[['steps == 111','steps == 111'],OUTRO('Funciona com 6','n = 27','n = 6','r["steps"] == 8'),OUTRO('1 já chegou','n = 27','n = 1','r["steps"] == 0')],h:'steps = 0; while n != 1: ...; steps += 1',s:r`n = 27
 steps = 0
 while n != 1:
@@ -85,14 +95,18 @@ while n != 1:
     else:
         n = 3 * n + 1
     steps += 1`},
- {t:'MDC de Euclides',l:'Um dos algoritmos mais antigos (300 a.C.!) e usado até hoje na criptografia RSA: o máximo divisor comum de a e b é o mesmo de b e `a % b`. Repita até b virar 0; aí a é a resposta.',x:r`a, b = b, a % b`,task:'Guarde em gcd o MDC de a e b.',c:r`a = 48
+ {t:'MDC de Euclides',l:'Um dos algoritmos mais antigos (300 a.C.!) e usado até hoje na criptografia RSA: o máximo divisor comum de a e b é o mesmo de b e `a % b`. Repita até b virar 0; aí a é a resposta.',x:r`a, b = 48, 18
+a, b = b, a % b
+print(a, b)`,task:'Guarde em gcd o MDC de a e b.',c:r`a = 48
 b = 18
 `,ts:[['gcd == 6','gcd == 6'],OUTRO('Funciona com 17 e 5','a = 48','a = 17','r["gcd"] == 1')],h:'while b != 0: a, b = b, a % b; depois gcd = a',s:r`a = 48
 b = 18
 while b != 0:
     a, b = b, a % b
 gcd = a`},
- {t:'Adivinhando pela metade',l:'Para adivinhar um número de 1 a 100, chute sempre **o meio** do intervalo que sobrou. Se for alto, o novo máximo é chute - 1; se for baixo, o novo mínimo é chute + 1. Em no máximo 7 chutes você acerta!',x:r`guess = (low + high) // 2`,task:'Ache secret chutando sempre o meio. Guarde em guesses quantos chutes foram e mostre cada chute.',c:r`secret = 73
+ {t:'Adivinhando pela metade',l:'Para adivinhar um número de 1 a 100, chute sempre **o meio** do intervalo que sobrou. Se for alto, o novo máximo é chute - 1; se for baixo, o novo mínimo é chute + 1. Em no máximo 7 chutes você acerta!',x:r`low, high = 1, 100
+guess = (low + high) // 2
+print(guess)`,task:'Ache secret chutando sempre o meio. Guarde em guesses quantos chutes foram e mostre cada chute.',c:r`secret = 73
 low = 1
 high = 100
 `,ts:[['Acha com até 7 chutes','guesses <= 7 and str(secret) in _out.split()'],OUTRO('Acha o 1','secret = 73','secret = 1','r["guesses"] <= 7 and r["_out"].split()[-1] == "1"'),OUTRO('Acha o 100','secret = 73','secret = 100','r["guesses"] <= 7 and r["_out"].split()[-1] == "100"')],h:'guesses = 0; while True: guess = (low + high) // 2; print(guess); guesses += 1; if guess == secret: break; elif guess < secret: low = guess + 1; else: high = guess - 1',s:r`secret = 73
@@ -109,9 +123,11 @@ while True:
         low = guess + 1
     else:
         high = guess - 1`},
- {t:'Até a entrada ser válida',l:'Programas pedem de novo até a pessoa digitar algo válido. Aqui as "digitações" estão numa lista.',x:r`i = 0
+ {t:'Até a entrada ser válida',l:'Programas pedem de novo até a pessoa digitar algo válido. Aqui as "digitações" estão numa lista.',x:r`inputs = ["a", "hi", "moon"]
+i = 0
 while len(inputs[i]) < 3:
-    i += 1`,task:'Ache o primeiro nome válido de inputs (depois do strip, com pelo menos 3 letras e só letras: use .isalpha()). Guarde em name e em tries quantas digitações foram usadas.',c:r`inputs = ["", "ab", "l1a", "  Lia ", "Rui"]
+    i += 1
+print(inputs[i])`,task:'Ache o primeiro nome válido de inputs (depois do strip, com pelo menos 3 letras e só letras: use .isalpha()). Guarde em name e em tries quantas digitações foram usadas.',c:r`inputs = ["", "ab", "l1a", "  Lia ", "Rui"]
 `,ts:[['name == "Lia" e tries == 4','name == "Lia" and tries == 4'],OUTRO('Primeira válida','inputs = ["", "ab", "l1a", "  Lia ", "Rui"]','inputs = ["Bia"]','r["name"] == "Bia" and r["tries"] == 1')],h:'i = 0; while not (len(inputs[i].strip()) >= 3 and inputs[i].strip().isalpha()): i += 1; name = inputs[i].strip(); tries = i + 1',s:r`inputs = ["", "ab", "l1a", "  Lia ", "Rui"]
 i = 0
 while True:
@@ -139,26 +155,35 @@ print(bag[0])    # rope
 print(bag[-1])   # map`,task:'Crie inventory com "sword", "shield" e "potion" (nessa ordem) e mostre o primeiro e o último item, um por linha.',c:'',ts:[['inventory certo','inventory == ["sword", "shield", "potion"]'],O('sword\npotion'),TEM('inventory[','Usa as posições da lista')],h:'print(inventory[0]) e print(inventory[-1])',s:r`inventory = ["sword", "shield", "potion"]
 print(inventory[0])
 print(inventory[-1])`},
- {t:'Tamanho e mudança',l:'`len(lista)` diz quantos itens ela tem. Diferente dos textos, listas podem ser **alteradas**: `lista[1] = "novo"` troca o item da posição 1.',x:r`bag[1] = "lamp"`,task:'O escudo quebrou: troque o item da posição 1 por "broken shield". Guarde em size o tamanho da lista.',c:r`inventory = ["sword", "shield", "potion"]
+ {t:'Tamanho e mudança',l:'`len(lista)` diz quantos itens ela tem. Diferente dos textos, listas podem ser **alteradas**: `lista[1] = "novo"` troca o item da posição 1.',x:r`bag = ["key", "torch"]
+bag[1] = "lamp"
+print(len(bag), bag)`,task:'O escudo quebrou: troque o item da posição 1 por "broken shield". Guarde em size o tamanho da lista.',c:r`inventory = ["sword", "shield", "potion"]
 `,ts:[['Item trocado','inventory == ["sword", "broken shield", "potion"]'],['size == 3','size == 3']],h:'inventory[1] = "broken shield"',s:r`inventory = ["sword", "shield", "potion"]
 inventory[1] = "broken shield"
 size = len(inventory)`},
- {t:'append: adicionar no fim',l:'`lista.append(x)` coloca x no **fim** da lista. É o jeito mais comum de montar uma lista aos poucos.',x:r`bag.append("rope")`,task:'Adicione "bow" e depois "map" ao inventário.',c:r`inventory = ["sword"]
+ {t:'append: adicionar no fim',l:'`lista.append(x)` coloca x no **fim** da lista. É o jeito mais comum de montar uma lista aos poucos.',x:r`bag = ["key"]
+bag.append("rope")
+print(bag)`,task:'Adicione "bow" e depois "map" ao inventário.',c:r`inventory = ["sword"]
 `,ts:[['inventory certo','inventory == ["sword", "bow", "map"]'],TEM('.append(','Usa append')],h:'inventory.append("bow")',s:r`inventory = ["sword"]
 inventory.append("bow")
 inventory.append("map")`},
- {t:'insert e remove',l:'`lista.insert(posição, x)` põe x numa posição e empurra os outros para frente. `lista.remove(x)` tira a **primeira** ocorrência de x.',x:r`bag.insert(0, "key")
-bag.remove("torch")`,task:'Coloque "helmet" no começo e tire "rock".',c:r`inventory = ["sword", "rock", "potion"]
+ {t:'insert e remove',l:'`lista.insert(posição, x)` põe x numa posição e empurra os outros para frente. `lista.remove(x)` tira a **primeira** ocorrência de x.',x:r`bag = ["torch", "map"]
+bag.insert(0, "key")
+bag.remove("torch")
+print(bag)`,task:'Coloque "helmet" no começo e tire "rock".',c:r`inventory = ["sword", "rock", "potion"]
 `,ts:[['inventory certo','inventory == ["helmet", "sword", "potion"]'],TEM('.insert(','Usa insert'),TEM('.remove(','Usa remove')],h:'inventory.insert(0, "helmet") e inventory.remove("rock")',s:r`inventory = ["sword", "rock", "potion"]
 inventory.insert(0, "helmet")
 inventory.remove("rock")`},
- {t:'pop: tirar e usar',l:'`lista.pop()` tira o **último** item e devolve ele, para você usar. `lista.pop(0)` tira o primeiro. Assim funciona uma pilha de cartas ou uma fila de atendimento.',x:r`last = bag.pop()`,task:'Beba a última poção: tire o último item de potions e guarde em drunk. Depois atenda o primeiro da fila: tire o primeiro de queue e guarde em served.',c:r`potions = ["heal", "mana", "speed"]
+ {t:'pop: tirar e usar',l:'`lista.pop()` tira o **último** item e devolve ele, para você usar. `lista.pop(0)` tira o primeiro. Assim funciona uma pilha de cartas ou uma fila de atendimento.',x:r`bag = ["key", "torch", "map"]
+last = bag.pop()
+print(last, bag)`,task:'Beba a última poção: tire o último item de potions e guarde em drunk. Depois atenda o primeiro da fila: tire o primeiro de queue e guarde em served.',c:r`potions = ["heal", "mana", "speed"]
 queue = ["ana", "rui", "bia"]
 `,ts:[['drunk == "speed"','drunk == "speed" and potions == ["heal", "mana"]'],['served == "ana"','served == "ana" and queue == ["rui", "bia"]']],h:'drunk = potions.pop() e served = queue.pop(0)',s:r`potions = ["heal", "mana", "speed"]
 queue = ["ana", "rui", "bia"]
 drunk = potions.pop()
 served = queue.pop(0)`},
- {t:'Está na lista?',l:'`x in lista` responde se x está na lista. Ótimo para listas de bloqueio.',x:r`if "key" in bag:
+ {t:'Está na lista?',l:'`x in lista` responde se x está na lista. Ótimo para listas de bloqueio.',x:r`bag = ["key", "map"]
+if "key" in bag:
     print("Open the door")`,task:'Se ip estiver em blocked, mostre "Blocked"; senão "Allowed".',c:r`blocked = ["203.0.113.66", "198.51.100.23"]
 ip = "10.0.0.5"
 `,ts:[O('Allowed'),OUTRO('IP bloqueado','ip = "10.0.0.5"','ip = "198.51.100.23"','r["_out"] == "Blocked"'),TEM(' in blocked','Usa in')],h:'if ip in blocked:',s:r`blocked = ["203.0.113.66", "198.51.100.23"]
@@ -167,7 +192,8 @@ if ip in blocked:
     print("Blocked")
 else:
     print("Allowed")`},
- {t:'Percorrendo a lista',l:'`for item in lista:` passa por cada item, do primeiro ao último.',x:r`for item in bag:
+ {t:'Percorrendo a lista',l:'`for item in lista:` passa por cada item, do primeiro ao último.',x:r`bag = ["key", "torch", "map"]
+for item in bag:
     print(item)`,task:'Mostre cada item do inventário no formato "- sword".',c:r`inventory = ["sword", "shield", "potion"]
 `,ts:[O('- sword\n- shield\n- potion'),OUTRO('Funciona com outra lista','inventory = ["sword", "shield", "potion"]','inventory = ["map"]','r["_out"] == "- map"')],h:'for item in inventory: print(f"- {item}")',s:r`inventory = ["sword", "shield", "potion"]
 for item in inventory:
@@ -181,21 +207,27 @@ average = round(total / len(prices), 2) if prices else 0`},
 ranking = sorted(scores, reverse=True)
 best = max(scores)
 worst = min(scores)`},
- {t:'Filtrando',l:'Para filtrar, crie uma lista vazia e use `append` só nos itens que passam no if.',x:r`big = []
+ {t:'Filtrando',l:'Para filtrar, crie uma lista vazia e use `append` só nos itens que passam no if.',x:r`nums = [4, 12, 7, 30]
+big = []
 for n in nums:
     if n > 10:
-        big.append(n)`,task:'Crie expensive com os preços acima de 50, na mesma ordem.',c:r`prices = [12, 80, 55, 50, 99, 3]
+        big.append(n)
+print(big)`,task:'Crie expensive com os preços acima de 50, na mesma ordem.',c:r`prices = [12, 80, 55, 50, 99, 3]
 `,ts:[['expensive certo','expensive == [80, 55, 99]'],OUTRO('Funciona com outra lista','prices = [12, 80, 55, 50, 99, 3]','prices = [51, 1]','r["expensive"] == [51]')],h:'expensive = []; for p in prices: if p > 50: expensive.append(p)',s:r`prices = [12, 80, 55, 50, 99, 3]
 expensive = []
 for p in prices:
     if p > 50:
         expensive.append(p)`},
- {t:'List comprehension',l:'Python tem um atalho para criar listas a partir de outras: `[expressão for x in lista if condição]`. O if é opcional. Lê-se: "x vezes 2, para cada x da lista".',x:r`doubled = [x * 2 for x in nums]
-evens = [x for x in nums if x % 2 == 0]`,task:'Numa linha cada: crie with_tax com cada preço vezes 1.1 arredondado para 2 casas, e cheap com os preços menores que 20.',c:r`prices = [10, 25, 15, 40]
+ {t:'List comprehension',l:'Python tem um atalho para criar listas a partir de outras: `[expressão for x in lista if condição]`. O if é opcional. Lê-se: "x vezes 2, para cada x da lista".',x:r`nums = [1, 2, 3, 4]
+doubled = [x * 2 for x in nums]
+evens = [x for x in nums if x % 2 == 0]
+print(doubled, evens)`,task:'Numa linha cada: crie with_tax com cada preço vezes 1.1 arredondado para 2 casas, e cheap com os preços menores que 20.',c:r`prices = [10, 25, 15, 40]
 `,ts:[['with_tax certo','with_tax == [11.0, 27.5, 16.5, 44.0]'],['cheap certo','cheap == [10, 15]'],SEM('.append(','Sem append (use a forma curta)')],h:'with_tax = [round(p * 1.1, 2) for p in prices]',s:r`prices = [10, 25, 15, 40]
 with_tax = [round(p * 1.1, 2) for p in prices]
 cheap = [p for p in prices if p < 20]`},
- {t:'Fatias de lista',l:'Fatias funcionam em listas como nos textos: `lista[:3]` são os 3 primeiros, `lista[-2:]` os 2 últimos, `lista[::-1]` a lista invertida.',x:r`top = sorted(scores, reverse=True)[:3]`,task:'Guarde em top3 os 3 maiores scores (do maior para o menor) e em reversed_log o log de trás para frente.',c:r`scores = [70, 95, 40, 88, 91]
+ {t:'Fatias de lista',l:'Fatias funcionam em listas como nos textos: `lista[:3]` são os 3 primeiros, `lista[-2:]` os 2 últimos, `lista[::-1]` a lista invertida.',x:r`scores = [40, 95, 70, 88]
+top = sorted(scores, reverse=True)[:3]
+print(top)`,task:'Guarde em top3 os 3 maiores scores (do maior para o menor) e em reversed_log o log de trás para frente.',c:r`scores = [70, 95, 40, 88, 91]
 log = ["start", "login", "logout"]
 `,ts:[['top3 certo','top3 == [95, 91, 88]'],['reversed_log certo','reversed_log == ["logout", "login", "start"]']],h:'top3 = sorted(scores, reverse=True)[:3] e reversed_log = log[::-1]',s:r`scores = [70, 95, 40, 88, 91]
 log = ["start", "login", "logout"]
@@ -228,14 +260,19 @@ print(backup)
 backup = users.copy()
 users.append("hacker")
 print(backup)`},
- {t:'Tirando repetidos',l:'Para tirar repetidos **mantendo a ordem**, monte uma lista nova e só adicione o item se ele ainda não estiver nela.',x:r`if ip not in unique:
-    unique.append(ip)`,task:'Crie unique com os IPs do log sem repetição, na ordem em que apareceram.',c:r`log_ips = ["10.0.0.5", "203.0.113.66", "10.0.0.5", "8.8.8.8", "203.0.113.66"]
+ {t:'Tirando repetidos',l:'Para tirar repetidos **mantendo a ordem**, monte uma lista nova e só adicione o item se ele ainda não estiver nela.',x:r`unique = ["10.0.0.1"]
+ip = "10.0.0.2"
+if ip not in unique:
+    unique.append(ip)
+print(unique)`,task:'Crie unique com os IPs do log sem repetição, na ordem em que apareceram.',c:r`log_ips = ["10.0.0.5", "203.0.113.66", "10.0.0.5", "8.8.8.8", "203.0.113.66"]
 `,ts:[['unique certo','unique == ["10.0.0.5", "203.0.113.66", "8.8.8.8"]'],OUTRO('Funciona com outra lista','log_ips = ["10.0.0.5", "203.0.113.66", "10.0.0.5", "8.8.8.8", "203.0.113.66"]','log_ips = ["a", "a", "a"]','r["unique"] == ["a"]')],h:'unique = []; for ip in log_ips: if ip not in unique: unique.append(ip)',s:r`log_ips = ["10.0.0.5", "203.0.113.66", "10.0.0.5", "8.8.8.8", "203.0.113.66"]
 unique = []
 for ip in log_ips:
     if ip not in unique:
         unique.append(ip)`},
- {t:'Desafio: o pódio',l:'Duas listas "paralelas": `names[i]` é dono de `scores[i]`. Para achar o dono de uma nota, use `scores.index(nota)`.',x:r`i = scores.index(max(scores))
+ {t:'Desafio: o pódio',l:'Duas listas "paralelas": `names[i]` é dono de `scores[i]`. Para achar o dono de uma nota, use `scores.index(nota)`.',x:r`names = ["Ana", "Rui", "Bia"]
+scores = [70, 95, 80]
+i = scores.index(max(scores))
 print(names[i])`,task:'Mostre o pódio com os 3 melhores, no formato "1. bia - 95". (As notas são todas diferentes.)',c:r`names = ["ana", "bia", "caio", "duda", "leo"]
 scores = [70, 95, 40, 88, 91]
 `,ts:[O('1. bia - 95\n2. leo - 91\n3. duda - 88'),OUTRO('Funciona com outras notas','scores = [70, 95, 40, 88, 91]','scores = [99, 1, 2, 3, 4]','r["_out"] == "1. ana - 99\\n2. leo - 4\\n3. duda - 3"')],h:'for pos, sc in enumerate(sorted(scores, reverse=True)[:3], 1): name = names[scores.index(sc)]',s:r`names = ["ana", "bia", "caio", "duda", "leo"]
@@ -244,7 +281,10 @@ top = sorted(scores, reverse=True)[:3]
 for pos, sc in enumerate(top, 1):
     name = names[scores.index(sc)]
     print(f"{pos}. {name} - {sc}")`},
- {t:'Desafio: analisando o log',l:'Cada linha do log é um texto "ip status". Quebre com split e filtre. Status 401 quer dizer "não autorizado" (senha errada).',x:r`ip, status = line.split()`,task:'Crie bad_ips com os IPs (sem repetir, na ordem) das linhas com status 401, e mostre "Suspicious: N" com quantos são.',c:r`log = [
+ {t:'Desafio: analisando o log',l:'Cada linha do log é um texto "ip status". Quebre com split e filtre. Status 401 quer dizer "não autorizado" (senha errada).',x:r`line = "10.0.0.1 200"
+ip, status = line.split()
+print(ip)
+print(status)`,task:'Crie bad_ips com os IPs (sem repetir, na ordem) das linhas com status 401, e mostre "Suspicious: N" com quantos são.',c:r`log = [
     "10.0.0.5 200",
     "203.0.113.66 401",
     "203.0.113.66 401",
@@ -277,14 +317,17 @@ new = (color[0], 128, color[2])`,task:'O código tenta mudar a tupla e dá erro.
 color[1] = 128
 `,ts:[['new_color certo','new_color == (255, 128, 0)'],['color continua igual','color == (255, 0, 0)']],h:'new_color = (color[0], 128, color[2])',s:r`color = (255, 0, 0)
 new_color = (color[0], 128, color[2])`},
- {t:'zip: andando junto',l:'`zip(a, b)` anda por duas listas ao mesmo tempo, entregando um par (tupla) a cada volta.',x:r`for name, score in zip(names, scores):
+ {t:'zip: andando junto',l:'`zip(a, b)` anda por duas listas ao mesmo tempo, entregando um par (tupla) a cada volta.',x:r`names = ["Ana", "Rui"]
+scores = [90, 75]
+for name, score in zip(names, scores):
     print(name, score)`,task:'Mostre cada aluna e sua nota no formato "ana: 7".',c:r`names = ["ana", "bia", "lia"]
 grades = [7, 9, 10]
 `,ts:[O('ana: 7\nbia: 9\nlia: 10'),TEM('zip(','Usa zip')],h:'for name, g in zip(names, grades): print(f"{name}: {g}")',s:r`names = ["ana", "bia", "lia"]
 grades = [7, 9, 10]
 for name, g in zip(names, grades):
     print(f"{name}: {g}")`},
- {t:'Lista de tuplas',l:'Uma lista de tuplas é como uma pequena tabela. No for, desempacote cada linha direto: `for name, price in products:`.',x:r`for name, price in products:
+ {t:'Lista de tuplas',l:'Uma lista de tuplas é como uma pequena tabela. No for, desempacote cada linha direto: `for name, price in products:`.',x:r`products = [("rope", 5), ("lamp", 12)]
+for name, price in products:
     print(name, price)`,task:'Guarde em total o valor do estoque: soma de preço vezes quantidade de cada produto.',c:r`products = [("sword", 50, 2), ("shield", 30, 1), ("potion", 5, 10)]
 `,ts:[['total == 180','total == 180'],OUTRO('Funciona com outra lista','products = [("sword", 50, 2), ("shield", 30, 1), ("potion", 5, 10)]','products = [("x", 3, 3)]','r["total"] == 9')],h:'for name, price, qty in products: total += price * qty',s:r`products = [("sword", 50, 2), ("shield", 30, 1), ("potion", 5, 10)]
 total = 0
@@ -312,7 +355,9 @@ today = {"8.8.8.8", "203.0.113.66", "1.1.1.1"}
 both = yesterday & today
 new = today - yesterday
 everyone = yesterday | today`},
- {t:'Lista de permissão',l:'Conferir se alguém está autorizado é perfeito para set. Note a diferença: o resultado aqui deve ser uma **lista** na ordem dos logins, então percorra os logins e pergunte ao set.',x:r`if user not in allowed:
+ {t:'Lista de permissão',l:'Conferir se alguém está autorizado é perfeito para set. Note a diferença: o resultado aqui deve ser uma **lista** na ordem dos logins, então percorra os logins e pergunte ao set.',x:r`allowed = {"ana", "rui"}
+user = "zed"
+if user not in allowed:
     print("Intruder!")`,task:'Crie intruders: os usuários de logins que não estão em allowed, na ordem e sem repetir.',c:r`allowed = {"ana", "rui", "bia"}
 logins = ["ana", "mallory", "rui", "eve", "mallory"]
 `,ts:[['intruders certo','intruders == ["mallory", "eve"]']],h:'intruders = []; for u in logins: if u not in allowed and u not in intruders: intruders.append(u)',s:r`allowed = {"ana", "rui", "bia"}
